@@ -65,6 +65,9 @@ create policy "Authenticated users can view team directory" on public.ctr_team_d
 drop policy if exists "Signed-in users can see chosen avatars" on public.ctr_user_avatars;
 create policy "Signed-in users can see chosen avatars" on public.ctr_user_avatars for select to authenticated using(public.ctr_is_team_member());
 
+-- Required daily-limit date column (safe to run more than once).
+alter table public.ctr_user_avatars add column if not exists last_changed_on date;
+
 -- Avatar RPC: globally unique; one change per India calendar day; membership + active session required.
 create or replace function public.ctr_choose_avatar(p_avatar text) returns table(chosen_avatar text,selections_used smallint)
 language plpgsql security definer set search_path=public as $$
