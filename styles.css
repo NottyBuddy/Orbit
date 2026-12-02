@@ -1295,7 +1295,7 @@ body:not(.theme-light) .moodbot-lever .pull-handle{background:#9b8cff!important;
 .machine-shell{fill:#d9d2c5;stroke:#8e7968;stroke-width:1.5}
 .machine-screen{fill:#fbf2dc;stroke:#a48d71;stroke-width:1.2}
 .machine-screen-grid{fill:none;stroke:#c2ad8f;stroke-width:.7;opacity:.55}
-.machine-gear{fill:#c29a61;stroke:#76583a;stroke-width:1.1;stroke-linecap:round}
+.machine-gear{fill:#c29a61;stroke:#76583a;stroke-width:1.1;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
 .machine-gear circle+circle{fill:#f7ead2;stroke:#76583a}
 .machine-button{fill:#b77b55;stroke:#744b36;stroke-width:1}
 .machine-indicator{fill:#78a77d}
@@ -1319,8 +1319,8 @@ body:not(.theme-light) .reality-lever .pull-handle{background:#8e80ff!important;
 .theme-pull.reality-machine.is-pulled .machine-indicator{animation:reality-indicator .52s ease}
 .theme-pull.reality-machine.is-pulled .reality-flash{animation:reality-full-flash .42s ease;pointer-events:none}
 .reality-flash{position:fixed;inset:0;z-index:99999;opacity:0;background:radial-gradient(ellipse at top right,rgba(163,142,255,.48),rgba(106,218,255,.2) 38%,transparent 72%);pointer-events:none}
-@keyframes reality-gear-cw{to{transform:translate(19px,22px) rotate(360deg)}}
-@keyframes reality-gear-ccw{to{transform:translate(34px,24px) rotate(-360deg)}}
+@keyframes reality-gear-cw{to{transform:rotate(360deg)}}
+@keyframes reality-gear-ccw{to{transform:rotate(-360deg)}}
 @keyframes reality-screen-flash{0%,100%{filter:brightness(1)}35%{filter:brightness(2.8);stroke:#fff}}
 @keyframes reality-indicator{0%,100%{opacity:1}50%{opacity:.15}}
 @keyframes reality-full-flash{0%{opacity:0}35%{opacity:.75}100%{opacity:0}}

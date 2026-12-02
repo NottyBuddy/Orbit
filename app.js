@@ -789,6 +789,10 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    sw.classList.add("is-pulled");
    window.setTimeout(()=>sw.classList.remove("is-pulled"),220);
  };
+ sw.addEventListener("click",e=>{
+   if(!e.target.closest(".reality-machine-body")) return;
+   toggle();
+ });
  cord.addEventListener("pointerdown",e=>{
    if(startY!==null) return;
    startY=e.clientY; pointerId=e.pointerId; distance=0;
