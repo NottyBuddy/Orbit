@@ -771,7 +771,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Dimension Portal: fold the live workspace details around a rotating water-glass globe.
+// Chameleon Switch: animate real workspace elements into a rotating sphere and restore their exact layout.
 (()=>{
  const portal=$("themePull");
  if(!portal || portal.dataset.dimensionPortalReady==="1") return;
@@ -780,51 +780,47 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  portal.addEventListener("click",()=>{
   if(transitioning)return;
   transitioning=true;
-  const wasLight=document.body.classList.contains("theme-light");
-  const nextTheme=wasLight?"dark":"light";
-  portal.classList.add("is-portal-active");
-  document.body.classList.add("dimension-flipping");
+  const nextTheme=document.body.classList.contains("theme-light")?"dark":"light";
+  const shell=document.querySelector(".shell");
   const globe=document.createElement("div");
   globe.className="dimension-globe";
   globe.setAttribute("aria-hidden","true");
-  const dataField=document.createElement("div");
-  dataField.className="dimension-data-field";
-  dataField.setAttribute("aria-hidden","true");
-  const source=document.querySelector(".shell");
-  const candidates=source?[...source.querySelectorAll("nav a,nav button,aside a,aside button,h1,h2,h3,[role='tab'],button,a,.card,.stat-card,.activity-card")]:[];
-  const seen=new Set();
-  const details=[];
-  for(const node of candidates){
-   const text=(node.innerText||node.getAttribute("aria-label")||node.title||"").replace(/\\s+/g," ").trim();
-   if(!text||text.length>76||seen.has(text)||node.closest(".theme-pull"))continue;
+  document.body.appendChild(globe);
+  portal.classList.add("is-portal-active");
+  document.body.classList.add("dimension-flipping");
+  const selector="header,aside,nav,main,section,article,[role='tab'],.card,.stat-card,.activity-card,button,a,h1,h2,h3,p,label,input,textarea,select,img";
+  const nodes=shell?[...shell.querySelectorAll(selector)]:[];
+  const animated=[];
+  const cx=innerWidth/2,cy=innerHeight/2;
+  nodes.forEach((node,index)=>{
+   if(node===portal||node.closest(".theme-pull"))return;
    const rect=node.getBoundingClientRect();
-   if(rect.width<2||rect.height<2||rect.bottom<0||rect.top>innerHeight)continue;
-   seen.add(text);
-   const style=getComputedStyle(node);
-   details.push({text,color:style.color,font:style.fontFamily,size:Math.max(10,Math.min(15,parseFloat(style.fontSize)||12)),weight:style.fontWeight});
-   if(details.length>=22)break;
-  }
-  details.forEach((item,index)=>{
-   const piece=document.createElement("span");
-   piece.className="dimension-data-piece";
-   piece.textContent=item.text;
-   piece.style.color=item.color;
-   piece.style.fontFamily=item.font;
-   piece.style.fontSize=item.size+"px";
-   piece.style.fontWeight=item.weight;
-   piece.style.setProperty("--orbit-angle",(index*360/Math.max(details.length,1))+"deg");
-   piece.style.setProperty("--orbit-y",(((index%5)-2)*34)+"px");
-   piece.style.setProperty("--orbit-radius",(Math.min(310,Math.max(175,innerWidth*.23))+(index%3)*28)+"px");
-   piece.style.setProperty("--orbit-delay",(-index*.095)+"s");
-   dataField.append(piece);
+   if(rect.width<3||rect.height<3||rect.bottom<0||rect.top>innerHeight||rect.right<0||rect.left>innerWidth)return;
+   if(getComputedStyle(node).visibility==="hidden")return;
+   const x=rect.left+rect.width/2-cx,y=rect.top+rect.height/2-cy;
+   const angle=(index%9)*40+((index%2)*18);
+   const radians=angle*Math.PI/180;
+   const radius=Math.max(28,Math.min(115,Math.hypot(x,y)*.34));
+   const tx=Math.cos(radians)*radius-x;
+   const ty=Math.sin(radians)*radius-y;
+   const spin=360+(index%4)*180;
+   try{
+    const animation=node.animate([
+     {transform:"translate3d(0,0,0) rotate(0deg) scale(1)",opacity:1,offset:0},
+     {transform:"translate3d("+tx*.42+"px,"+ty*.42+"px,70px) rotate("+spin*.42+"deg) scale(.82)",opacity:.98,offset:.28},
+     {transform:"translate3d("+tx+"px,"+ty+"px,150px) rotate("+spin+"deg) scale(.56)",opacity:.94,offset:.52},
+     {transform:"translate3d("+tx*.55+"px,"+ty*.55+"px,70px) rotate("+spin*1.55+"deg) scale(.78)",opacity:.98,offset:.76},
+     {transform:"translate3d(0,0,0) rotate("+spin*2+"deg) scale(1)",opacity:1,offset:1}
+    ],{duration:3000,easing:"cubic-bezier(.22,.72,.18,1)",fill:"none"});
+    animated.push(animation);
+   }catch(_){}
   });
-  document.body.append(globe,dataField);
   window.setTimeout(()=>setTheme(nextTheme),1500);
   window.setTimeout(()=>{
+   animated.forEach(animation=>{try{animation.cancel()}catch(_){}});
    document.body.classList.remove("dimension-flipping");
    portal.classList.remove("is-portal-active");
    globe.remove();
-   dataField.remove();
    portal.setAttribute("aria-pressed",String(nextTheme==="light"));
    portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
    portal.setAttribute("aria-label",portal.title);
