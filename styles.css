@@ -1381,24 +1381,10 @@ body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 @keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
 
 
-/* Chameleon Switch — round the full workspace, orbit its real UI, then restore it. */
-.dimension-globe{position:fixed;z-index:100000;left:50%;top:50%;width:min(64vmin,520px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;overflow:hidden;transform:translate(-50%,-50%) scale(.02) rotate(-35deg);transform-style:preserve-3d;background:radial-gradient(circle at 31% 25%,rgba(255,255,255,.98) 0 2%,rgba(133,229,237,.95) 7%,rgba(39,151,184,.98) 28%,rgba(12,54,108,1) 67%,rgba(4,13,43,1) 100%);box-shadow:inset -34px -22px 55px rgba(0,0,35,.65),inset 16px 12px 35px rgba(255,255,255,.55),0 0 65px rgba(99,211,242,.75)}
-.dimension-globe:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:repeating-radial-gradient(ellipse at 48% 50%,transparent 0 19px,rgba(211,249,255,.42) 20px 21px,transparent 22px 39px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(220,250,255,.3) 28px 29px,transparent 30px 55px);transform:rotate(-22deg) scaleX(.7);mix-blend-mode:screen}
-.dimension-globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 28%,rgba(255,255,255,.42) 43%,transparent 51%),radial-gradient(ellipse at 28% 25%,rgba(255,255,255,.55),transparent 42%);box-shadow:inset -28px -12px 35px rgba(0,9,49,.55)}
-body.dimension-flipping .shell{transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform,clip-path,border-radius;animation:workspace-round-trip 3s cubic-bezier(.22,.72,.18,1) both}
-body.dimension-flipping .dimension-globe{animation:globe-emerge 3s cubic-bezier(.22,.72,.18,1) both}
-@keyframes workspace-round-trip{
-0%{transform:perspective(1600px) scale(1) rotateY(0) rotateZ(0);border-radius:0;clip-path:inset(0 round 0);filter:none}
-22%{transform:perspective(1600px) scale(.88) rotateY(160deg) rotateZ(35deg);border-radius:34%;clip-path:inset(0 round 34%);filter:saturate(1.08)}
-50%{transform:perspective(1600px) scale(.58) rotateY(720deg) rotateZ(180deg);border-radius:50%;clip-path:circle(50% at 50% 50%);filter:saturate(1.12)}
-78%{transform:perspective(1600px) scale(.88) rotateY(1120deg) rotateZ(325deg);border-radius:34%;clip-path:inset(0 round 34%);filter:saturate(1.08)}
-100%{transform:perspective(1600px) scale(1) rotateY(1440deg) rotateZ(360deg);border-radius:0;clip-path:inset(0 round 0);filter:none}
-}
-@keyframes globe-emerge{
-0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.02) rotate(-35deg)}
-25%{opacity:.92;transform:translate(-50%,-50%) scale(.72) rotate(180deg)}
-50%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(720deg)}
-76%{opacity:.92;transform:translate(-50%,-50%) scale(.72) rotate(1120deg)}
-}
-@media(max-width:650px){.dimension-globe{width:min(70vmin,420px)}}
-@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .dimension-globe{animation-duration:.01ms!important}}
+
+/* Chameleon Switch — dust dissolve and snap reconstruction. */
+.dimension-dust-layer{position:fixed;inset:0;z-index:100002;pointer-events:none;overflow:hidden;perspective:900px}
+.dimension-dust{position:absolute;width:2.4px;height:2.4px;border-radius:50%;opacity:0;box-shadow:0 0 5px currentColor;will-change:transform,opacity;mix-blend-mode:screen}
+body.dimension-flipping .shell{transform-origin:50% 50%;will-change:transform,opacity,filter}
+.dimension-portal.is-portal-active .chameleon-icon{animation:chameleon-icon-wiggle .8s ease-in-out}
+@media(prefers-reduced-motion:reduce){.dimension-dust{display:none!important}}
