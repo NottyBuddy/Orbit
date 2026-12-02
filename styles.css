@@ -1285,3 +1285,44 @@ body:not(.theme-light) .moodbot-lever .pull-handle{background:#9b8cff!important;
 @keyframes moodbot-happy{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-4px) rotate(7deg)}70%{transform:translateY(1px) rotate(-4deg)}}
 @keyframes moodbot-blink{0%,100%{opacity:1}45%{opacity:.08}}
 @media(max-width:700px){.theme-pull.mood-bot{width:40px!important;min-width:40px!important;height:58px!important}.moodbot-character,.moodbot-svg{width:36px;height:35px}.moodbot-lever{height:17px!important}}
+
+
+/* Reality Machine theme switch — compact retro-futurist control. */
+.theme-pull.reality-machine{width:52px!important;min-width:52px!important;height:65px!important;align-items:center!important;padding:0!important;margin:0 1px!important;gap:0!important;cursor:pointer!important;overflow:visible!important}
+.reality-machine-body{position:relative;z-index:3;display:flex;width:48px;height:44px;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));transition:transform .22s ease,filter .22s ease}
+.reality-machine-svg{width:48px;height:44px;overflow:visible}
+.machine-antenna,.machine-base{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.machine-shell{fill:#d9d2c5;stroke:#8e7968;stroke-width:1.5}
+.machine-screen{fill:#fbf2dc;stroke:#a48d71;stroke-width:1.2}
+.machine-screen-grid{fill:none;stroke:#c2ad8f;stroke-width:.7;opacity:.55}
+.machine-gear{fill:#c29a61;stroke:#76583a;stroke-width:1.1;stroke-linecap:round}
+.machine-gear circle+circle{fill:#f7ead2;stroke:#76583a}
+.machine-button{fill:#b77b55;stroke:#744b36;stroke-width:1}
+.machine-indicator{fill:#78a77d}
+body:not(.theme-light) .reality-machine-body{filter:drop-shadow(0 0 7px rgba(116,193,255,.28))}
+body:not(.theme-light) .machine-shell{fill:#292b40;stroke:#8c83bd}
+body:not(.theme-light) .machine-screen{fill:#101827;stroke:#7ad8f3}
+body:not(.theme-light) .machine-screen-grid{stroke:#65d8ed;opacity:.5}
+body:not(.theme-light) .machine-gear{fill:#9282e8;stroke:#c4b8ff}
+body:not(.theme-light) .machine-gear circle+circle{fill:#20233b;stroke:#c4b8ff}
+body:not(.theme-light) .machine-button{fill:#78dff0;stroke:#b9f6ff}
+body:not(.theme-light) .machine-indicator{fill:#9a8cff}
+body:not(.theme-light) .machine-antenna,body:not(.theme-light) .machine-base{stroke:#b8b0ff}
+.reality-lever{height:17px!important;margin-top:-1px!important;width:2px!important;background:currentColor!important;opacity:.9}
+.reality-lever .pull-handle{width:8px!important;height:8px!important;border:0!important;background:#bd905b!important;box-shadow:0 0 0 2px rgba(189,144,91,.2),0 1px 4px rgba(0,0,0,.3)!important}
+body:not(.theme-light) .reality-lever .pull-handle{background:#8e80ff!important;box-shadow:0 0 0 2px rgba(142,128,255,.25),0 0 9px rgba(142,128,255,.7)!important}
+.theme-pull.reality-machine.is-pulling .reality-machine-body{transform:translateY(-2px) scale(1.04)}
+.theme-pull.reality-machine.is-pulling .reality-lever .pull-handle{transform:translate(-50%,var(--pull-distance,0px))!important}
+.theme-pull.reality-machine.is-pulled .gear-one{animation:reality-gear-cw .52s ease}
+.theme-pull.reality-machine.is-pulled .gear-two{animation:reality-gear-ccw .52s ease}
+.theme-pull.reality-machine.is-pulled .machine-screen{animation:reality-screen-flash .52s ease}
+.theme-pull.reality-machine.is-pulled .machine-indicator{animation:reality-indicator .52s ease}
+.theme-pull.reality-machine.is-pulled .reality-flash{animation:reality-full-flash .42s ease;pointer-events:none}
+.reality-flash{position:fixed;inset:0;z-index:99999;opacity:0;background:radial-gradient(ellipse at top right,rgba(163,142,255,.48),rgba(106,218,255,.2) 38%,transparent 72%);pointer-events:none}
+@keyframes reality-gear-cw{to{transform:translate(19px,22px) rotate(360deg)}}
+@keyframes reality-gear-ccw{to{transform:translate(34px,24px) rotate(-360deg)}}
+@keyframes reality-screen-flash{0%,100%{filter:brightness(1)}35%{filter:brightness(2.8);stroke:#fff}}
+@keyframes reality-indicator{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes reality-full-flash{0%{opacity:0}35%{opacity:.75}100%{opacity:0}}
+@media(max-width:700px){.theme-pull.reality-machine{width:44px!important;min-width:44px!important;height:58px!important}.reality-machine-body,.reality-machine-svg{width:41px;height:38px}.reality-lever{height:16px!important}}
+@media(prefers-reduced-motion:reduce){.theme-pull.reality-machine.is-pulled .gear-one,.theme-pull.reality-machine.is-pulled .gear-two,.theme-pull.reality-machine.is-pulled .machine-screen,.theme-pull.reality-machine.is-pulled .machine-indicator,.theme-pull.reality-machine.is-pulled .reality-flash{animation:none!important}}
