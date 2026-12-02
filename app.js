@@ -771,19 +771,32 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Chameleon Switch: click transforms the character, scene and workspace theme.
+// Dimension Portal: rotate the workspace, flash through the portal, then flip themes.
 (()=>{
- const sw=$("themePull");
- if(!sw || sw.dataset.chameleonReady==="1") return;
- sw.dataset.chameleonReady="1";
- const activate=()=>{
-  const light=document.body.classList.contains("theme-light");
-  setTheme(light?"dark":"light");
-  sw.classList.remove("is-morphing"); void sw.offsetWidth; sw.classList.add("is-morphing");
-  sw.setAttribute("aria-pressed",String(!light));
-  sw.title=light?"Chameleon Switch — change to light theme":"Chameleon Switch — change to dark theme";
-  sw.setAttribute("aria-label",sw.title);
-  window.setTimeout(()=>sw.classList.remove("is-morphing"),1050);
- };
- sw.addEventListener("click",activate);
+ const portal=$("themePull");
+ if(!portal || portal.dataset.dimensionPortalReady==="1") return;
+ portal.dataset.dimensionPortalReady="1";
+ let transitioning=false;
+ portal.addEventListener("click",()=>{
+  if(transitioning)return;
+  transitioning=true;
+  const wasLight=document.body.classList.contains("theme-light");
+  const nextTheme=wasLight?"dark":"light";
+  portal.classList.add("is-portal-active");
+  document.body.classList.add("dimension-flipping");
+  const flash=document.createElement("div");
+  flash.className="dimension-flash";
+  flash.setAttribute("aria-hidden","true");
+  document.body.appendChild(flash);
+  window.setTimeout(()=>setTheme(nextTheme),570);
+  window.setTimeout(()=>{
+   document.body.classList.remove("dimension-flipping");
+   portal.classList.remove("is-portal-active");
+   flash.remove();
+   portal.setAttribute("aria-pressed",String(nextTheme==="light"));
+   portal.title="Dimension Portal — enter "+(nextTheme==="light"?"light":"dark")+" dimension";
+   portal.setAttribute("aria-label",portal.title);
+   transitioning=false;
+  },1220);
+ });
 })();
