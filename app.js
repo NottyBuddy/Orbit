@@ -771,7 +771,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Dimension Portal: fold the whole workspace into a water-lit globe, then unfold in the new theme.
+// Dimension Portal: fold the live workspace details around a rotating water-glass globe.
 (()=>{
  const portal=$("themePull");
  if(!portal || portal.dataset.dimensionPortalReady==="1") return;
@@ -787,18 +787,50 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   const globe=document.createElement("div");
   globe.className="dimension-globe";
   globe.setAttribute("aria-hidden","true");
+  const dataField=document.createElement("div");
+  dataField.className="dimension-data-field";
+  dataField.setAttribute("aria-hidden","true");
+  const source=document.querySelector(".shell");
+  const candidates=source?[...source.querySelectorAll("nav a,nav button,aside a,aside button,h1,h2,h3,[role='tab'],button,a,.card,.stat-card,.activity-card")]:[];
+  const seen=new Set();
+  const details=[];
+  for(const node of candidates){
+   const text=(node.innerText||node.getAttribute("aria-label")||node.title||"").replace(/\\s+/g," ").trim();
+   if(!text||text.length>76||seen.has(text)||node.closest(".theme-pull"))continue;
+   const rect=node.getBoundingClientRect();
+   if(rect.width<2||rect.height<2||rect.bottom<0||rect.top>innerHeight)continue;
+   seen.add(text);
+   const style=getComputedStyle(node);
+   details.push({text,color:style.color,font:style.fontFamily,size:Math.max(10,Math.min(15,parseFloat(style.fontSize)||12)),weight:style.fontWeight});
+   if(details.length>=22)break;
+  }
+  details.forEach((item,index)=>{
+   const piece=document.createElement("span");
+   piece.className="dimension-data-piece";
+   piece.textContent=item.text;
+   piece.style.color=item.color;
+   piece.style.fontFamily=item.font;
+   piece.style.fontSize=item.size+"px";
+   piece.style.fontWeight=item.weight;
+   piece.style.setProperty("--orbit-angle",(index*360/Math.max(details.length,1))+"deg");
+   piece.style.setProperty("--orbit-y",(((index%5)-2)*34)+"px");
+   piece.style.setProperty("--orbit-radius",(Math.min(310,Math.max(175,innerWidth*.23))+(index%3)*28)+"px");
+   piece.style.setProperty("--orbit-delay",(-index*.095)+"s");
+   dataField.append(piece);
+  });
   const flash=document.createElement("div");
   flash.className="dimension-flash";
   flash.setAttribute("aria-hidden","true");
-  document.body.append(globe,flash);
+  document.body.append(globe,dataField,flash);
   window.setTimeout(()=>setTheme(nextTheme),1040);
   window.setTimeout(()=>{
    document.body.classList.remove("dimension-flipping");
    portal.classList.remove("is-portal-active");
    globe.remove();
+   dataField.remove();
    flash.remove();
    portal.setAttribute("aria-pressed",String(nextTheme==="light"));
-   portal.title="Dimension Portal — enter "+(nextTheme==="light"?"light":"dark")+" dimension";
+   portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
    portal.setAttribute("aria-label",portal.title);
    transitioning=false;
   },2120);
