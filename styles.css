@@ -1364,8 +1364,7 @@ body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 @keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
 .dimension-flash{position:fixed;inset:-10vmax;z-index:99999;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,255,255,.98) 0%,rgba(190,180,255,.88) 13%,rgba(80,67,160,.42) 34%,transparent 68%);transform:scale(.08) rotate(0);mix-blend-mode:screen}
 body.dimension-flipping .dimension-flash{animation:dimension-flash-burst 1.18s cubic-bezier(.2,.7,.2,1) both}
-body.dimension-flipping .shell{transform-origin:50% 50%;backface-visibility:hidden;animation:dimension-screen-flip 1.18s cubic-bezier(.25,.75,.2,1) both}
-body.dimension-flipping .topbar,body.dimension-flipping .chat{backface-visibility:hidden}
+body.dimension-flipping{transform-origin:50% 50%;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,filter;animation:dimension-screen-flip 1.18s cubic-bezier(.25,.75,.2,1) both}
 @keyframes dimension-flash-burst{0%{opacity:0;transform:scale(.08) rotate(0)}24%{opacity:1;transform:scale(.8) rotate(80deg)}52%{opacity:1;transform:scale(1.8) rotate(180deg)}100%{opacity:0;transform:scale(2.8) rotate(280deg)}}
 @keyframes dimension-screen-flip{0%{transform:perspective(1600px) rotateY(0) scale(1);filter:brightness(1)}38%{transform:perspective(1600px) rotateY(78deg) scale(.92);filter:brightness(1.8)}52%{transform:perspective(1600px) rotateY(180deg) scale(.94);filter:brightness(2.1)}100%{transform:perspective(1600px) rotateY(360deg) scale(1);filter:brightness(1)}}
-@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){body.dimension-flipping,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
