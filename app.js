@@ -771,7 +771,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Dimension Portal: rotate the workspace, flash through the portal, then flip themes.
+// Dimension Portal: fold the whole workspace into a water-lit globe, then unfold in the new theme.
 (()=>{
  const portal=$("themePull");
  if(!portal || portal.dataset.dimensionPortalReady==="1") return;
@@ -784,19 +784,23 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   const nextTheme=wasLight?"dark":"light";
   portal.classList.add("is-portal-active");
   document.body.classList.add("dimension-flipping");
+  const globe=document.createElement("div");
+  globe.className="dimension-globe";
+  globe.setAttribute("aria-hidden","true");
   const flash=document.createElement("div");
   flash.className="dimension-flash";
   flash.setAttribute("aria-hidden","true");
-  document.body.appendChild(flash);
-  window.setTimeout(()=>setTheme(nextTheme),570);
+  document.body.append(globe,flash);
+  window.setTimeout(()=>setTheme(nextTheme),1040);
   window.setTimeout(()=>{
    document.body.classList.remove("dimension-flipping");
    portal.classList.remove("is-portal-active");
+   globe.remove();
    flash.remove();
    portal.setAttribute("aria-pressed",String(nextTheme==="light"));
    portal.title="Dimension Portal — enter "+(nextTheme==="light"?"light":"dark")+" dimension";
    portal.setAttribute("aria-label",portal.title);
    transitioning=false;
-  },1220);
+  },2120);
  });
 })();
