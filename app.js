@@ -771,50 +771,19 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Smooth, reliable pull-cord theme switch (mouse, pen and touch).
-(()=> {
+// Chameleon Switch: click transforms the character, scene and workspace theme.
+(()=>{
  const sw=$("themePull");
- if(!sw || sw.dataset.pullReady==="1") return;
- sw.dataset.pullReady="1";
- const cord=sw.querySelector(".pull-cord");
- if(!cord) return;
- let startY=null, pointerId=null, distance=0;
- const reset=()=>{
-   startY=null; pointerId=null; distance=0;
-   sw.style.setProperty("--pull-distance","0px");
-   sw.classList.remove("is-pulling");
+ if(!sw || sw.dataset.chameleonReady==="1") return;
+ sw.dataset.chameleonReady="1";
+ const activate=()=>{
+  const light=document.body.classList.contains("theme-light");
+  setTheme(light?"dark":"light");
+  sw.classList.remove("is-morphing"); void sw.offsetWidth; sw.classList.add("is-morphing");
+  sw.setAttribute("aria-pressed",String(!light));
+  sw.title=light?"Chameleon Switch — change to light theme":"Chameleon Switch — change to dark theme";
+  sw.setAttribute("aria-label",sw.title);
+  window.setTimeout(()=>sw.classList.remove("is-morphing"),1050);
  };
- const toggle=()=>{
-   setTheme(document.body.classList.contains("theme-light")?"dark":"light");
-   sw.classList.add("is-pulled");
-   window.setTimeout(()=>sw.classList.remove("is-pulled"),220);
- };
- sw.addEventListener("click",e=>{
-   if(!e.target.closest(".reality-machine-body")) return;
-   toggle();
- });
- cord.addEventListener("pointerdown",e=>{
-   if(startY!==null) return;
-   startY=e.clientY; pointerId=e.pointerId; distance=0;
-   sw.classList.add("is-pulling");
-   try{sw.setPointerCapture(e.pointerId)}catch{}
-   e.preventDefault();
- });
- sw.addEventListener("pointermove",e=>{
-   if(startY===null || e.pointerId!==pointerId) return;
-   distance=Math.max(0,Math.min(72,e.clientY-startY));
-   sw.style.setProperty("--pull-distance",distance+"px");
-   e.preventDefault();
- });
- sw.addEventListener("pointerup",e=>{
-   if(startY===null || e.pointerId!==pointerId) return;
-   const pulled=distance>=18;
-   reset();
-   if(pulled || distance<18) toggle();
- });
- sw.addEventListener("pointercancel",reset);
- sw.addEventListener("lostpointercapture",reset);
- sw.addEventListener("keydown",e=>{
-   if(e.key==="Enter" || e.key===" "){e.preventDefault();toggle();}
- });
+ sw.addEventListener("click",activate);
 })();
