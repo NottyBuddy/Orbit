@@ -771,7 +771,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Chameleon Switch: disintegrate the workspace into dust, switch dimensions, then snap it back.
+// Chameleon Switch: slow dust dissolve, change theme while hidden, then rebuild the workspace.
 (()=>{
  const portal=$("themePull");
  if(!portal || portal.dataset.dimensionPortalReady==="1") return;
@@ -798,42 +798,51 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   const points=[];
   nodes.forEach(node=>{
    const r=node.getBoundingClientRect(),color=getComputedStyle(node).color||"rgba(180,190,210,.9)";
-   const count=Math.max(2,Math.min(16,Math.round((r.width*r.height)/9500)));
+   const count=Math.max(2,Math.min(20,Math.round((r.width*r.height)/7200)));
    for(let i=0;i<count;i++)points.push({x:r.left+Math.random()*r.width,y:r.top+Math.random()*r.height,color});
   });
-  const total=Math.min(420,Math.max(180,points.length));
+  const total=Math.min(520,Math.max(220,points.length));
   const chosen=points.length?Array.from({length:total},(_,i)=>points[Math.floor(i*points.length/total)]):[];
   const cx=innerWidth/2,cy=innerHeight/2;
   chosen.forEach((point,index)=>{
    const dot=document.createElement("i");
-   dot.className="dimension-dust";dot.style.left=point.x+"px";dot.style.top=point.y+"px";dot.style.background=point.color;
-   const dx=point.x-cx,dy=point.y-cy,angle=Math.atan2(dy,dx)+(index%2?Math.PI/2:-Math.PI/2),swirl=28+(index%7)*17;
-   const inwardX=cx-point.x+Math.cos(angle)*swirl,inwardY=cy-point.y+Math.sin(angle)*swirl;
+   dot.className="dimension-dust";
+   dot.style.left=point.x+"px";dot.style.top=point.y+"px";dot.style.background=point.color;
+   const dx=point.x-cx,dy=point.y-cy;
+   const angle=Math.atan2(dy,dx)+(index%2?Math.PI/2:-Math.PI/2);
+   const swirl=24+(index%9)*13;
+   const inwardX=cx-point.x+Math.cos(angle)*swirl;
+   const inwardY=cy-point.y+Math.sin(angle)*swirl;
+   const centerX=inwardX+Math.cos(angle)*45,centerY=inwardY+Math.sin(angle)*45;
    dot.animate([
-    {transform:"translate3d(0,0,0) scale(1)",opacity:.95,offset:0},
-    {transform:"translate3d("+(inwardX*.72+Math.cos(angle)*55)+"px,"+(inwardY*.72+Math.sin(angle)*55)+"px,0) scale(.62)",opacity:.92,offset:.34},
-    {transform:"translate3d("+(inwardX+Math.cos(angle)*105)+"px,"+(inwardY+Math.sin(angle)*105)+"px,0) scale(.12)",opacity:0,offset:.52},
-    {transform:"translate3d("+(inwardX+Math.cos(angle)*105)+"px,"+(inwardY+Math.sin(angle)*105)+"px,0) scale(.08)",opacity:0,offset:.62},
-    {transform:"translate3d("+(inwardX*.28)+"px,"+(inwardY*.28)+"px,0) scale(.55)",opacity:.88,offset:.82},
-    {transform:"translate3d(0,0,0) scale(1)",opacity:0,offset:1}
-   ],{duration:2600,delay:(index%19)*3,easing:"cubic-bezier(.2,.72,.18,1)",fill:"forwards"});
+    {transform:"translate3d(0,0,0) scale(1)",opacity:.98,offset:0},
+    {transform:"translate3d("+(inwardX*.55)+"px,"+(inwardY*.55)+"px,0) scale(.78)",opacity:.95,offset:.22},
+    {transform:"translate3d("+centerX+"px,"+centerY+"px,0) scale(.12)",opacity:0,offset:.46},
+    {transform:"translate3d("+centerX+"px,"+centerY+"px,0) scale(.08)",opacity:0,offset:.53},
+    {transform:"translate3d("+(inwardX*.72)+"px,"+(inwardY*.72)+"px,0) scale(.45)",opacity:.45,offset:.72},
+    {transform:"translate3d("+(inwardX*.28)+"px,"+(inwardY*.28)+"px,0) scale(.82)",opacity:.88,offset:.91},
+    {transform:"translate3d(0,0,0) scale(1)",opacity:.96,offset:1}
+   ],{duration:4800,delay:(index%29)*7,easing:"cubic-bezier(.2,.68,.18,1)",fill:"forwards"});
    layer.appendChild(dot);
   });
   const shellMotion=shell.animate([
    {transform:"scale(1)",opacity:1,filter:"blur(0px)",offset:0},
-   {transform:"scale(.94)",opacity:.42,filter:"blur(1px)",offset:.32},
-   {transform:"scale(.055)",opacity:0,filter:"blur(7px)",offset:.5},
-   {transform:"scale(.055)",opacity:0,filter:"blur(7px)",offset:.62},
-   {transform:"scale(1.035)",opacity:.76,filter:"blur(1px)",offset:.88},
+   {transform:"scale(.91)",opacity:.68,filter:"blur(1px)",offset:.24},
+   {transform:"scale(.52)",opacity:.24,filter:"blur(3px)",offset:.42},
+   {transform:"scale(.055)",opacity:0,filter:"blur(8px)",offset:.49},
+   {transform:"scale(.055)",opacity:0,filter:"blur(8px)",offset:.54},
+   {transform:"scale(.5)",opacity:.18,filter:"blur(3px)",offset:.69},
+   {transform:"scale(.91)",opacity:.68,filter:"blur(1px)",offset:.9},
    {transform:"scale(1)",opacity:1,filter:"blur(0px)",offset:1}
-  ],{duration:2600,easing:"cubic-bezier(.2,.72,.18,1)",fill:"none"});
-  window.setTimeout(()=>setTheme(nextTheme),1300);
+  ],{duration:4800,easing:"cubic-bezier(.2,.68,.18,1)",fill:"none"});
+  window.setTimeout(()=>setTheme(nextTheme),2550);
   window.setTimeout(()=>{
    try{shellMotion.cancel()}catch(_){}
    layer.remove();document.body.classList.remove("dimension-flipping");portal.classList.remove("is-portal-active");
    portal.setAttribute("aria-pressed",String(nextTheme==="light"));
-   portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";portal.setAttribute("aria-label",portal.title);
+   portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
+   portal.setAttribute("aria-label",portal.title);
    transitioning=false;
-  },2700);
+  },4900);
  });
 })();
