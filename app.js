@@ -833,6 +833,6 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
    portal.setAttribute("aria-label",portal.title);
    transitioning=false;
-  },2120);
+  },3000);
  });
 })();
