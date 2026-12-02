@@ -1342,7 +1342,7 @@ body:not(.theme-light) .chameleon-switch .cham-body{fill:#8b82ec;stroke:#d1c8ff}
 .theme-pull .pull-cord,.theme-pull .pull-handle,.theme-pull .reality-lever,.theme-pull .reality-machine-body,.theme-pull .reality-flash{display:none!important}
 
 
-/* DIMENSION PORTAL — full-screen world flip with a portal flash. */
+/* DIMENSION PORTAL — globe morph, fluid orbit, and return to the workspace. */
 .theme-pull.dimension-portal{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:62px!important;min-width:62px!important;height:54px!important;margin:0 2px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important;color:var(--text)!important}
 .dimension-portal .portal-icon{width:43px;height:43px;overflow:visible;display:block;filter:drop-shadow(0 0 5px rgba(141,125,255,.28));transition:transform .5s ease,filter .5s ease}
 .dimension-portal .portal-orbit{fill:none;stroke:#9b8bff;stroke-width:2.4;stroke-linecap:round;transform-origin:32px 32px;transition:stroke .45s ease}
@@ -1356,15 +1356,45 @@ body.theme-light .dimension-portal .portal-land{fill:#4f9e8b}
 body.theme-light .dimension-portal .orbit-outer{stroke:#55b9c9}
 body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 .dimension-portal:hover .portal-icon{transform:scale(1.08) rotate(8deg);filter:drop-shadow(0 0 9px rgba(150,130,255,.65))}
-.dimension-portal.is-portal-active .portal-icon{animation:portal-spin .95s cubic-bezier(.2,.7,.2,1)}
-.dimension-portal.is-portal-active .orbit-inner{animation:portal-orbit 1s ease-in-out}
-.dimension-portal.is-portal-active .portal-core{animation:portal-core-pulse .95s ease-in-out}
-@keyframes portal-spin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(210deg) scale(1.35)}100%{transform:rotate(540deg) scale(1)}}
-@keyframes portal-orbit{0%,100%{transform:rotate(0)}50%{transform:rotate(-180deg) scale(1.22)}}
+.dimension-portal.is-portal-active .portal-icon{animation:portal-spin 1.8s cubic-bezier(.2,.7,.2,1)}
+.dimension-portal.is-portal-active .orbit-inner{animation:portal-orbit 1.8s ease-in-out}
+.dimension-portal.is-portal-active .portal-core{animation:portal-core-pulse 1.8s ease-in-out}
+@keyframes portal-spin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(360deg) scale(1.38)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes portal-orbit{0%,100%{transform:rotate(0)}50%{transform:rotate(-360deg) scale(1.22)}}
 @keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
-.dimension-flash{position:fixed;inset:-10vmax;z-index:99999;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,255,255,.98) 0%,rgba(190,180,255,.88) 13%,rgba(80,67,160,.42) 34%,transparent 68%);transform:scale(.08) rotate(0);mix-blend-mode:screen}
-body.dimension-flipping .dimension-flash{animation:dimension-flash-burst 1.18s cubic-bezier(.2,.7,.2,1) both}
-body.dimension-flipping{transform-origin:50% 50%;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,filter;animation:dimension-screen-flip 1.18s cubic-bezier(.25,.75,.2,1) both}
-@keyframes dimension-flash-burst{0%{opacity:0;transform:scale(.08) rotate(0)}24%{opacity:1;transform:scale(.8) rotate(80deg)}52%{opacity:1;transform:scale(1.8) rotate(180deg)}100%{opacity:0;transform:scale(2.8) rotate(280deg)}}
-@keyframes dimension-screen-flip{0%{transform:perspective(1600px) rotateY(0) scale(1);filter:brightness(1)}38%{transform:perspective(1600px) rotateY(78deg) scale(.92);filter:brightness(1.8)}52%{transform:perspective(1600px) rotateY(180deg) scale(.94);filter:brightness(2.1)}100%{transform:perspective(1600px) rotateY(360deg) scale(1);filter:brightness(1)}}
-@media(prefers-reduced-motion:reduce){body.dimension-flipping,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
+
+/* The interface folds into a small rotating globe, then unfolds in the new theme. */
+.dimension-globe{position:fixed;z-index:100000;left:50%;top:50%;width:min(64vmin,520px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;overflow:hidden;transform:translate(-50%,-50%) scale(.02) rotate(-35deg);transform-style:preserve-3d;background:radial-gradient(circle at 31% 25%,rgba(255,255,255,.98) 0 2%,rgba(133,229,237,.95) 7%,rgba(39,151,184,.98) 28%,rgba(12,54,108,1) 67%,rgba(4,13,43,1) 100%);box-shadow:inset -34px -22px 55px rgba(0,0,35,.65),inset 16px 12px 35px rgba(255,255,255,.55),0 0 65px rgba(99,211,242,.75)}
+.dimension-globe:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:repeating-radial-gradient(ellipse at 48% 50%,transparent 0 19px,rgba(211,249,255,.42) 20px 21px,transparent 22px 39px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(220,250,255,.3) 28px 29px,transparent 30px 55px);transform:rotate(-22deg) scaleX(.7);border-radius:50%;mix-blend-mode:screen}
+.dimension-globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 28%,rgba(255,255,255,.42) 43%,transparent 51%),radial-gradient(ellipse at 28% 25%,rgba(255,255,255,.55),transparent 42%);box-shadow:inset -28px -12px 35px rgba(0,9,49,.55)}
+body.dimension-flipping .shell{transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform,filter,clip-path;animation:workspace-globe-fold 2.08s cubic-bezier(.22,.72,.18,1) both}
+body.dimension-flipping .shell>*{transform-origin:50% 50%;backface-visibility:hidden;animation:workspace-columns-flow 2.08s cubic-bezier(.22,.72,.18,1) both}
+body.dimension-flipping .dimension-globe{animation:globe-emerge 2.08s cubic-bezier(.22,.72,.18,1) both}
+.dimension-flash{position:fixed;inset:-10vmax;z-index:100001;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,255,255,.98) 0%,rgba(165,239,255,.86) 14%,rgba(75,139,220,.42) 37%,transparent 70%);transform:scale(.05) rotate(0);mix-blend-mode:screen}
+body.dimension-flipping .dimension-flash{animation:dimension-water-flash 2.08s ease-in-out both}
+@keyframes workspace-globe-fold{
+0%{transform:perspective(1500px) scale(1) rotateY(0) rotateZ(0);border-radius:0;clip-path:inset(0 round 0);filter:brightness(1)}
+27%{transform:perspective(1500px) scale(.76) rotateY(150deg) rotateZ(18deg);border-radius:28%;clip-path:inset(0 round 28%);filter:brightness(1.35) saturate(1.3)}
+52%{transform:perspective(1500px) scale(.16) rotateY(540deg) rotateZ(180deg);border-radius:50%;clip-path:circle(50%);filter:brightness(1.8) saturate(1.7)}
+75%{transform:perspective(1500px) scale(.76) rotateY(760deg) rotateZ(342deg);border-radius:28%;clip-path:inset(0 round 28%);filter:brightness(1.35)}
+100%{transform:perspective(1500px) scale(1) rotateY(1080deg) rotateZ(360deg);border-radius:0;clip-path:inset(0 round 0);filter:brightness(1)}
+}
+@keyframes workspace-columns-flow{
+0%,100%{transform:translate3d(0,0,0) rotateY(0);opacity:1}
+25%{transform:translate3d(0,-2vh,90px) rotateY(24deg);opacity:.92}
+50%{transform:translate3d(0,0,180px) rotateY(180deg) scale(.78);opacity:.12}
+75%{transform:translate3d(0,2vh,90px) rotateY(336deg);opacity:.92}
+}
+@keyframes globe-emerge{
+0%,19%,81%,100%{opacity:0;transform:translate(-50%,-50%) scale(.02) rotate(-35deg)}
+34%{opacity:1;transform:translate(-50%,-50%) scale(.65) rotate(90deg)}
+52%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(220deg)}
+68%{opacity:1;transform:translate(-50%,-50%) scale(.72) rotate(350deg)}
+}
+@keyframes dimension-water-flash{
+0%,100%{opacity:0;transform:scale(.05) rotate(0)}
+27%{opacity:.78;transform:scale(.72) rotate(100deg)}
+50%{opacity:1;transform:scale(1.8) rotate(230deg)}
+75%{opacity:.62;transform:scale(1.1) rotate(330deg)}
+}
+@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .shell>*,body.dimension-flipping .dimension-globe,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
