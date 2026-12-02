@@ -1382,9 +1382,10 @@ body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 
 
 
-/* Chameleon Switch — dust dissolve and snap reconstruction. */
+
+/* Slow dust dissolve/rebuild. */
 .dimension-dust-layer{position:fixed;inset:0;z-index:100002;pointer-events:none;overflow:hidden;perspective:900px}
-.dimension-dust{position:absolute;width:2.4px;height:2.4px;border-radius:50%;opacity:0;box-shadow:0 0 5px currentColor;will-change:transform,opacity;mix-blend-mode:screen}
+.dimension-dust{position:absolute;width:2.2px;height:2.2px;border-radius:50%;opacity:0;box-shadow:0 0 5px currentColor;will-change:transform,opacity;mix-blend-mode:screen}
 body.dimension-flipping .shell{transform-origin:50% 50%;will-change:transform,opacity,filter}
-.dimension-portal.is-portal-active .chameleon-icon{animation:chameleon-icon-wiggle .8s ease-in-out}
+.dimension-portal.is-portal-active .chameleon-icon{animation:chameleon-icon-wiggle 1.1s ease-in-out}
 @media(prefers-reduced-motion:reduce){.dimension-dust{display:none!important}}
