@@ -1344,7 +1344,24 @@ body:not(.theme-light) .chameleon-switch .cham-body{fill:#8b82ec;stroke:#d1c8ff}
 
 /* DIMENSION PORTAL — globe morph, fluid orbit, and return to the workspace. */
 .theme-pull.dimension-portal{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:62px!important;min-width:62px!important;height:54px!important;margin:0 2px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important;color:var(--text)!important}
-.dimension-portal .portal-icon{width:43px;height:43px;overflow:visible;display:block;filter:drop-shadow(0 0 5px rgba(141,125,255,.28));transition:transform .5s ease,filter .5s ease}
+.dimension-portal .chameleon-icon{width:48px;height:43px;overflow:visible;display:block;filter:drop-shadow(0 0 6px rgba(72,205,169,.36));transition:transform .5s ease,filter .5s ease}
+.chameleon-icon .cham-branch{fill:none;stroke:#7b8c83;stroke-width:2;stroke-linecap:round}
+.chameleon-icon .cham-tail{fill:none;stroke:#24b99a;stroke-width:5;stroke-linecap:round}
+.chameleon-icon .cham-body{fill:#42d3a5;stroke:#137e75;stroke-width:1.5}
+.chameleon-icon .cham-belly{fill:none;stroke:#b8ffe0;stroke-width:2.5;stroke-linecap:round}
+.chameleon-icon .cham-neck{fill:#70e7b8;stroke:#168b7b;stroke-width:1.4}
+.chameleon-icon .cham-eye-ring{fill:#e6fff8;stroke:#188e83;stroke-width:1.5}
+.chameleon-icon .cham-eye{fill:#102d43}.chameleon-icon .cham-eye-glint{fill:#fff}
+.chameleon-icon .cham-smile,.chameleon-icon .cham-leg,.chameleon-icon .cham-antenna{fill:none;stroke:#126f70;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chameleon-icon .cham-spots{fill:#e7cf63;stroke:#fff0a5;stroke-width:.6}
+.chameleon-icon .cham-spark{fill:#a4f4ff;stroke:#51cde0;stroke-width:1}
+body.theme-light .chameleon-icon .cham-body{fill:#28bd8e}
+body.theme-light .chameleon-icon .cham-neck{fill:#63dca7}
+body:not(.theme-light) .chameleon-icon .cham-body{fill:#8c8bff;stroke:#c9c4ff}
+body:not(.theme-light) .chameleon-icon .cham-neck{fill:#b1a9ff;stroke:#e0dcff}
+body:not(.theme-light) .chameleon-icon .cham-tail{stroke:#a69bff}
+body:not(.theme-light) .chameleon-icon .cham-spots{fill:#73e7ed;stroke:#d2ffff}
+body:not(.theme-light) .chameleon-icon .cham-smile,body:not(.theme-light) .chameleon-icon .cham-leg,body:not(.theme-light) .chameleon-icon .cham-antenna{stroke:#d6d0ff}
 .dimension-portal .portal-orbit{fill:none;stroke:#9b8bff;stroke-width:2.4;stroke-linecap:round;transform-origin:32px 32px;transition:stroke .45s ease}
 .dimension-portal .orbit-outer{stroke-dasharray:5 4;stroke:#7edbe8}.dimension-portal .orbit-inner{stroke-dasharray:3 5;stroke:#b9a6ff}
 .dimension-portal .portal-core{fill:#a99aff;stroke:#e3dcff;stroke-width:1.4;transition:fill .45s ease}
@@ -1355,11 +1372,11 @@ body.theme-light .dimension-portal .portal-core{fill:#ffd16e;stroke:#fff1c8}
 body.theme-light .dimension-portal .portal-land{fill:#4f9e8b}
 body.theme-light .dimension-portal .orbit-outer{stroke:#55b9c9}
 body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
-.dimension-portal:hover .portal-icon{transform:scale(1.08) rotate(8deg);filter:drop-shadow(0 0 9px rgba(150,130,255,.65))}
-.dimension-portal.is-portal-active .portal-icon{animation:portal-spin 1.8s cubic-bezier(.2,.7,.2,1)}
+.dimension-portal:hover .chameleon-icon{transform:scale(1.08) rotate(5deg);filter:drop-shadow(0 0 10px rgba(72,205,169,.7))}
+.dimension-portal.is-portal-active .chameleon-icon{animation:chameleon-icon-wiggle 1.8s cubic-bezier(.2,.7,.2,1)}
 .dimension-portal.is-portal-active .orbit-inner{animation:portal-orbit 1.8s ease-in-out}
 .dimension-portal.is-portal-active .portal-core{animation:portal-core-pulse 1.8s ease-in-out}
-@keyframes portal-spin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(360deg) scale(1.38)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes chameleon-icon-wiggle{0%,100%{transform:rotate(0) scale(1)}28%{transform:rotate(-14deg) scale(1.18)}55%{transform:rotate(12deg) scale(1.08)}78%{transform:rotate(-5deg) scale(1.03)}}
 @keyframes portal-orbit{0%,100%{transform:rotate(0)}50%{transform:rotate(-360deg) scale(1.22)}}
 @keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
 
@@ -1397,4 +1414,4 @@ body.dimension-flipping .dimension-flash{animation:dimension-water-flash 2.08s e
 50%{opacity:1;transform:scale(1.8) rotate(230deg)}
 75%{opacity:.62;transform:scale(1.1) rotate(330deg)}
 }
-@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .shell>*,body.dimension-flipping .dimension-globe,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .shell>*,body.dimension-flipping .dimension-globe,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .chameleon-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
