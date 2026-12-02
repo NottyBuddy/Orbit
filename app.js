@@ -441,14 +441,20 @@ async function enableNotifications(){
  status(p==="granted"?"New-message notifications enabled.":"Notification permission was not granted.");
 }
 function renderNotificationCentre(){
- const list=$("notificationList");if(!list)return;
- const badge=$("notificationBadge");if(badge){badge.textContent=notificationUnread>99?"99+":String(notificationUnread);badge.classList.toggle("hidden",!notificationUnread)}
- $("notificationSummary").textContent=notificationUnread?notificationUnread+" unread updates":"You're all caught up";
- list.innerHTML=notifications.length?notifications.map(n=>'<button type="button" class="notification-item '+(!n.read_at?"unread":"")+'" data-notification-id="'+esc(n.id)+'" data-notification-kind="'+esc(n.kind)+'" data-notification-actor="'+esc(n.actor_id||"")+'"><span class="notification-item-dot"></span><span class="notification-item-copy"><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new CTR update.")+'</small><time>'+esc(time(n.created_at))+'</time></span></button>').join(""):'<div class="empty-state">No notifications yet. New group updates and direct messages will appear here.</div>';
+ const list=$("unreadFocusList");
+ const badge=$("notificationBadge");
+ if(badge){badge.textContent=notificationUnread>99?"99+":String(notificationUnread);badge.classList.toggle("hidden",!notificationUnread)}
+ const trigger=$("toggleNotificationPanel");
+ if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread messages":"No unread messages")}
+ const unread=notifications.filter(n=>!n.read_at);
+ if(list)list.innerHTML=unread.length?unread.map(n=>'<button type="button" class="unread-focus-item" data-notification-id="'+esc(n.id)+'"><span class="unread-focus-dot"></span><span><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new update.")+'</small><time>'+esc(time(n.created_at))+'</time></span><b>Read ↗</b></button>').join(""):'<div class="unread-focus-empty"><strong>You’re all caught up</strong><span>No unread messages remaining.</span></div>';
+ const overlay=$("unreadFocusOverlay");
+ if(!notificationUnread&&overlay)overlay.classList.add("hidden");
 }
+
 async function loadNotifications(){
  if(!user)return;if(notificationLoading){notificationRefreshPending=true;return}notificationLoading=true;notificationRefreshPending=false;
- try{const [list,count]=await Promise.all([db.from("ctr_notifications").select("*").order("created_at",{ascending:false}).limit(50),db.from("ctr_notifications").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).is("read_at",null)]);if(list.error)throw list.error;if(count.error)throw count.error;notifications=list.data||[];notificationUnread=count.count||0;renderNotificationCentre()}
+ try{const [list,count]=await Promise.all([db.from("ctr_notifications").select("*").eq("recipient_id",user.id).is("read_at",null).order("created_at",{ascending:false}).limit(100),db.from("ctr_notifications").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).is("read_at",null)]);if(list.error)throw list.error;if(count.error)throw count.error;notifications=list.data||[];notificationUnread=count.count||0;renderNotificationCentre()}
  catch(e){const list=$("notificationList");if(list)list.innerHTML='<div class="empty-state">Notifications unavailable. '+esc(e.message)+'</div>';console.warn("CTR notification centre unavailable",e)}
  finally{notificationLoading=false;if(notificationRefreshPending){notificationRefreshPending=false;queueMicrotask(()=>loadNotifications())}}
 }
@@ -456,12 +462,11 @@ async function markAllNotificationsRead(){
  if(!user||!notificationUnread)return;
  const {error}=await db.from("ctr_notifications").update({read_at:new Date().toISOString()}).eq("recipient_id",user.id).is("read_at",null);
  if(error){status("Could not mark notifications read: "+error.message);return}
- notifications=notifications.map(n=>({...n,read_at:n.read_at||new Date().toISOString()}));notificationUnread=0;renderNotificationCentre();
+ notifications=[];notificationUnread=0;renderNotificationCentre();$("unreadFocusOverlay")?.classList.add("hidden");
 }
 async function openNotification(item){
  if(!item)return;
- if(!item.read_at){const {error}=await db.from("ctr_notifications").update({read_at:new Date().toISOString()}).eq("id",item.id).eq("recipient_id",user.id);if(!error){item.read_at=new Date().toISOString();notificationUnread=Math.max(0,notificationUnread-1);renderNotificationCentre()}}
- $("notificationPanel").classList.add("hidden");$("toggleNotificationPanel").setAttribute("aria-expanded","false");
+ if(!item.read_at){const readAt=new Date().toISOString();const {error}=await db.from("ctr_notifications").update({read_at:readAt}).eq("id",item.id).eq("recipient_id",user.id).is("read_at",null);if(error){status("Could not mark message as read: "+error.message);return}item.read_at=readAt;notifications=notifications.filter(n=>n.id!==item.id);notificationUnread=Math.max(0,notificationUnread-1);renderNotificationCentre()}
  if(item.kind==="direct"&&item.actor_id){await loadDirect();openDirectConversation(item.actor_id);showView("direct")}
  else if(item.kind==="followup"){showView("followups")}
  else{showView("group");if(item.reference_id){const card=document.querySelector('[data-note-id="'+CSS.escape(item.reference_id)+'"]');card?.scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -576,9 +581,8 @@ $("forgotPassword").onclick=async()=>{if(!db){status("Connecting to sign-in serv
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 $("refreshData").onclick=refreshMessages;
 $("enableNotifications")?.addEventListener("click",enableNotifications);
-$("toggleNotificationPanel")?.addEventListener("click",async()=>{const panel=$("notificationPanel"),opening=panel.classList.contains("hidden");panel.classList.toggle("hidden",!opening);$("toggleNotificationPanel").setAttribute("aria-expanded",String(opening));if(opening)await loadNotifications()});
-$("markAllNotifications")?.addEventListener("click",markAllNotificationsRead);
-$("notificationList")?.addEventListener("click",e=>{const row=e.target.closest("[data-notification-id]");if(row){const item=notifications.find(n=>n.id===row.dataset.notificationId);openNotification(item)}});
+$("toggleNotificationPanel")?.addEventListener("click",async()=>{if(!notificationUnread)await loadNotifications();if(notificationUnread){$("unreadFocusOverlay")?.classList.remove("hidden");renderNotificationCentre()}});
+$("unreadFocusList")?.addEventListener("click",e=>{const row=e.target.closest("[data-notification-id]");if(row){const item=notifications.find(n=>n.id===row.dataset.notificationId);openNotification(item)}});
 
 $("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
 $("directRecipient").onchange=()=>{selectedDirectRecipient=$("directRecipient").value||"";selectedDirectKey=selectedDirectRecipient?directPairKey(user.id,selectedDirectRecipient):"";renderDirect()};
