@@ -1401,9 +1401,7 @@ body.dimension-flipping .shell{transform-origin:50% 50%;transform-style:preserve
 body.dimension-flipping .shell>*{transform-origin:50% 50%;backface-visibility:hidden;animation:workspace-columns-flow 3s cubic-bezier(.22,.72,.18,1) both}
 body.dimension-flipping .dimension-globe{animation:globe-emerge 3s cubic-bezier(.22,.72,.18,1) both}
 .dimension-flash{position:fixed;inset:-10vmax;z-index:100001;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,255,255,.98) 0%,rgba(165,239,255,.86) 14%,rgba(75,139,220,.42) 37%,transparent 70%);transform:scale(.05) rotate(0);mix-blend-mode:screen}
-body.dimension-flipping .dimension-flash{animation:dimension-water-flash 3s ease-in-out both}
-@keyframes workspace-globe-fold{
-0%{transform:perspective(1500px) scale(1) rotateY(0) rotateZ(0);border-radius:0;clip-path:inset(0 round 0);filter:brightness(1)}
+body.dimension-flipping 0%{transform:perspective(1500px) scale(1) rotateY(0) rotateZ(0);border-radius:0;clip-path:inset(0 round 0);filter:brightness(1)}
 27%{transform:perspective(1500px) scale(.76) rotateY(150deg) rotateZ(18deg);border-radius:38%;clip-path:inset(0 round 38%);filter:brightness(1.18) saturate(1.12)}
 52%{transform:perspective(1500px) scale(.24) rotateY(720deg) rotateZ(180deg);border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%);filter:brightness(1.22) saturate(1.12)}
 75%{transform:perspective(1500px) scale(.76) rotateY(900deg) rotateZ(342deg);border-radius:38%;clip-path:inset(0 round 38%);filter:brightness(1.18)}
@@ -1420,11 +1418,5 @@ body.dimension-flipping .dimension-flash{animation:dimension-water-flash 3s ease
 34%{opacity:1;transform:translate(-50%,-50%) scale(.65) rotate(90deg)}
 52%{opacity:1;transform:translate(-50%,-50%) scale(1.04) rotate(220deg)}
 68%{opacity:1;transform:translate(-50%,-50%) scale(.72) rotate(350deg)}
-}
-@keyframes dimension-water-flash{
-0%,100%{opacity:0;transform:scale(.05) rotate(0)}
-27%{opacity:.78;transform:scale(.72) rotate(100deg)}
-50%{opacity:1;transform:scale(1.8) rotate(230deg)}
-75%{opacity:.62;transform:scale(1.1) rotate(330deg)}
 }
 @media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .shell>*,body.dimension-flipping .dimension-globe,.dimension-portal.is-portal-active .chameleon-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
