@@ -1340,3 +1340,32 @@ body:not(.theme-light) .chameleon-switch .cham-body{fill:#8b82ec;stroke:#d1c8ff}
 @keyframes chameleon-morph{0%{transform:scale(1) rotate(0)}22%{transform:scale(1.16,.82) rotate(-5deg)}48%{transform:scale(.9,1.14) rotate(7deg)}72%{transform:scale(1.08,.94) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}@keyframes chameleon-spark{0%{opacity:0;transform:scale(.2) rotate(-35deg)}35%{opacity:1;transform:scale(1.5) rotate(35deg)}100%{opacity:0;transform:scale(.5) rotate(80deg)}}@keyframes chameleon-landscape{0%,100%{filter:brightness(1)}45%{filter:brightness(1.5) saturate(1.4)}}@keyframes chameleon-blink{0%,40%,100%{opacity:1}45%,52%{opacity:.12}}
 .chameleon-switch:focus-visible{outline:2px solid var(--accent-2)!important;outline-offset:3px!important}@media(prefers-reduced-motion:reduce){.chameleon-switch *{animation:none!important;transition:none!important}}
 .theme-pull .pull-cord,.theme-pull .pull-handle,.theme-pull .reality-lever,.theme-pull .reality-machine-body,.theme-pull .reality-flash{display:none!important}
+
+
+/* DIMENSION PORTAL — full-screen world flip with a portal flash. */
+.theme-pull.dimension-portal{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:62px!important;min-width:62px!important;height:54px!important;margin:0 2px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important;color:var(--text)!important}
+.dimension-portal .portal-icon{width:43px;height:43px;overflow:visible;display:block;filter:drop-shadow(0 0 5px rgba(141,125,255,.28));transition:transform .5s ease,filter .5s ease}
+.dimension-portal .portal-orbit{fill:none;stroke:#9b8bff;stroke-width:2.4;stroke-linecap:round;transform-origin:32px 32px;transition:stroke .45s ease}
+.dimension-portal .orbit-outer{stroke-dasharray:5 4;stroke:#7edbe8}.dimension-portal .orbit-inner{stroke-dasharray:3 5;stroke:#b9a6ff}
+.dimension-portal .portal-core{fill:#a99aff;stroke:#e3dcff;stroke-width:1.4;transition:fill .45s ease}
+.dimension-portal .portal-land{fill:#4b3c9e;transition:fill .45s ease}
+.dimension-portal .portal-star{fill:#fff;filter:drop-shadow(0 0 3px #fff)}
+.dimension-portal .portal-caption{font:700 6px/1 "DM Sans",sans-serif;letter-spacing:1.2px;color:var(--muted);margin-top:-1px}
+body.theme-light .dimension-portal .portal-core{fill:#ffd16e;stroke:#fff1c8}
+body.theme-light .dimension-portal .portal-land{fill:#4f9e8b}
+body.theme-light .dimension-portal .orbit-outer{stroke:#55b9c9}
+body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
+.dimension-portal:hover .portal-icon{transform:scale(1.08) rotate(8deg);filter:drop-shadow(0 0 9px rgba(150,130,255,.65))}
+.dimension-portal.is-portal-active .portal-icon{animation:portal-spin .95s cubic-bezier(.2,.7,.2,1)}
+.dimension-portal.is-portal-active .orbit-inner{animation:portal-orbit 1s ease-in-out}
+.dimension-portal.is-portal-active .portal-core{animation:portal-core-pulse .95s ease-in-out}
+@keyframes portal-spin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(210deg) scale(1.35)}100%{transform:rotate(540deg) scale(1)}}
+@keyframes portal-orbit{0%,100%{transform:rotate(0)}50%{transform:rotate(-180deg) scale(1.22)}}
+@keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
+.dimension-flash{position:fixed;inset:-10vmax;z-index:99999;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(255,255,255,.98) 0%,rgba(190,180,255,.88) 13%,rgba(80,67,160,.42) 34%,transparent 68%);transform:scale(.08) rotate(0);mix-blend-mode:screen}
+body.dimension-flipping .dimension-flash{animation:dimension-flash-burst 1.18s cubic-bezier(.2,.7,.2,1) both}
+body.dimension-flipping .shell{transform-origin:50% 50%;backface-visibility:hidden;animation:dimension-screen-flip 1.18s cubic-bezier(.25,.75,.2,1) both}
+body.dimension-flipping .topbar,body.dimension-flipping .chat{backface-visibility:hidden}
+@keyframes dimension-flash-burst{0%{opacity:0;transform:scale(.08) rotate(0)}24%{opacity:1;transform:scale(.8) rotate(80deg)}52%{opacity:1;transform:scale(1.8) rotate(180deg)}100%{opacity:0;transform:scale(2.8) rotate(280deg)}}
+@keyframes dimension-screen-flip{0%{transform:perspective(1600px) rotateY(0) scale(1);filter:brightness(1)}38%{transform:perspective(1600px) rotateY(78deg) scale(.92);filter:brightness(1.8)}52%{transform:perspective(1600px) rotateY(180deg) scale(.94);filter:brightness(2.1)}100%{transform:perspective(1600px) rotateY(360deg) scale(1);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){body.dimension-flipping .shell,body.dimension-flipping .dimension-flash,.dimension-portal.is-portal-active .portal-icon,.dimension-portal.is-portal-active .orbit-inner,.dimension-portal.is-portal-active .portal-core{animation-duration:.01ms!important}}
