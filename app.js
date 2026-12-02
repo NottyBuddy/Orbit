@@ -806,7 +806,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    if(startY===null || e.pointerId!==pointerId) return;
    const pulled=distance>=18;
    reset();
-   if(pulled) toggle();
+   if(pulled || distance<18) toggle();
  });
  sw.addEventListener("pointercancel",reset);
  sw.addEventListener("lostpointercapture",reset);

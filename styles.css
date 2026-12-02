@@ -1254,3 +1254,34 @@ body.theme-light .unread-focus-card{background:rgba(250,249,247,.98);color:#1717
 .unread-focus-item{width:100%;display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:11px;text-align:left;padding:13px 12px;border-radius:13px;background:rgba(255,255,255,.075);color:inherit}.theme-light .unread-focus-item{background:rgba(20,20,25,.055)}.unread-focus-dot{width:8px;height:8px;border-radius:50%;background:#8cdbb6;box-shadow:0 0 12px rgba(140,219,182,.45)}
 .unread-focus-item strong,.unread-focus-item small,.unread-focus-item time{display:block}.unread-focus-item strong{font-size:12px}.unread-focus-item small{font-size:11px;line-height:1.45;opacity:.78;margin-top:3px}.unread-focus-item time{font-size:9px;opacity:.55;margin-top:5px}.unread-focus-item>b{font-size:10px;white-space:nowrap;color:#a9dfc5}.theme-light .unread-focus-item>b{color:#236e4b}.unread-focus-empty{display:grid;gap:5px;place-items:center;padding:32px 12px}.unread-focus-empty strong{font-size:15px}.unread-focus-empty span{font-size:11px;opacity:.65}
 @media(max-width:700px){.unread-focus-overlay{padding:12px}.unread-focus-card{max-height:82svh;border-radius:17px;padding:17px}.unread-focus-item{grid-template-columns:8px minmax(0,1fr);gap:9px}.unread-focus-item>b{grid-column:2}}
+
+
+/* Mood Bot: playful character + physical pull lever, isolated to the theme control. */
+.theme-pull.mood-bot{width:48px!important;min-width:48px!important;height:64px!important;align-items:center!important;padding-top:0!important;margin:0 1px!important;gap:0!important;cursor:pointer!important}
+.moodbot-character{position:relative;z-index:2;display:flex;width:42px;height:40px;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18));transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+.moodbot-svg{width:42px;height:39px;overflow:visible}
+.moodbot-antenna,.moodbot-ear,.moodbot-neck{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.moodbot-signal{fill:#d7a85a;stroke:currentColor;stroke-width:1}
+.moodbot-head{fill:#e9e3d8;stroke:#8f796b;stroke-width:1.4}
+.moodbot-visor{fill:#fffaf0;stroke:#b8a998;stroke-width:1}
+.moodbot-eyes{fill:#6c8f72}
+.moodbot-smile{fill:none;stroke:#6c8f72;stroke-width:1.7;stroke-linecap:round}
+.moodbot-cheek{fill:none;stroke:#d58d83;stroke-width:2.3;stroke-linecap:round}
+.moodbot-neck{stroke-width:2.2}
+body:not(.theme-light) .moodbot-character{filter:drop-shadow(0 0 7px rgba(116,193,255,.26))}
+body:not(.theme-light) .moodbot-head{fill:#30334a;stroke:#8e8dba}
+body:not(.theme-light) .moodbot-visor{fill:#111827;stroke:#79c9ee}
+body:not(.theme-light) .moodbot-eyes{fill:#72e8ff}
+body:not(.theme-light) .moodbot-smile{stroke:#a28cff}
+body:not(.theme-light) .moodbot-cheek{stroke:#8e73ff}
+body:not(.theme-light) .moodbot-signal{fill:#8c7bff}
+body:not(.theme-light) .moodbot-ear,body:not(.theme-light) .moodbot-antenna,body:not(.theme-light) .moodbot-neck{stroke:#a9a0ff}
+.moodbot-lever{height:18px!important;margin-top:-1px!important;width:2px!important;background:currentColor!important;opacity:.88}
+.moodbot-lever .pull-handle{width:8px!important;height:8px!important;border:0!important;background:#c49a62!important;box-shadow:0 0 0 2px rgba(196,154,98,.2),0 1px 4px rgba(0,0,0,.25)!important}
+body:not(.theme-light) .moodbot-lever .pull-handle{background:#9b8cff!important;box-shadow:0 0 0 2px rgba(155,140,255,.2),0 0 8px rgba(155,140,255,.65)!important}
+.theme-pull.mood-bot.is-pulling .moodbot-character{transform:translateY(-2px) rotate(-5deg) scale(1.04)}
+.theme-pull.mood-bot.is-pulled .moodbot-character{animation:moodbot-happy .38s ease}
+.theme-pull.mood-bot.is-pulled .moodbot-eyes{animation:moodbot-blink .38s ease}
+@keyframes moodbot-happy{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-4px) rotate(7deg)}70%{transform:translateY(1px) rotate(-4deg)}}
+@keyframes moodbot-blink{0%,100%{opacity:1}45%{opacity:.08}}
+@media(max-width:700px){.theme-pull.mood-bot{width:40px!important;min-width:40px!important;height:58px!important}.moodbot-character,.moodbot-svg{width:36px;height:35px}.moodbot-lever{height:17px!important}}
