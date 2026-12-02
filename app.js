@@ -818,17 +818,13 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    piece.style.setProperty("--orbit-delay",(-index*.095)+"s");
    dataField.append(piece);
   });
-  const flash=document.createElement("div");
-  flash.className="dimension-flash";
-  flash.setAttribute("aria-hidden","true");
-  document.body.append(globe,dataField,flash);
-  window.setTimeout(()=>setTheme(nextTheme),1040);
+  document.body.append(globe,dataField);
+  window.setTimeout(()=>setTheme(nextTheme),1500);
   window.setTimeout(()=>{
    document.body.classList.remove("dimension-flipping");
    portal.classList.remove("is-portal-active");
    globe.remove();
    dataField.remove();
-   flash.remove();
    portal.setAttribute("aria-pressed",String(nextTheme==="light"));
    portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
    portal.setAttribute("aria-label",portal.title);
