@@ -1380,7 +1380,20 @@ body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 @keyframes portal-orbit{0%,100%{transform:rotate(0)}50%{transform:rotate(-360deg) scale(1.22)}}
 @keyframes portal-core-pulse{0%,100%{r:11;filter:brightness(1)}45%{r:15;filter:brightness(2.3)}}
 
-/* The interface folds into a small rotating globe, then unfolds in the new theme. */
+
+/* Live interface labels orbit the water-glass globe; keep them transparent and in their native UI colors. */
+.dimension-data-field{position:fixed;z-index:100000;left:50%;top:50%;width:0;height:0;pointer-events:none;perspective:1100px;transform-style:preserve-3d}
+.dimension-data-piece{position:absolute;left:0;top:0;display:block;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:0 1px 12px rgba(8,15,35,.52),0 0 5px rgba(225,248,255,.38);transform-origin:center;backface-visibility:hidden;opacity:0;animation:globe-data-orbit 2.08s cubic-bezier(.18,.68,.2,1) both;animation-delay:var(--orbit-delay);will-change:transform,opacity}
+@keyframes globe-data-orbit{
+0%{opacity:0;transform:translate(-50%,-50%) translate3d(0,0,-80px) rotateY(0) scale(.55)}
+18%{opacity:0;transform:translate(-50%,-50%) translate3d(0,0,-80px) rotateY(0) scale(.55)}
+31%{opacity:.96;transform:translate(-50%,-50%) rotateY(var(--orbit-angle)) translate3d(0,var(--orbit-y),var(--orbit-radius)) rotateY(calc(0deg - var(--orbit-angle))) scale(1)}
+52%{opacity:1;transform:translate(-50%,-50%) rotateY(calc(var(--orbit-angle) + 210deg)) translate3d(0,var(--orbit-y),var(--orbit-radius)) rotateY(calc(0deg - var(--orbit-angle) - 210deg)) scale(1.03)}
+76%{opacity:.9;transform:translate(-50%,-50%) rotateY(calc(var(--orbit-angle) + 420deg)) translate3d(0,var(--orbit-y),var(--orbit-radius)) rotateY(calc(0deg - var(--orbit-angle) - 420deg)) scale(.94)}
+100%{opacity:0;transform:translate(-50%,-50%) translate3d(0,0,-80px) rotateY(720deg) scale(.5)}
+}
+@media(max-width:650px){.dimension-data-piece{max-width:130px;font-size:10px!important}.dimension-globe{width:min(70vmin,420px)}}
+\n/* The interface folds into a small rotating globe, then unfolds in the new theme. */
 .dimension-globe{position:fixed;z-index:100000;left:50%;top:50%;width:min(64vmin,520px);aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;overflow:hidden;transform:translate(-50%,-50%) scale(.02) rotate(-35deg);transform-style:preserve-3d;background:radial-gradient(circle at 31% 25%,rgba(255,255,255,.98) 0 2%,rgba(133,229,237,.95) 7%,rgba(39,151,184,.98) 28%,rgba(12,54,108,1) 67%,rgba(4,13,43,1) 100%);box-shadow:inset -34px -22px 55px rgba(0,0,35,.65),inset 16px 12px 35px rgba(255,255,255,.55),0 0 65px rgba(99,211,242,.75)}
 .dimension-globe:before{content:"";position:absolute;inset:-15%;border-radius:50%;background:repeating-radial-gradient(ellipse at 48% 50%,transparent 0 19px,rgba(211,249,255,.42) 20px 21px,transparent 22px 39px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(220,250,255,.3) 28px 29px,transparent 30px 55px);transform:rotate(-22deg) scaleX(.7);border-radius:50%;mix-blend-mode:screen}
 .dimension-globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 28%,rgba(255,255,255,.42) 43%,transparent 51%),radial-gradient(ellipse at 28% 25%,rgba(255,255,255,.55),transparent 42%);box-shadow:inset -28px -12px 35px rgba(0,9,49,.55)}
