@@ -1631,7 +1631,7 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 @media(max-width:720px){.topbar>.lamp-story .lamp-set{left:5%;right:5%}.topbar>.lamp-story .lamp-walker{left:88px}}
 /* The intermediate Blue and Yellow themes retain the supplied background artwork, tinted to their palette. */
 body.theme-dark-mid:before{background-image:linear-gradient(115deg,rgba(12,48,88,.72),rgba(18,59,103,.48)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
-body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(242,195,57,.66),rgba(255,224,112,.48)),url("./Light.png")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(242,195,57,.66),rgba(255,224,112,.48)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
 body.theme-dark-mid:after,body.theme-light-mid:after{background:none!important;background-image:none!important;filter:none!important}
 @media(prefers-reduced-motion:reduce){.topbar>.lamp-story *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -1736,7 +1736,7 @@ body.theme-dark-mid:before{
 }
 body.theme-light-mid:before{
  content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
- background-image:linear-gradient(115deg,rgba(235,190,65,.46),rgba(255,224,112,.24)),url("./Light.png")!important;
+ background-image:linear-gradient(115deg,rgba(235,190,65,.46),rgba(255,224,112,.24)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important
 }
 body.theme-dark-mid:after{content:""!important;position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(7,20,43,.14),rgba(7,20,43,.38))!important}
@@ -1770,7 +1770,7 @@ body.theme-dark-mid .topbar,body.theme-light-mid .topbar{backdrop-filter:blur(9p
 
 /* Visible mid-theme photo backdrops with translucent UI surfaces. */
 body.theme-dark-mid:before{background-image:linear-gradient(115deg,rgba(8,34,70,.38),rgba(18,72,128,.20)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
-body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(235,190,65,.32),rgba(255,224,112,.14)),url("./Light.png")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
+body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(235,190,65,.32),rgba(255,224,112,.14)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
 body.theme-dark-mid:after{background:linear-gradient(180deg,rgba(7,20,43,.10),rgba(7,20,43,.24))!important}
 body.theme-light-mid:after{background:linear-gradient(180deg,rgba(255,241,190,.06),rgba(143,105,31,.10))!important}
 body.theme-dark-mid{--surface:rgba(35,45,70,.62);--surface-2:rgba(35,50,79,.72);--surface-3:rgba(40,55,86,.82)}
@@ -1797,7 +1797,7 @@ body.theme-dark-mid{
 }
 body.theme-light-mid{
  background-color:#F4D66F!important;
- background-image:linear-gradient(115deg,rgba(235,190,65,.24),rgba(255,224,112,.12)),url("/Orbit/Light.png?v=7")!important;
+ background-image:linear-gradient(115deg,rgba(235,190,65,.24),rgba(255,224,112,.12)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
 }
 body.theme-dark-mid:before,body.theme-light-mid:before{background:none!important;background-image:none!important}
