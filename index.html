@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#100d1b"><title>IndiNext Orbit — Sales Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=lamp-story-motion-final-20261203">
+<link rel="stylesheet" href="styles.css?v=topbar-lamp-story-sequence-20261203">
 <!-- Supabase is loaded asynchronously by app.js with CDN fallbacks. -->
 </head>
 <body>
@@ -25,6 +25,13 @@
 <section id="appView" class="app-view hidden">
 <div class="main-area">
 <header class="topbar glass">
+<div class="lamp-story scene-dark" id="lampStory" aria-hidden="true">
+ <div class="lamp-set">
+  <span class="lamp l1"><b></b></span><span class="lamp l2"><b></b></span><span class="lamp l3"><b></b></span><span class="lamp l4"><b></b></span>
+ </div>
+ <div class="lamp-bed"><span class="bed-head"></span><span class="bed-mattress"></span><span class="sleep-person"><i></i></span><span class="sleep-z">Zz</span></div>
+ <div class="lamp-walker"><span class="walker-head"></span><span class="walker-body"></span><span class="walker-arm"></span><span class="walker-leg leg-a"></span><span class="walker-leg leg-b"></span></div>
+</div>
 <div class="brand compact"><div class="brand-mark"><img class="ctr-emblem" src="orbit-logo-transparent.png" alt="IndiNext Orbit logo"></div><div><div class="brand-name">INDINEXT<br>ORBIT</div><div class="brand-sub">SALES WORKSPACE</div></div></div>
 <nav class="top-nav" aria-label="Workspace navigation">
 <button class="top-nav-btn active" data-view="group" title="Group Chat" aria-label="Group Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><span class="nav-label">Group Chat</span><span id="groupUnread" class="unread-badge hidden">0</span></button>
@@ -35,18 +42,7 @@
 <div class="global-search-wrap" data-tooltip="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr-only" for="globalSearch">Search all CRM records</label><input id="globalSearch" type="search" placeholder="Search" aria-label="Search all CRM records"><div id="globalSearchResults" class="global-search-results hidden" role="region" aria-live="polite"></div></div>
 </nav>
 <div class="top-meta"><span class="live-dot" title="Live"></span><span class="live-label">Live</span><span class="divider"></span><span id="userEmail">—</span><button id="toggleNotificationPanel" class="header-icon-btn notification-toggle" type="button" title="Unread messages" aria-label="Show unread messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationBadge" class="notification-badge hidden">0</span><span class="unread-button-label">Unread</span></button><button id="refreshData" class="header-icon-btn" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button><button id="signOut" class="header-icon-btn" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button><button id="themePull" class="theme-pull dimension-portal" type="button" title="Change theme" aria-label="Change theme" aria-pressed="false">
-<svg class="lamp-control-scene" viewBox="0 0 104 54" role="img" aria-label="A sleeper wakes and walks along four lamps as the theme changes">
- <g class="story-lamps">
-  <g class="story-lamp" transform="translate(31 3)"><path class="lamp-wire" d="M0 0v7"/><path class="lamp-shade" d="M-6 8h12l-2 7h-8z"/><path class="lamp-bulb" d="M-3 15h6v3h-6z"/></g>
-  <g class="story-lamp" transform="translate(49 3)"><path class="lamp-wire" d="M0 0v7"/><path class="lamp-shade" d="M-6 8h12l-2 7h-8z"/><path class="lamp-bulb" d="M-3 15h6v3h-6z"/></g>
-  <g class="story-lamp" transform="translate(67 3)"><path class="lamp-wire" d="M0 0v7"/><path class="lamp-shade" d="M-6 8h12l-2 7h-8z"/><path class="lamp-bulb" d="M-3 15h6v3h-6z"/></g>
-  <g class="story-lamp" transform="translate(85 3)"><path class="lamp-wire" d="M0 0v7"/><path class="lamp-shade" d="M-6 8h12l-2 7h-8z"/><path class="lamp-bulb" d="M-3 15h6v3h-6z"/></g>
- </g>
- <g class="story-bed"><path d="M4 44V29m0 10h25v5H4" class="bed-line"/><path d="M8 38c0-5 5-7 10-5 4 1 6 4 6 7H8z" class="bed-blanket"/><path d="M18 24l3-3m1 5 4-1" class="sleep-zzz"/></g>
- <g class="story-sleeper"><circle cx="13" cy="29" r="4.5" class="story-head"/><path d="M17 31l7 4m-6-2 3 5m-3-5-4 4" class="person-line"/></g>
- <g class="story-walker"><circle cx="13" cy="25" r="4.5" class="story-head"/><path d="M13 30v10m0-7-6 5m6-5 6 3m-6 4-5 7m5-7 6 6" class="person-line"/></g>
- <path d="M3 49h96" class="ground-line"/>
-</svg><span class="portal-caption">THEME</span></button></div>
+<svg class="theme-lamp-trigger" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-5-6a7 7 0 1 1 6 0c-.8.5-1 1.1-1 2h-4c0-.9-.2-1.5-1-2Z"/></svg><span class="portal-caption">THEME</span></button></div>
 </header>
 <div id="unreadFocusOverlay" class="unread-focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Unread messages"><section class="unread-focus-card"><div class="unread-focus-heading"><span class="unread-focus-eyebrow">INBOX FOCUS</span><h2>Unread messages</h2><p>Open each update to mark it as read. Your workspace returns to normal when all are read.</p></div><div id="unreadFocusList" class="unread-focus-list"><div class="empty-state">Loading unread messages…</div></div></section></div>
 
@@ -83,4 +79,4 @@
 </div>
 <footer class="app-footer">INDINEXT ORBIT · SALES WORKSPACE <span>Updates sync across signed-in users</span></footer>
 </div>
-</section></main><script src="app.js?v=lamp-story-motion-final-20261203"></script></body></html>
+</section></main><script src="app.js?v=topbar-lamp-story-sequence-20261203"></script></body></html>
