@@ -849,7 +849,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    person.classList.remove("is-resting");
    person.classList.add("is-walking");
   }else{
-   currentX=0;person.style.transform="translateX(0)";person.classList.add("is-resting");person.classList.remove("is-walking");
+   currentX=0;person.style.transform="translateX(0) rotate(90deg) scale(.78)";person.classList.add("is-resting");person.classList.remove("is-walking");
   }
  };
  const paint=stage=>{
@@ -871,6 +871,8 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   if(!next)return;
   button.dataset.animating="1";
   if(forward){
+   // After a completed reverse cycle, relight lamp 1 on arrival, then continue to lamp 2.
+   if(from==="dark"&&allOffAtDark){await moveTo(lamp(1));lamp(1)?.classList.add("is-lit");await wait(750);allOffAtDark=false;}
    // Dark already has lamp 1 lit; walk to the next lamp before lighting it.
    const nextLampNumber=stages.indexOf(next)+1;
    await moveTo(lamp(nextLampNumber));
