@@ -68,7 +68,6 @@ test("authenticated agent can use all workspace sections and open Direct Chat", 
     ["personal", "#personalView"],
     ["direct", "#directView"],
     ["followups", "#followupsView"],
-    ["dashboard", "#dashboardView"],
   ];
   for (const [view, selector] of sections) {
     await page.locator('[data-view="' + view + '"]').click();
@@ -85,8 +84,6 @@ test("authenticated agent can use all workspace sections and open Direct Chat", 
   await firstContact.click();
   await expect(page.locator("#directInput")).toBeEnabled();
   await expect(page.locator("#directForm button[type=submit]")).toBeEnabled();
-  await page.locator('[data-view="dashboard"]').click();
-  await expect(page.locator("#exportCrmData")).toBeHidden();
   await page.locator('[data-view="direct"]').click();
   // The theme toggle is inside the authenticated app shell, which is hidden
   // on the public sign-in screen. Apply the same theme class directly so this
@@ -121,14 +118,15 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
   await completeAvatarGate(page);
   const group = page.locator("#groupView");
-  await expect(group).toBeHidden();
-  await expect(page.locator("#personalView")).toBeVisible();
+  await expect(group).toBeVisible();
+  await expect(page.locator("#personalView")).toBeHidden();
   for (const view of ["direct", "followups", "dashboard"]) {
     await page.locator('[data-view="' + view + '"]').click();
     await expect(group).toBeHidden();
     await expect(page.locator("#" + view + "View")).toBeVisible();
   }
-  await expect(page.locator('[data-view="group"]')).toHaveCount(0);
+  await expect(page.locator('[data-view="group"]')).toHaveCount(1);
+  await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
   await expect(group).toBeHidden();
 });
 test("authenticated admin can inspect agent conversations and activity", async ({ page }) => {
@@ -144,10 +142,7 @@ test("authenticated admin can inspect agent conversations and activity", async (
   await page.locator("#authSubmit").click();
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
   await completeAvatarGate(page);
-  await page.locator('[data-view="dashboard"]').click();
-  await expect(page.locator("#dashboardView")).toBeVisible();
-  await expect(page.locator("#agentDashboard")).toBeVisible();
-  await expect(page.locator("#exportCrmData")).toBeVisible();
+  await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
   const agent = page.locator("#agentDashboard [data-audit-agent]").first();
   await expect(agent).toBeVisible({ timeout: 20000 });
   await agent.click();
@@ -161,6 +156,21 @@ test("authenticated admin can inspect agent conversations and activity", async (
     await page.locator("[data-audit-back-list]").click();
   }
   expect(pageErrors, "Uncaught JavaScript errors in admin audit").toEqual([]);
+});
+
+
+test("Workspace navigation contains only Notes, Personal, Direct Msgs and Follow-ups", async ({ page }) => {
+  await page.goto("./");
+  const nav = page.locator(".top-nav > button[data-view]");
+  await expect(nav).toHaveCount(4);
+  await expect(nav.nth(0)).toContainText("Notes");
+  await expect(nav.nth(1)).toContainText("Personal");
+  await expect(nav.nth(2)).toContainText("Direct Msgs");
+  await expect(nav.nth(3)).toContainText("Follow-ups");
+  await expect(page.locator('.top-nav [data-view="dashboard"]')).toHaveCount(0);
+  await expect(page.locator('.top-nav [data-view="group"]')).toHaveCount(1);
+  const css = await (await page.request.get(new URL("./styles.css?v=nav-composer-final-check-20261203", "https://nottybuddy.github.io/Orbit/").toString())).text();
+  expect(css).toContain(".composer{margin-top:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}");
 });
 
 test("CTR layout fits desktop and mobile viewports without horizontal overflow", async ({ page }) => {
