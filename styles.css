@@ -1571,3 +1571,8 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 @keyframes lamp-legs{from{stroke-width:2.6}to{stroke-width:3.8}}
 .theme-pull .portal-caption{font-size:8px;line-height:10px;letter-spacing:1.4px;font-weight:800;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.lamp-control-scene *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Keep one visible figure while it transitions from the bed into its walking pose. */
+.lamp-control-scene.move-yellow .story-sleeper{opacity:0!important;animation:none!important}
+.lamp-control-scene.move-yellow .story-walker{opacity:1!important;animation:lamp-walk-mid 1.5s cubic-bezier(.2,.7,.2,1) forwards}
