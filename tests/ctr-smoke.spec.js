@@ -27,7 +27,7 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   const assets = await Promise.all(["./styles.css?v=remove-shared-notes-page-20261203", "./app.js?v=nav-composer-final-check-20261203", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
   expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200]);
-  const cssSource=await (await request.get(new URL("./styles.css?v=nav-composer-final-check-20261203","https://nottybuddy.github.io/Orbit/").toString())).text();
+  const cssSource=await (await request.get(new URL("./styles.css?v=whatsapp-direct-inbox-20261203","https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(cssSource).toContain("Dark.png");
   expect(cssSource).toContain("Light.png");
   expect(pageErrors, "Uncaught JavaScript errors").toEqual([]);
@@ -78,6 +78,9 @@ test("authenticated agent can use all workspace sections and open Direct Chat", 
   await expect(page.locator("#directInboxList")).toBeVisible();
   await expect(page.locator("#directForm")).toBeVisible();
   await expect(page.locator("#dmNewRecipient")).toBeAttached();
+  await expect(page.locator("#dmComposeHint")).toBeEmpty();
+  await expect(page.locator("#directRecipient")).toBeHidden();
+  await expect(page.locator("#globalSearch")).toBeAttached();
   await expect(page.locator("#directInboxList")).not.toContainText("Chats could not be loaded", { timeout: 20000 });
   const firstContact = page.locator("#directInboxList button.dm-conversation").first();
   await expect(firstContact).toBeVisible({ timeout: 20000 });
@@ -141,6 +144,8 @@ test("Workspace navigation contains only Personal, Direct Msgs and Follow-ups", 
   await expect(page.locator("#groupView")).toBeHidden();
   const css = await (await page.request.get(new URL("./styles.css?v=nav-composer-final-check-20261203", "https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(css).toContain(".composer{margin-top:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}");
+  expect(css).toContain("Direct Messages — one continuous WhatsApp-style workspace");
+  expect(css).toContain(".global-search-wrap{display:none!important}");
 });
 
 test("CTR layout fits desktop and mobile viewports without horizontal overflow", async ({ page }) => {
