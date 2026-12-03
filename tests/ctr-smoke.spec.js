@@ -220,3 +220,47 @@ test("Light Theme wallpaper is rendered behind the app surfaces", async ({ page,
   expect(rendered.imageWidth).toBeGreaterThan(0);
   expect(rendered.imageHeight).toBeGreaterThan(0);
 });
+
+test("Blue and Yellow stages load their wallpapers and use one consistent character", async ({ page, request }) => {
+  await page.goto("./");
+  const darkAsset = await request.get("./Dark.png?theme-check=blue");
+  const lightAsset = await request.get("./Light.png?theme-check=yellow");
+  expect(darkAsset.status(), "Dark.png must load for Blue theme").toBe(200);
+  expect(lightAsset.status(), "Light.png must load for Yellow theme").toBe(200);
+  expect(darkAsset.headers()["content-type"] || "").toContain("image/png");
+  expect(lightAsset.headers()["content-type"] || "").toContain("image/png");
+
+  const blue = await page.evaluate(() => {
+    if (typeof setTheme !== "function") return null;
+    setTheme("dark-mid");
+    return {
+      stage: document.body.dataset.themeStage,
+      wallpaper: getComputedStyle(document.body).backgroundImage
+    };
+  });
+  expect(blue?.stage).toBe("dark-mid");
+  expect(blue?.wallpaper).toContain("Dark.png");
+
+  const yellow = await page.evaluate(() => {
+    setTheme("light-mid");
+    return {
+      stage: document.body.dataset.themeStage,
+      wallpaper: getComputedStyle(document.body).backgroundImage
+    };
+  });
+  expect(yellow.stage).toBe("light-mid");
+  expect(yellow.wallpaper).toContain("Light.png");
+
+  const character = await page.evaluate(() => ({
+    count: document.querySelectorAll("#lampCharacter").length,
+    sleepingPose: !!document.querySelector("#lampCharacter .pose-sleep"),
+    walkingPose: !!document.querySelector("#lampCharacter .pose-walk"),
+    lamps: [...document.querySelectorAll("#lampStory .lamp")].map(el =>
+      [...el.classList].find(name => /^l[1-4]$/.test(name))
+    )
+  }));
+  expect(character.count).toBe(1);
+  expect(character.sleepingPose).toBeTruthy();
+  expect(character.walkingPose).toBeTruthy();
+  expect(character.lamps).toEqual(["l1", "l2", "l3", "l4"]);
+});
