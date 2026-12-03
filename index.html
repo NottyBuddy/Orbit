@@ -88,14 +88,14 @@
 
 <div class="dm-inbox">
 <aside class="dm-list-pane">
-<div class="dm-list-tools"><select id="dmNewRecipient" class="dm-new-recipient" aria-label="Start a new conversation"><option value="">＋ New message</option></select><input id="directSearch" type="search" placeholder="Search conversations…" aria-label="Search conversations"><div class="dm-filter-row"><button class="dm-filter active" data-dm-filter="all" type="button">All</button><button class="dm-filter" data-dm-filter="unread" type="button">Unread</button></div></div>
+<div class="dm-list-tools"><select id="dmNewRecipient" class="dm-new-recipient" aria-label="Start a new conversation"><option value="">＋ New chat</option></select><input id="directSearch" type="search" placeholder="Search conversations…" aria-label="Search conversations"><div class="dm-filter-row"><button class="dm-filter active" data-dm-filter="all" type="button">All</button><button class="dm-filter" data-dm-filter="unread" type="button">Unread</button></div></div>
 <div id="directInboxList" class="dm-inbox-list"><div class="empty-state">Loading conversations…</div></div>
 </aside>
 <section class="dm-thread-pane">
-<header id="dmThreadHeader" class="dm-thread-header"><div class="dm-empty-avatar">⚔</div><div><strong>Select a conversation</strong><small>Your private messages appear here</small></div><span id="directAdminHint" class="direct-hint hidden">Admin view</span></header>
+<header id="dmThreadHeader" class="dm-thread-header"><div class="dm-empty-avatar">✉</div><div><strong>Direct messages</strong><small>Your private conversations</small></div><span id="directAdminHint" class="direct-hint hidden">Admin view</span></header>
 <div id="directNotes" class="dm-thread-messages"><div class="empty-state"><h3>Your messages</h3><p>Select a team member to open a conversation.</p></div></div>
-<div class="dm-compose-wrap"><div id="dmComposeHint" class="dm-compose-hint">Choose a conversation to start messaging.</div>
-<form id="directForm" class="dm-composer"><select id="directRecipient" aria-label="Conversation recipient"><option value="">Choose a team member…</option></select><textarea id="directInput" rows="1" placeholder="Write a message… (paste copied image)" disabled></textarea><label id="dmImageButton" class="dm-image-button" title="Attach an image"><input id="dmImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden disabled><span aria-hidden="true">＋</span><small>Image</small></label><button class="dm-send-btn" type="submit" disabled aria-label="Send message">➤</button></form><div id="dmImagePreview" class="dm-image-preview hidden"></div>
+<div class="dm-compose-wrap"><div id="dmComposeHint" class="dm-compose-hint" aria-hidden="true"></div>
+<form id="directForm" class="dm-composer"><select id="directRecipient" aria-label="Conversation recipient" tabindex="-1" aria-hidden="true"><option value="">Select recipient</option></select><textarea id="directInput" rows="1" placeholder="Message… (paste copied image)" disabled></textarea><label id="dmImageButton" class="dm-image-button" title="Attach an image"><input id="dmImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden disabled><span aria-hidden="true">＋</span><small>Image</small></label><button class="dm-send-btn" type="submit" disabled aria-label="Send message">➤</button></form><div id="dmImagePreview" class="dm-image-preview hidden"></div>
 </div></section></div>
 </section></section>
 </div>
