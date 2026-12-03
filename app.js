@@ -817,9 +817,11 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const lamp=n=>scene.querySelector(".l"+n);
  const allOffKey="orbit_lamp_story_v8_all_off",directionKey="orbit_lamp_story_v8_direction";
- let allOffAtDark=localStorage.getItem(allOffKey)==="1";
+ const oldOff=localStorage.getItem("orbit_lamp_story_v7_all_off"),savedOff=localStorage.getItem(allOffKey);
+ let allOffAtDark=savedOff===null?oldOff==="1":savedOff==="1";
  const stageNow=()=>stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
- let direction=stageNow()==="light"||localStorage.getItem(directionKey)==="-1"?-1:1;
+ const oldDirection=localStorage.getItem("orbit_lamp_story_v7_direction"),savedDirection=localStorage.getItem(directionKey);
+ let direction=stageNow()==="light"?-1:stageNow()==="dark"?1:(savedDirection===null?oldDirection==="-1":savedDirection==="-1")?-1:1;
  let currentX=0;
  const centerX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
  const setPosition=(x,resting=false)=>{
@@ -841,9 +843,9 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  const moveHome=async()=>{
   const duration=Math.max(2700,Math.min(4300,Math.abs(currentX)*8.2));
   person.style.setProperty("transition-duration",duration+"ms","important");
-  setPosition(0,true);
+  person.style.setProperty("transform","translateX(0)","important");
   await wait(duration+180);
-  currentX=0;scene.classList.remove("walking");scene.classList.add("resting");
+  currentX=0;setPosition(0,true);scene.classList.remove("walking");scene.classList.add("resting");
  };
  const setLamp=n=>lamp(n)?.classList.add("is-lit"),clearLamp=n=>lamp(n)?.classList.remove("is-lit");
  const setLampCount=count=>{for(let n=1;n<=4;n++)lamp(n)?.classList.toggle("is-lit",n<=count)};
