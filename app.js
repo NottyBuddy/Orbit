@@ -14,12 +14,7 @@ function setTheme(theme){
  document.body.classList.toggle("theme-light-mid",stage==="light-mid");
  document.body.dataset.themeStage=stage;
  document.documentElement.style.colorScheme=light?"light":"dark";
- const wallpaper=stage==="dark-mid"?'linear-gradient(115deg,rgba(8,34,70,.36),rgba(18,72,128,.18)),url("./Dark.png?v=orbit-wallpaper-20261203")':stage==="light-mid"?'linear-gradient(115deg,rgba(235,190,65,.26),rgba(255,224,112,.12)),url("./Light.png?v=orbit-wallpaper-20261203")':"none";
- document.body.style.backgroundImage=wallpaper;
- document.body.style.backgroundPosition="center center";
- document.body.style.backgroundSize="cover";
- document.body.style.backgroundRepeat="no-repeat";
- document.body.style.backgroundAttachment="fixed";
+ document.body.style.backgroundImage="none";
  const meta=document.querySelector('meta[name="theme-color"]');
  if(meta)meta.content=stage==="light"?"#F7F6F2":stage==="light-mid"?"#F4D66F":stage==="dark-mid"?"#123B67":"#100F19";
  const b=$("themePull");
