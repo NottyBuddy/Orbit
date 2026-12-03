@@ -556,7 +556,14 @@ async function ensureSupabaseLibrary(){
 }
 let authBootPromise=null;
 async function sessionIsActive(){
- try{const {data,error}=await db.rpc("ctr_session_is_active");if(error)throw error;if(data!==true)return false;const {data:member,error:memberError}=await db.from("ctr_team_directory").select("user_id").limit(1);if(memberError)throw memberError;return Array.isArray(member)&&member.length>0}catch(e){console.warn("Session/team validation failed",e);return false}
+ try{
+  const {data,error}=await db.rpc("ctr_session_is_active");
+  if(error)throw error;
+  return data===true;
+ }catch(e){
+  console.warn("Session validation failed",e);
+  return false;
+ }
 }
 async function boot(){
  status("Connecting to sign-in service…",true);$("authRetry")?.classList.add("hidden");
@@ -784,64 +791,23 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Lamp Story: each click completes one deliberate lighting stage.
+// Single right-side theme control: one deliberate stage per click.
 (()=>{
  const button=$("themePull");
  if(!button||button.dataset.lampStoryReady==="1")return;
  button.dataset.lampStoryReady="1";
  const stages=["dark","dark-mid","light-mid","light"];
- const sceneMarkup='<div class="lamp-story" aria-hidden="true"><div class="lamp-bed"><span class="bed-head"></span><span class="bed-mattress"></span><span class="sleep-person"><i></i></span><span class="sleep-z">Zz</span></div><div class="lamp-set"><i class="lamp l1"><b></b></i><i class="lamp l2"><b></b></i><i class="lamp l3"><b></b></i><i class="lamp l4"><b></b></i></div><div class="lamp-walker"><i class="walker-head"></i><i class="walker-body"></i><i class="walker-arm"></i><i class="walker-leg leg-a"></i><i class="walker-leg leg-b"></i></div></div>';
- const ensureScene=()=>{
-  const topbar=document.querySelector(".topbar");
-  if(!topbar)return null;
-  let scene=topbar.querySelector(".lamp-story");
-  if(!scene){topbar.insertAdjacentHTML("beforeend",sceneMarkup);scene=topbar.querySelector(".lamp-story")}
-  return scene;
- };
- const current=()=>{
-  const stored=document.body.dataset.themeStage||localStorage.getItem("orbit_lamp_stage");
-  if(stages.includes(stored))return stored;
-  return document.body.classList.contains("theme-light")?"light":"dark";
- };
- const paintScene=(scene,stage)=>{
-  scene.className="lamp-story scene-"+stage;
-  const count=stage==="light"?4:stage==="light-mid"?2:0;
-  for(let n=1;n<=count;n++)scene.classList.add("lamp-on-"+n);
- };
+ const current=()=>stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:(document.body.classList.contains("theme-light")?"light":"dark");
  button.addEventListener("click",()=>{
   if(button.dataset.animating==="1")return;
-  const scene=ensureScene(),from=current(),next=stages[(stages.indexOf(from)+1)%stages.length];
-  if(!scene)return;
+  const from=current(),next=stages[(stages.indexOf(from)+1)%stages.length];
   button.dataset.animating="1";
-  document.body.classList.add("lamp-story-running");
-  scene.className="lamp-story scene-"+from+" stage-transition stage-to-"+next;
-  scene.style.setProperty("--walk-distance",Math.max(170,Math.min(580,document.querySelector(".topbar").clientWidth-175))+"px");
-  const finish=()=>{
+  button.classList.add("theme-stage-running");
+  const duration=from==="dark"||from==="light"?1900:2400;
+  window.setTimeout(()=>{
    setTheme(next);
-   paintScene(scene,next);
-   document.body.classList.remove("lamp-story-running");
+   button.classList.remove("theme-stage-running");
    button.dataset.animating="0";
-  };
-  if(from==="dark"&&next==="dark-mid"){
-   scene.classList.add("wake-up");
-   window.setTimeout(finish,1900);
-  }else if(from==="dark-mid"&&next==="light-mid"){
-   scene.classList.add("walk-to-mid");
-   window.setTimeout(()=>scene.classList.add("lamp-on-1"),750);
-   window.setTimeout(()=>scene.classList.add("lamp-on-2"),1350);
-   window.setTimeout(finish,2400);
-  }else if(from==="light-mid"&&next==="light"){
-   scene.classList.add("walk-to-light");
-   window.setTimeout(()=>scene.classList.add("lamp-on-3"),700);
-   window.setTimeout(()=>scene.classList.add("lamp-on-4"),1300);
-   window.setTimeout(finish,2450);
-  }else{
-   scene.classList.add("walk-home","lights-out");
-   window.setTimeout(()=>scene.classList.remove("lamp-on-4","lamp-on-3"),700);
-   window.setTimeout(()=>scene.classList.remove("lamp-on-2","lamp-on-1"),1350);
-   window.setTimeout(finish,2400);
-  }
+  },duration);
  });
- const scene=ensureScene();
- if(scene)paintScene(scene,current());
-})();
+})();;
