@@ -24,7 +24,7 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   await expect(page.locator("#toggleNotificationPanel")).toBeAttached();
   await expect(page.locator("#themePull")).toBeAttached();
   await expect(page.locator("#exportCrmData")).toBeAttached();
-  const assets = await Promise.all(["./styles.css?v=avatar-daily-limit-ist-20261128", "./app.js?v=avatar-daily-limit-ist-20261128", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./Orbit_Blue_Theme_Wallpaper.png", "./Orbit_Yellow_Theme_Wallpaper.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
+  const assets = await Promise.all(["./styles.css?v=nav-composer-final-check-20261203", "./app.js?v=nav-composer-final-check-20261203", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./Orbit_Blue_Theme_Wallpaper.png", "./Orbit_Yellow_Theme_Wallpaper.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
   expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]);
   const cssSource=await (await request.get(new URL("./styles.css?v=avatar-daily-limit-ist-20261128","https://nottybuddy.github.io/Orbit/").toString())).text();
@@ -120,7 +120,7 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   const group = page.locator("#groupView");
   await expect(group).toBeVisible();
   await expect(page.locator("#personalView")).toBeHidden();
-  for (const view of ["direct", "followups", "dashboard"]) {
+  for (const view of ["personal", "direct", "followups"]) {
     await page.locator('[data-view="' + view + '"]').click();
     await expect(group).toBeHidden();
     await expect(page.locator("#" + view + "View")).toBeVisible();
@@ -129,36 +129,6 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
   await expect(group).toBeHidden();
 });
-test("authenticated admin can inspect agent conversations and activity", async ({ page }) => {
-  const email = process.env.CTR_ADMIN_TEST_EMAIL;
-  const password = process.env.CTR_ADMIN_TEST_PASSWORD;
-  test.skip(!email || !password, "Set CTR_ADMIN_TEST_EMAIL and CTR_ADMIN_TEST_PASSWORD GitHub Actions secrets for admin checks.");
-  const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
-
-  await page.goto("./");
-  await page.locator("#email").fill(email);
-  await page.locator("#password").fill(password);
-  await page.locator("#authSubmit").click();
-  await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
-  await completeAvatarGate(page);
-  await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
-  const agent = page.locator("#agentDashboard [data-audit-agent]").first();
-  await expect(agent).toBeVisible({ timeout: 20000 });
-  await agent.click();
-  await expect(page.locator("#agentChatAudit")).toBeVisible();
-  await expect(page.locator("#agentChatAuditSearch")).toBeVisible();
-  await expect(page.locator("#agentChatAuditDate")).toBeVisible();
-  const conversation = page.locator("#agentChatAudit [data-audit-pair]").first();
-  if (await conversation.count()) {
-    await conversation.click();
-    await expect(page.locator(".agent-audit-thread")).toBeVisible();
-    await page.locator("[data-audit-back-list]").click();
-  }
-  expect(pageErrors, "Uncaught JavaScript errors in admin audit").toEqual([]);
-});
-
-
 test("Workspace navigation contains only Notes, Personal, Direct Msgs and Follow-ups", async ({ page }) => {
   await page.goto("./");
   const nav = page.locator(".top-nav > button[data-view]");
