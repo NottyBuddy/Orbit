@@ -15,9 +15,9 @@ function setTheme(theme){
  document.body.dataset.themeStage=stage;
  document.documentElement.style.colorScheme=light?"light":"dark";
  const themeWallpaper=stage==="dark-mid"
-  ?'linear-gradient(115deg,rgba(8,48,92,.12),rgba(22,105,174,.10)),url("/Orbit/Dark.png?v=orbit-blue-photo-20261203")'
+  ?'linear-gradient(115deg,rgba(8,48,92,.12),rgba(22,105,174,.10)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")'
   :stage==="light-mid"
-   ?'linear-gradient(115deg,rgba(255,198,48,.10),rgba(255,228,137,.08)),url("/Orbit/Light.png?v=orbit-yellow-photo-20261203")'
+   ?'linear-gradient(115deg,rgba(255,198,48,.10),rgba(255,228,137,.08)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")'
    :"none";
  document.body.style.setProperty("background-image",themeWallpaper,"important");
  document.body.style.setProperty("background-position","center center","important");
