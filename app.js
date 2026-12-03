@@ -831,6 +831,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   person.style.transform="translateX(0)";
   await wait(duration+120);
   currentX=0;
+  person.style.transform="translateX(0) rotate(90deg) scale(.78)";
   person.classList.remove("is-walking");
   person.classList.add("is-resting");
   scene.classList.remove("walking");
@@ -843,6 +844,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  const placeAtStage=stage=>{
   const n=stage==="dark"?0:stages.indexOf(stage)+1;
   if(n>0){
+   person.style.transform="translateX(0)";
    const delta=centerX(lamp(n))-centerX(person);
    currentX=delta;
    person.style.transform="translateX("+currentX+"px)";
