@@ -1530,3 +1530,44 @@ body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat
 body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{
  background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important
 }
+
+
+/* Compact lamp story animation lives only inside the single right-side theme button. */
+.theme-pull{width:76px!important;min-width:76px!important;height:54px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;overflow:visible!important}
+.theme-pull .lamp-control-scene{width:74px;height:42px;display:block;overflow:visible;color:var(--text)}
+.lamp-control-scene .lamp-wire{stroke:var(--muted);stroke-width:1.5;stroke-linecap:round}
+.lamp-control-scene .lamp-shade{fill:#626477;stroke:#A5A6B8;stroke-width:.8;transition:fill .35s ease,filter .35s ease}
+.lamp-control-scene .lamp-bulb{fill:#77798B;transition:fill .35s ease,filter .35s ease}
+.lamp-control-scene .story-lamp.is-lit .lamp-shade{fill:#FFD76A;stroke:#FFF0B3;filter:drop-shadow(0 0 4px rgba(255,213,91,.85))}
+.lamp-control-scene .story-lamp.is-lit .lamp-bulb{fill:#FFF1A8;filter:drop-shadow(0 0 5px #FFD76A)}
+.lamp-control-scene .bed-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lamp-control-scene .bed-blanket{fill:#9D9BB3;stroke:currentColor;stroke-width:.8}
+.lamp-control-scene .story-head{fill:#E8C4A4;stroke:#6D5143;stroke-width:.65}
+.lamp-control-scene .person-line{fill:none;stroke:#E8C4A4;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lamp-control-scene .sleep-eye{fill:none;stroke:#654B42;stroke-width:1;stroke-linecap:round}
+.lamp-control-scene .sleep-zzz{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round}
+.lamp-control-scene .ground-line{stroke:var(--muted);stroke-width:1;opacity:.65}
+.lamp-control-scene .story-sleeper,.lamp-control-scene .story-walker{transition:opacity .35s ease,transform 1.3s cubic-bezier(.2,.75,.2,1);transform-box:fill-box;transform-origin:center}
+.lamp-control-scene .story-walker{opacity:0}
+.lamp-control-scene.stage-blue .story-sleeper{transform:translate(3px,-5px) rotate(-12deg)}
+.lamp-control-scene.stage-yellow .story-sleeper,.lamp-control-scene.stage-light .story-sleeper{opacity:0}
+.lamp-control-scene.stage-yellow .story-walker,.lamp-control-scene.stage-light .story-walker{opacity:1}
+.lamp-control-scene.stage-yellow .story-walker{transform:translateX(24px)}
+.lamp-control-scene.stage-light .story-walker{transform:translateX(47px)}
+.lamp-control-scene.move-wake .story-sleeper{animation:lamp-sit-up .95s cubic-bezier(.2,.8,.2,1) both}
+.lamp-control-scene.move-wake .sleep-zzz{animation:lamp-zzz-away .45s ease forwards}
+.lamp-control-scene.move-yellow .story-sleeper,.lamp-control-scene.move-light .story-walker,.lamp-control-scene.move-home .story-walker{opacity:1}
+.lamp-control-scene.move-yellow .story-sleeper{animation:lamp-rise .65s ease forwards}
+.lamp-control-scene.move-yellow .story-walker{animation:lamp-walk-mid 1.5s cubic-bezier(.2,.7,.2,1) forwards}
+.lamp-control-scene.move-light .story-walker{animation:lamp-walk-end 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.lamp-control-scene.move-home .story-walker{animation:lamp-walk-home 1.5s cubic-bezier(.2,.7,.2,1) forwards}
+.lamp-control-scene.move-yellow .story-walker .person-line,.lamp-control-scene.move-light .story-walker .person-line,.lamp-control-scene.move-home .story-walker .person-line{animation:lamp-legs .22s ease-in-out infinite alternate}
+@keyframes lamp-sit-up{0%{transform:translate(0,0) rotate(0)}70%{transform:translate(3px,-7px) rotate(-18deg)}100%{transform:translate(3px,-5px) rotate(-12deg)}}
+@keyframes lamp-zzz-away{to{opacity:0;transform:translate(7px,-8px)}}
+@keyframes lamp-rise{to{opacity:0;transform:translateY(-9px)}}
+@keyframes lamp-walk-mid{from{transform:translateX(0)}to{transform:translateX(24px)}}
+@keyframes lamp-walk-end{from{transform:translateX(24px)}to{transform:translateX(47px)}}
+@keyframes lamp-walk-home{from{transform:translateX(47px)}to{transform:translateX(0)}}
+@keyframes lamp-legs{from{stroke-width:2.6}to{stroke-width:3.8}}
+.theme-pull .portal-caption{font-size:8px;line-height:10px;letter-spacing:1.4px;font-weight:800;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.lamp-control-scene *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
