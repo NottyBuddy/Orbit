@@ -223,8 +223,8 @@ test("Light Theme wallpaper is rendered behind the app surfaces", async ({ page,
 
 test("Blue and Yellow stages load their wallpapers and use one consistent character", async ({ page, request }) => {
   await page.goto("./");
-  const darkAsset = await request.get("./Dark.png?theme-check=blue");
-  const lightAsset = await request.get("./Light.png?theme-check=yellow");
+  const darkAsset = await request.get(new URL("./Dark.png?theme-check=blue", "https://nottybuddy.github.io/Orbit/").toString());
+  const lightAsset = await request.get(new URL("./Light.png?theme-check=yellow", "https://nottybuddy.github.io/Orbit/").toString());
   expect(darkAsset.status(), "Dark.png must load for Blue theme").toBe(200);
   expect(lightAsset.status(), "Light.png must load for Yellow theme").toBe(200);
   expect(darkAsset.headers()["content-type"] || "").toContain("image/png");
