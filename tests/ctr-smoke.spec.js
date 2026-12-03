@@ -65,7 +65,6 @@ test("authenticated agent can use all workspace sections and open Direct Chat", 
   await completeAvatarGate(page);
 
   const sections = [
-    ["group", "#groupView"],
     ["personal", "#personalView"],
     ["direct", "#directView"],
     ["followups", "#followupsView"],
@@ -122,14 +121,15 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
   await completeAvatarGate(page);
   const group = page.locator("#groupView");
-  await expect(group).toBeVisible();
-  for (const view of ["personal", "direct", "followups", "dashboard"]) {
+  await expect(group).toBeHidden();
+  await expect(page.locator("#personalView")).toBeVisible();
+  for (const view of ["direct", "followups", "dashboard"]) {
     await page.locator('[data-view="' + view + '"]').click();
     await expect(group).toBeHidden();
     await expect(page.locator("#" + view + "View")).toBeVisible();
   }
-  await page.locator('[data-view="group"]').click();
-  await expect(group).toBeVisible();
+  await expect(page.locator('[data-view="group"]')).toHaveCount(0);
+  await expect(group).toBeHidden();
 });
 test("authenticated admin can inspect agent conversations and activity", async ({ page }) => {
   const email = process.env.CTR_ADMIN_TEST_EMAIL;
