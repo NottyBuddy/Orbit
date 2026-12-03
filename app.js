@@ -859,14 +859,14 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
     person?.classList.remove("is-resting");
     person?.classList.add("is-walking");
     await wait(1750);
-    lamps[4-stages.indexOf(next)]?.classList.add("is-lit");
+    lamps[3-stages.indexOf(next)]?.classList.add("is-lit");
     await wait(900);
    }
   }else{
    scene.classList.add("walking","walk-back");
    await wait(1450);
    // Turn off the lamp being left, one at a time, while walking back.
-   const lampIndex=4-stages.indexOf(from);
+   const lampIndex=3-stages.indexOf(from);
    lamps[lampIndex]?.classList.remove("is-lit");
    await wait(950);
    if(next==="dark"){
