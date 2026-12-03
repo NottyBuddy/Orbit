@@ -802,7 +802,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Four-stage topbar lamp story: Dark lie down -> Blue sit -> Yellow walk/light lamps -> Light all lamps on.
+// Four-stage topbar lamp story with ping-pong direction: Dark -> Blue -> Yellow -> Light -> Yellow -> Blue -> Dark.
 (()=>{
  const button=$("themePull"),scene=$("lampStory"),topbar=scene?.closest(".topbar");
  if(!button||!scene||button.dataset.lampStoryReady==="2")return;
@@ -812,53 +812,68 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  const bed=scene.querySelector(".lamp-bed"),walker=scene.querySelector(".lamp-walker");
  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const walkDistance=()=>Math.max(120,(topbar?.clientWidth||window.innerWidth)-190);
+ let direction=localStorage.getItem("orbit_lamp_direction")==="-1"?-1:1;
  const paint=stage=>{
   const lit=stage==="light-mid"?3:stage==="light"?4:0;
   lamps.forEach((lamp,i)=>lamp.classList.toggle("is-lit",i<lit));
-  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light","scene-turning","lamp-on-1","lamp-on-2","lamp-on-3","lamp-on-4");
+  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light","scene-turning","lamp-on-1","lamp-on-2","lamp-on-3","lamp-on-4","wake-sit","walk-right","walk-left","walk-finish","lie-down");
   scene.classList.add("scene-"+stage);
   for(let i=1;i<=lit;i++)scene.classList.add("lamp-on-"+i);
   scene.style.setProperty("--walk-distance",walkDistance()+"px");
-  if(walker)walker.style.transform=(stage==="light-mid"||stage==="light")?"translateX(var(--walk-distance))":"translateX(0)";
   if(bed)bed.style.opacity=(stage==="dark"||stage==="dark-mid")?"1":"0";
+  if(walker){walker.style.opacity=(stage==="light-mid"||stage==="light")?"1":"0";walker.style.transform=(stage==="light-mid"||stage==="light")?"translateX(var(--walk-distance))":"translateX(0)";}
+  if(stage==="dark-mid")scene.classList.add("wake-sit");
  };
  paint(document.body.dataset.themeStage||"dark");
  button.addEventListener("click",async()=>{
   if(button.dataset.animating==="1")return;
   const from=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
-  const next=stages[(stages.indexOf(from)+1)%stages.length];
+  if(from==="light")direction=-1;
+  if(from==="dark")direction=1;
+  const next=stages[stages.indexOf(from)+direction];
+  if(!next)return;
   button.dataset.animating="1";
   scene.classList.remove("scene-turning","wake-sit","walk-right","walk-left","walk-finish","lie-down");
   void scene.offsetWidth;
   scene.style.setProperty("--walk-distance",walkDistance()+"px");
-  if(from==="dark"){
-   // Character wakes and sits upright on the same bed. No lamps turn on.
+  if(from==="dark"&&next==="dark-mid"){
+   // Lie down -> sit upright on the bed. All lamps remain off.
    scene.classList.add("wake-sit");
    await wait(1900);
-  }else if(from==="dark-mid"){
-   // Leave the bed and walk left-to-right, lighting lamps 1, 2 and 3 in order.
+  }else if(from==="dark-mid"&&next==="light-mid"){
+   // Leave bed and walk left-to-right, lighting lamps 1, 2 and 3 in order.
    scene.classList.add("scene-turning","walk-right");
    bed?.classList.add("bed-leaving");
    walker.style.opacity="1";
    await wait(600);scene.classList.add("lamp-on-1");lamps[0]?.classList.add("is-lit");
    await wait(650);scene.classList.add("lamp-on-2");lamps[1]?.classList.add("is-lit");
    await wait(650);scene.classList.add("lamp-on-3");lamps[2]?.classList.add("is-lit");
-   await wait(1200);
-  }else if(from==="light-mid"){
-   // Complete the walk and switch on the final lamp.
+   await wait(1450);
+  }else if(from==="light-mid"&&next==="light"){
+   // Complete the journey and turn on the final lamp.
    scene.classList.add("scene-turning","walk-finish");
    await wait(650);scene.classList.add("lamp-on-4");lamps[3]?.classList.add("is-lit");
-   await wait(1700);
-  }else{
-   // Reverse: extinguish the last lamp and return to the Yellow walking position.
+   await wait(1650);
+  }else if(from==="light"&&next==="light-mid"){
+   // Reverse one stage: last lamp off, character steps back.
    scene.classList.add("scene-turning","walk-left");
-   await wait(700);scene.classList.remove("lamp-on-4");lamps[3]?.classList.remove("is-lit");
-   await wait(1450);
+   await wait(650);scene.classList.remove("lamp-on-4");lamps[3]?.classList.remove("is-lit");
+   await wait(1550);
+  }else if(from==="light-mid"&&next==="dark-mid"){
+   // Walk back to the bed and switch lamps off from right to left.
+   scene.classList.add("scene-turning","walk-left","return-to-bed");
+   await wait(600);scene.classList.remove("lamp-on-3");lamps[2]?.classList.remove("is-lit");
+   await wait(600);scene.classList.remove("lamp-on-2");lamps[1]?.classList.remove("is-lit");
+   await wait(600);scene.classList.remove("lamp-on-1");lamps[0]?.classList.remove("is-lit");
+   await wait(1550);
+  }else if(from==="dark-mid"&&next==="dark"){
+   // Sit down and lie back on the bed.
+   scene.classList.add("lie-down");
+   await wait(1700);
   }
   setTheme(next);
   paint(next);
-  scene.classList.remove("scene-turning","wake-sit","walk-right","walk-left","walk-finish","lie-down");
-  if(next==="dark-mid")scene.classList.add("wake-sit");
+  localStorage.setItem("orbit_lamp_direction",String(direction));
   button.dataset.animating="0";
  });
 })();
