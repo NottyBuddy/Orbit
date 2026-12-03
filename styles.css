@@ -2142,3 +2142,18 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 #directView .dm-empty-thread strong{font-size:15px!important;color:var(--text)!important}
 #directView .dm-empty-thread span{font-size:11px!important}
 @media(max-width:760px){#directView .dm-inbox{grid-template-columns:minmax(0,1fr)!important;border-radius:12px!important}#directView .dm-list-pane{border-right:0!important}#directView .dm-thread-pane{display:none!important}#directView .dm-inbox.mobile-thread-open .dm-list-pane{display:none!important}#directView .dm-inbox.mobile-thread-open .dm-thread-pane{display:flex!important}#directView .dm-conversation{min-height:68px!important}#directView .dm-thread-header{min-height:58px!important;padding:8px 12px!important}#directView .dm-thread-messages{padding:14px 10px!important}#directView .dm-message{max-width:88%!important}#directView .dm-compose-wrap{padding:8px!important}#directView .dm-composer{gap:5px!important}#directView .dm-composer textarea{min-height:42px!important;max-height:110px!important}}
+
+
+/* Direct Messages: seamless WhatsApp-style inbox, no duplicate global search or empty prompt */
+.app-view.direct-messages-active .global-search-wrap{display:none!important}
+#directView .dm-inbox{border:0!important;border-radius:0!important;background:transparent!important}
+#directView .dm-list-pane,#directView .dm-thread-pane{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#directView .dm-list-pane{border-right:1px solid color-mix(in srgb,var(--text) 13%,transparent)!important}
+#directView .dm-compose-hint,#directView .dm-empty-thread{display:none!important}
+#directView .dm-compose-wrap{padding:10px 16px 12px!important;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)!important;background:transparent!important}
+#directView .dm-composer{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#directView .dm-composer textarea{background:color-mix(in srgb,var(--surface-2) 82%,transparent)!important;border:0!important;border-radius:18px!important;padding:12px 16px!important}
+#directView .dm-image-button{background:transparent!important;border:0!important}
+#directView .dm-thread-header{background:transparent!important}
+#directView .dm-thread-messages{background:transparent!important}
+@media(max-width:760px){#directView .dm-inbox{border:0!important}}
