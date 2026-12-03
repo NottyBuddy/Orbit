@@ -1389,3 +1389,47 @@ body.theme-light .dimension-portal .orbit-inner{stroke:#d5a34e}
 body.dimension-flipping .shell{transform-origin:50% 50%;will-change:transform,opacity,filter}
 .dimension-portal.is-portal-active .chameleon-icon{animation:chameleon-icon-wiggle 1.1s ease-in-out}
 @media(prefers-reduced-motion:reduce){.dimension-dust{display:none!important}}
+
+/* Four-stage lamp story theme transition. */
+body.theme-dark-mid{color-scheme:dark;--bg:#242332;--text:#e8e6f1;--muted:#b0adbf;--surface:rgba(49,47,65,.84);--surface-2:rgba(60,57,77,.9);--surface-3:rgba(71,68,88,.94);--border:rgba(224,219,245,.17);--shadow:0 16px 50px rgba(0,0,0,.2);--accent:#c6b9ff;--accent-2:#d8ceff;--accent-soft:rgba(180,158,255,.2)}
+body.theme-light-mid{color-scheme:light;--bg:#c9c9d5;--text:#302f3d;--muted:#666575;--surface:rgba(231,231,239,.84);--surface-2:rgba(241,241,247,.9);--surface-3:rgba(248,248,252,.95);--border:rgba(65,62,88,.16);--shadow:0 14px 44px rgba(40,38,60,.1);--accent:#8175bc;--accent-2:#9286ce;--accent-soft:rgba(129,117,188,.16)}
+body.theme-dark-mid:before{background:none}body.theme-light-mid:before{background:none}
+.topbar{overflow:visible}
+.lamp-story{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.lamp-set{position:absolute;left:26%;right:4%;top:1px;height:25px;display:flex;justify-content:space-around;align-items:flex-start}
+.lamp{position:relative;width:14px;height:18px;opacity:.72}
+.lamp:before{content:"";position:absolute;top:0;left:5px;width:4px;height:7px;background:var(--muted);border-radius:3px}
+.lamp:after{content:"";position:absolute;top:6px;left:1px;width:12px;height:8px;border-radius:7px 7px 4px 4px;background:#4a4857;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.lamp b{position:absolute;top:13px;left:6px;width:2px;height:5px;background:var(--muted)}
+.lamp-on-1 .l1:after,.lamp-on-2 .l2:after,.lamp-on-3 .l3:after,.lamp-on-4 .l4:after{background:#ffe9a0;box-shadow:0 0 10px 5px rgba(255,224,137,.56),0 15px 24px 5px rgba(255,223,143,.18)}
+.lamp-on-1 .l1,.lamp-on-2 .l2,.lamp-on-3 .l3,.lamp-on-4 .l4{opacity:1}
+.lamp-bed{position:absolute;left:12px;bottom:7px;width:75px;height:24px;opacity:0;transform:translateY(8px)}
+.lamp-bed .bed-head{position:absolute;left:0;bottom:0;width:6px;height:24px;background:#827b9b;border-radius:3px}
+.lamp-bed .bed-mattress{position:absolute;left:5px;bottom:0;width:66px;height:9px;background:#77728c;border-radius:5px 6px 2px 2px}
+.sleep-person{position:absolute;left:18px;bottom:8px;width:38px;height:9px;background:#c7b8a7;border-radius:8px}
+.sleep-person i{position:absolute;left:-9px;top:-5px;width:13px;height:13px;border-radius:50%;background:#e5c9ad}
+.sleep-z{position:absolute;left:51px;top:-13px;font-size:10px;font-weight:800;color:#a8a2c4}
+.lamp-walker{position:absolute;left:105px;bottom:6px;width:20px;height:39px;opacity:0;transform:translateX(0)}
+.walker-head{position:absolute;left:6px;top:0;width:9px;height:9px;border-radius:50%;background:#d8b99e}
+.walker-body{position:absolute;left:7px;top:9px;width:7px;height:17px;border-radius:5px;background:#7b7893}
+.walker-arm{position:absolute;left:2px;top:11px;width:4px;height:15px;border-radius:4px;background:#d8b99e;transform:rotate(25deg);transform-origin:top}
+.walker-leg{position:absolute;top:24px;left:7px;width:4px;height:13px;border-radius:4px;background:#56536b;transform-origin:top}
+.leg-b{left:12px}
+.scene-dark .lamp-bed{opacity:1}
+.scene-dark .lamp-walker{opacity:0}
+.scene-dark-mid .lamp-bed{opacity:1;transform:translateY(0)}
+.scene-dark-mid .sleep-person{height:13px;transform:translateY(-3px);transform-origin:left}
+.scene-light-mid .lamp-bed,.scene-light .lamp-bed{opacity:0}
+.scene-light-mid .lamp-walker,.scene-light .lamp-walker{opacity:1}
+.scene-turning .lamp-walker{animation:lamp-walk 2.45s cubic-bezier(.45,.05,.2,1) forwards}
+.scene-turning .walker-leg.leg-a{animation:walker-step .28s ease-in-out infinite alternate}
+.scene-turning .walker-leg.leg-b{animation:walker-step .28s ease-in-out infinite alternate-reverse}
+.scene-turning .lamp-bed{animation:bed-fade .5s ease forwards}
+.scene-turning .sleep-z{animation:zzz-fade .35s ease forwards}
+.lamp-story-running .top-nav,.lamp-story-running .brand,.lamp-story-running .header-actions{position:relative;z-index:2}
+@keyframes lamp-walk{0%{transform:translateX(0)}100%{transform:translateX(var(--walk-distance))}}
+@keyframes walker-step{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes bed-fade{to{opacity:0;transform:translateY(8px)}}
+@keyframes zzz-fade{to{opacity:0;transform:translate(8px,-8px)}}
+@media(max-width:720px){.lamp-set{left:20%;right:3%}.lamp-bed{left:5px}.lamp-walker{left:82px}}
+@media(prefers-reduced-motion:reduce){.scene-turning .lamp-walker,.scene-turning .walker-leg,.scene-turning .lamp-bed,.scene-turning .sleep-z{animation-duration:.01ms!important}}
