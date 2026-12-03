@@ -1896,3 +1896,35 @@ body.theme-dark-mid .main-area :is(h1,h2,h3,h4,p,span,label,button,a),body.theme
  .theme-pull .theme-person-icon{width:24px!important;height:18px!important}
 }
 @media(prefers-reduced-motion:reduce){.topbar>.lamp-story .pose-walk *{animation:none!important}}
+
+
+/* Final correction: restore full-colour Blue / Yellow photo themes and compact the character. */
+body.theme-dark-mid{
+ background-color:#123D70!important;
+ background-image:linear-gradient(115deg,rgba(5,43,86,.10),rgba(10,92,155,.08)),url("/Orbit/Dark.png?v=orbit-blue-photo-20261203")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
+ filter:none!important
+}
+body.theme-light-mid{
+ background-color:#F4D36A!important;
+ background-image:linear-gradient(115deg,rgba(255,190,30,.08),rgba(255,226,125,.06)),url("/Orbit/Light.png?v=orbit-yellow-photo-20261203")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
+ filter:none!important
+}
+body.theme-dark-mid:before,body.theme-light-mid:before{content:none!important;display:none!important;background:none!important;filter:none!important}
+body.theme-dark-mid:after,body.theme-light-mid:after{content:none!important;display:none!important;filter:none!important}
+body.theme-dark-mid>.shell,body.theme-light-mid>.shell{position:relative!important;z-index:1!important;background:transparent!important;background-image:none!important;filter:none!important}
+body.theme-dark-mid .main-area,body.theme-light-mid .main-area,body.theme-dark-mid .app-view,body.theme-light-mid .app-view,body.theme-dark-mid .workspace,body.theme-light-mid .workspace{background:transparent!important;background-image:none!important;filter:none!important}
+body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,body.theme-dark-mid .notification-panel,body.theme-dark-mid .modal,body.theme-dark-mid .modal-card{background:rgba(15,65,112,.66)!important;color:#EAF5FF!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{background:rgba(255,224,125,.68)!important;color:#49350C!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important}
+body.theme-dark-mid :is(h1,h2,h3,h4,p,span,label,button,a),body.theme-dark-mid :is(.muted,.subtle){color:inherit}
+body.theme-light-mid :is(h1,h2,h3,h4,p,span,label,button,a),body.theme-light-mid :is(.muted,.subtle){color:inherit}
+.topbar>.lamp-story .lamp-walker{width:27px!important;height:24px!important;right:8px!important;left:auto!important;top:28px!important;bottom:auto!important;max-width:27px!important;max-height:24px!important;overflow:visible!important}
+.topbar>.lamp-story .lamp-character-art{width:27px!important;height:24px!important;max-width:27px!important;max-height:24px!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))!important}
+.topbar>.lamp-story .lamp-walker.is-resting{transform-origin:50% 50%}
+.theme-pull .theme-person-icon{width:21px!important;height:16px!important}
+@media(max-width:700px){
+ .topbar>.lamp-story .lamp-walker{width:25px!important;height:22px!important;max-width:25px!important;max-height:22px!important;right:7px!important}
+ .topbar>.lamp-story .lamp-character-art{width:25px!important;height:22px!important;max-width:25px!important;max-height:22px!important}
+ .theme-pull .theme-person-icon{width:19px!important;height:15px!important}
+}
