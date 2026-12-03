@@ -1576,3 +1576,61 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 /* Keep one visible figure while it transitions from the bed into its walking pose. */
 .lamp-control-scene.move-yellow .story-sleeper{opacity:0!important;animation:none!important}
 .lamp-control-scene.move-yellow .story-walker{opacity:1!important;animation:lamp-walk-mid 1.5s cubic-bezier(.2,.7,.2,1) forwards}
+
+
+/* Correct lamp-story composition: lamps span the entire topbar from left to right. */
+.topbar{position:relative!important;overflow:visible!important}
+.topbar>.lamp-story{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible;border-radius:inherit}
+.topbar>.brand,.topbar>.top-nav,.topbar>.top-meta{position:relative;z-index:2}
+.topbar>.lamp-story .lamp-set{position:absolute;left:7%;right:7%;top:0;height:25px;display:flex;justify-content:space-between;align-items:flex-start}
+.topbar>.lamp-story .lamp{width:16px;height:23px;position:relative;opacity:.82;transition:opacity .35s ease}
+.topbar>.lamp-story .lamp:before{content:"";position:absolute;top:0;left:6px;width:3px;height:9px;background:var(--muted);border-radius:3px}
+.topbar>.lamp-story .lamp:after{content:"";position:absolute;top:8px;left:1px;width:14px;height:9px;border-radius:8px 8px 4px 4px;background:#565365;box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:background .4s ease,box-shadow .4s ease}
+.topbar>.lamp-story .lamp b{position:absolute;top:16px;left:7px;width:2px;height:6px;background:var(--muted)}
+.topbar>.lamp-story .lamp.is-lit:after,.topbar>.lamp-story.lamp-on-1 .l1:after,.topbar>.lamp-story.lamp-on-2 .l2:after,.topbar>.lamp-story.lamp-on-3 .l3:after,.topbar>.lamp-story.lamp-on-4 .l4:after{background:#FFE69A;box-shadow:0 0 13px 7px rgba(255,221,120,.72),0 18px 34px 10px rgba(255,220,126,.28)}
+.topbar>.lamp-story .lamp.is-lit{opacity:1}
+.topbar>.lamp-story .lamp-bed{left:14px;bottom:5px;width:82px;height:29px;opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease}
+.topbar>.lamp-story .lamp-bed .bed-head{height:27px}
+.topbar>.lamp-story .lamp-bed .bed-mattress{width:75px}
+.topbar>.lamp-story .sleep-person{width:43px;height:10px;transition:height .55s ease,transform .55s ease}
+.topbar>.lamp-story .sleep-person i{width:14px;height:14px}
+.topbar>.lamp-story .sleep-z{left:59px;top:-15px}
+.topbar>.lamp-story .lamp-walker{left:112px;bottom:4px;width:22px;height:41px;opacity:0;transform:translateX(0);transition:opacity .35s ease}
+.topbar>.lamp-story .walker-head{width:10px;height:10px}
+.topbar>.lamp-story .walker-body{width:8px;height:18px}
+.topbar>.lamp-story .walker-leg{height:14px}
+.topbar>.lamp-story.scene-dark .lamp-bed,.topbar>.lamp-story.scene-dark-mid .lamp-bed{opacity:1}
+.topbar>.lamp-story.scene-dark .lamp-walker,.topbar>.lamp-story.scene-dark-mid .lamp-walker{opacity:0}
+.topbar>.lamp-story.scene-dark .sleep-person{height:10px;transform:translateY(0) rotate(0)}
+.topbar>.lamp-story.scene-dark-mid .sleep-person{height:15px;transform:translateY(-5px) rotate(-20deg)}
+.topbar>.lamp-story.scene-light-mid .lamp-bed,.topbar>.lamp-story.scene-light .lamp-bed{opacity:0}
+.topbar>.lamp-story.scene-light-mid .lamp-walker,.topbar>.lamp-story.scene-light .lamp-walker{opacity:1}
+.topbar>.lamp-story.scene-light-mid .lamp-walker,.topbar>.lamp-story.scene-light .lamp-walker{transform:translateX(var(--walk-distance))}
+.topbar>.lamp-story.wake-sit .sleep-person{animation:lamp-person-sit .95s cubic-bezier(.2,.8,.2,1) both}
+.topbar>.lamp-story.wake-sit .sleep-z{animation:zzz-fade .5s ease forwards}
+.topbar>.lamp-story.walk-right .lamp-bed{animation:bed-fade .6s ease forwards}
+.topbar>.lamp-story.walk-right .lamp-walker{opacity:1;animation:lamp-walk-right 3.2s cubic-bezier(.2,.7,.2,1) forwards}
+.topbar>.lamp-story.walk-right .walker-leg.leg-a,.topbar>.lamp-story.walk-right .walker-leg.leg-b{animation:walker-step .24s ease-in-out infinite alternate}
+.topbar>.lamp-story.walk-finish .lamp-walker{opacity:1;animation:lamp-walk-finish .6s ease-out forwards}
+.topbar>.lamp-story.walk-left:not(.return-to-bed) .lamp-walker{opacity:1;animation:lamp-step-back .65s ease-out forwards}
+.topbar>.lamp-story.return-to-bed .lamp-walker{opacity:1;animation:lamp-walk-home 2.1s cubic-bezier(.4,0,.7,.3) forwards}
+.topbar>.lamp-story.return-to-bed .walker-leg.leg-a,.topbar>.lamp-story.return-to-bed .walker-leg.leg-b{animation:walker-step .24s ease-in-out infinite alternate-reverse}
+.topbar>.lamp-story.return-to-bed .lamp-bed{opacity:1;animation:bed-arrive .7s ease 1.45s both}
+.topbar>.lamp-story.lie-down .sleep-person{animation:lamp-person-lie 1.2s ease-in-out both}
+.topbar>.lamp-story.lie-down .sleep-z{animation:zzz-return .55s ease 1s both}
+@keyframes lamp-person-sit{0%{height:10px;transform:translateY(0) rotate(0)}70%{height:16px;transform:translateY(-8px) rotate(-24deg)}100%{height:15px;transform:translateY(-5px) rotate(-20deg)}}
+@keyframes lamp-person-lie{0%{height:15px;transform:translateY(-5px) rotate(-20deg)}100%{height:10px;transform:translateY(0) rotate(0)}}
+@keyframes lamp-walk-right{from{transform:translateX(0)}to{transform:translateX(var(--walk-distance))}}
+@keyframes lamp-walk-finish{from{transform:translateX(var(--walk-distance))}to{transform:translateX(calc(var(--walk-distance) + 16px))}}
+@keyframes lamp-step-back{from{transform:translateX(var(--walk-distance))}to{transform:translateX(calc(var(--walk-distance) - 16px))}}
+@keyframes lamp-walk-home{from{transform:translateX(var(--walk-distance))}to{transform:translateX(0)}}
+@keyframes bed-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zzz-return{from{opacity:0;transform:translate(7px,-8px)}to{opacity:1;transform:translate(0,0)}}
+.theme-pull .theme-lamp-trigger{width:24px;height:24px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-pull{width:56px!important;min-width:56px!important}
+@media(max-width:720px){.topbar>.lamp-story .lamp-set{left:5%;right:5%}.topbar>.lamp-story .lamp-walker{left:88px}}
+/* The intermediate Blue and Yellow themes retain the supplied background artwork, tinted to their palette. */
+body.theme-dark-mid:before{background-image:linear-gradient(115deg,rgba(12,48,88,.72),rgba(18,59,103,.48)),url("./Dark.png")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(242,195,57,.66),rgba(255,224,112,.48)),url("./Light.png")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-dark-mid:after,body.theme-light-mid:after{background:none!important;background-image:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){.topbar>.lamp-story *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
