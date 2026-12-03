@@ -832,6 +832,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   await wait(duration+120);
   currentX=0;
   person.style.transform="translateX(0) rotate(90deg) scale(.78)";
+  person.style.transform="translateX(0) rotate(90deg) scale(.78)";
   person.classList.remove("is-walking");
   person.classList.add("is-resting");
   scene.classList.remove("walking");
