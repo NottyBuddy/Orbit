@@ -1787,3 +1787,32 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 .topbar>.lamp-story .lamp-walker.is-walking{transform:translateX(var(--unused-character-x,0px))}
 .theme-pull .theme-person-icon{width:28px!important;height:28px!important;display:block!important}
 @media(max-width:700px){.topbar{padding-top:42px!important;min-height:100px!important}.topbar>.lamp-story .lamp-set{left:4%!important;right:16%!important}.topbar>.lamp-story .lamp-bed{right:3px!important}.topbar>.lamp-story .lamp-walker{right:30px!important}}
+
+
+/* V7: reliable GitHub Pages project-site wallpapers, applied to the page canvas itself. */
+body.theme-dark-mid{
+ background-color:#123B67!important;
+ background-image:linear-gradient(115deg,rgba(8,34,70,.30),rgba(18,72,128,.16)),url("/Orbit/Dark.png?v=7")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
+}
+body.theme-light-mid{
+ background-color:#F4D66F!important;
+ background-image:linear-gradient(115deg,rgba(235,190,65,.24),rgba(255,224,112,.12)),url("/Orbit/Light.png?v=7")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
+}
+body.theme-dark-mid:before,body.theme-light-mid:before{background:none!important;background-image:none!important}
+body.theme-dark-mid:after{background:linear-gradient(180deg,rgba(7,20,43,.10),rgba(7,20,43,.18))!important}
+body.theme-light-mid:after{background:linear-gradient(180deg,rgba(255,241,190,.04),rgba(143,105,31,.10))!important}
+body.theme-dark-mid .shell,body.theme-light-mid .shell{background:transparent!important;background-image:none!important}
+body.theme-dark-mid .app-view,body.theme-light-mid .app-view,body.theme-dark-mid .main-area,body.theme-light-mid .main-area,body.theme-dark-mid .workspace,body.theme-light-mid .workspace{background:transparent!important}
+body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card{
+ background:rgba(20,30,50,.60)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important
+}
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card{background:rgba(255,238,187,.58)!important}
+.topbar>.lamp-story .lamp-set{display:flex!important;flex-direction:row!important;left:5%!important;right:11%!important;justify-content:space-between!important}
+.topbar>.lamp-story .lamp-bed{right:8px!important;left:auto!important;top:2px!important;bottom:auto!important}
+.topbar>.lamp-story .lamp-walker{right:35px!important;left:auto!important;top:0!important;bottom:auto!important;transition-property:transform!important;transition-timing-function:cubic-bezier(.22,.68,.18,1)!important;will-change:transform}
+.topbar>.lamp-story .lamp-walker.is-resting{transform:translateX(0) rotate(90deg) scale(.68)!important}
+.topbar>.lamp-story .lamp-walker.is-walking{transform:translateX(var(--unused-character-x,0px)) scale(.78)!important}
+.topbar>.lamp-story .lamp.is-lit:after{background:#FFE69A!important;box-shadow:0 0 15px 8px rgba(255,221,120,.78),0 20px 40px 14px rgba(255,220,126,.3)!important}
