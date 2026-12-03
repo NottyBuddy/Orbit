@@ -7,24 +7,21 @@ const PAGE_SIZE=50;let groupOffset=0,groupHasMore=false,personalOffset=0,persona
 function csvCell(v){const value=v&&typeof v==="object"?JSON.stringify(v):String(v??"");return '"'+value.replace(/"/g,'""')+'"'}
 function downloadCsv(name,rows){if(!rows.length){status("No records available to export.");return}const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))],csv=[keys.map(csvCell).join(","),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(","))].join("\r\n"),blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function setTheme(theme){
- const stage=["dark","dark-mid","light-mid","light"].includes(theme)?theme:"dark";
- const light=stage==="light"||stage==="light-mid";
+ const light=theme==="light";
  document.body.classList.toggle("theme-light",light);
- document.body.classList.toggle("theme-dark-mid",stage==="dark-mid");
- document.body.classList.toggle("theme-light-mid",stage==="light-mid");
- document.body.dataset.themeStage=stage;
+ document.body.classList.remove("theme-dark-mid","theme-light-mid");
+ document.body.dataset.themeStage=light?"light":"dark";
  document.documentElement.style.colorScheme=light?"light":"dark";
- const themeWallpaper=stage==="dark-mid"?'url("Orbit_Blue_Theme_Wallpaper.png")':stage==="light-mid"?'url("Orbit_Yellow_Theme_Wallpaper.png")':"none";
- document.body.style.setProperty("background-image",themeWallpaper,"important");
- document.body.style.setProperty("background-position","center top","important");
- document.body.style.setProperty("background-size","100% auto","important");
- document.body.style.setProperty("background-repeat","no-repeat","important");
- document.body.style.setProperty("background-attachment","fixed","important");
+ document.body.style.removeProperty("background-image");
+ document.body.style.removeProperty("background-position");
+ document.body.style.removeProperty("background-size");
+ document.body.style.removeProperty("background-repeat");
+ document.body.style.removeProperty("background-attachment");
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.content=stage==="light"?"#F7F6F2":stage==="light-mid"?"#F4D66F":stage==="dark-mid"?"#123B67":"#100F19";
+ if(meta)meta.content=light?"#F7F6F2":"#100F19";
  const b=$("themePull");
- if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title="Lighting: "+stage+" — click for next stage";b.setAttribute("aria-label",b.title)}
- try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark");localStorage.setItem("orbit_lamp_stage",stage)}catch{}
+ if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title=light?"Switch to Dark Theme":"Switch to Light Theme";b.setAttribute("aria-label",b.title)}
+ try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark");localStorage.removeItem("orbit_lamp_stage")}catch{}
 }
 async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
 async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal=[]}const {data,error}=await db.from("ctr_personal_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(personalOffset,personalOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];personalOffset+=page.length;personalHasMore=page.length===PAGE_SIZE;personal=reset?page:[...personal,...page];return page.length}
@@ -530,7 +527,7 @@ function setupPresence(){
 function timeoutTask(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" timed out. Check your connection and retry.")),ms))])}
 async function enter(u){
  user=u;setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
- setTheme(localStorage.getItem("orbit_lamp_stage")||localStorage.getItem("ctr_theme_"+u.id)||"dark");
+ setTheme(localStorage.getItem("ctr_theme_"+u.id)||localStorage.getItem("ctr_theme_preference")||"dark");
  $("exportCrmData")?.classList.toggle("hidden",!isAdmin());
  const name=displayName(u.email);$("userEmail").textContent=name;updateNotificationButton();
  try{await timeoutTask(loadAvatarProfiles(),12000,"Avatar profile");const chosen=avatarFor(u.id);avatarGateActive=!chosen;const modal=$("accountSettingsModal");if(avatarGateActive){modal.classList.remove("hidden");modal.querySelector(".account-settings-close").hidden=true;$("accountSettingsTitle").textContent="Choose your avatar to continue";$("avatarGateMessage").textContent="Avatar selection is mandatory. Each avatar is unique, and you can change it once per day (India time).";renderAccountAvatars();status("Select an avatar before entering the workspace.");}else{modal.classList.add("hidden");modal.querySelector(".account-settings-close").hidden=false;$("accountSettingsTitle").textContent="Your chat avatar";$("avatarGateMessage").textContent="Each avatar can belong to only one team member. You may change your avatar once per day (India time).";}await timeoutTask(loadAll(),18000,"Initial records");realtime();setupPresence();await Promise.all([timeoutTask(loadDirect(),18000,"Chats"),timeoutTask(loadNotifications(),12000,"Notifications")])}catch(e){status("Database load issue: "+(e.message||"Unable to load records.")+" — tap Refresh to retry.")}
@@ -808,85 +805,9 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Deterministic four-stage lamp story with one 3D character and arrival-triggered lamps.
+// Simple two-theme switch. Blue/Yellow stages and lamp character removed.
 (()=>{
- const button=$("themePull"),scene=$("lampStory"),person=$("lampCharacter");
- if(!button||!scene||!person||button.dataset.lampStoryReady==="8")return;
- button.dataset.lampStoryReady="8";
- const stages=["dark","dark-mid","light-mid","light"];
- const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
- const lamp=n=>scene.querySelector(".l"+n);
- const allOffKey="orbit_lamp_story_v8_all_off",directionKey="orbit_lamp_story_v8_direction";
- const oldOff=localStorage.getItem("orbit_lamp_story_v7_all_off"),savedOff=localStorage.getItem(allOffKey);
- let allOffAtDark=savedOff===null?oldOff==="1":savedOff==="1";
- const stageNow=()=>stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
- const oldDirection=localStorage.getItem("orbit_lamp_story_v7_direction"),savedDirection=localStorage.getItem(directionKey);
- let direction=stageNow()==="light"?-1:stageNow()==="dark"?1:(savedDirection===null?oldDirection==="-1":savedDirection==="-1")?-1:1;
- let currentX=0;
- const centerX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
- const setPosition=(x,resting=false)=>{
-  person.style.setProperty("transform","translateX("+x+"px)","important");
-  person.classList.toggle("is-resting",resting);
-  person.classList.toggle("is-walking",!resting);
- };
- const moveTo=async target=>{
-  if(!target)throw new Error("Lamp target missing");
-  person.classList.remove("is-resting");person.classList.add("is-walking");
-  setPosition(currentX,false);
-  const delta=centerX(target)-centerX(person),destination=currentX+delta;
-  const duration=Math.max(2500,Math.min(4200,Math.abs(delta)*8.2));
-  person.style.setProperty("transition-duration",duration+"ms","important");
-  setPosition(destination,false);
-  scene.classList.add("walking");currentX=destination;
-  await wait(duration+180);
- };
- const moveHome=async()=>{
-  const duration=Math.max(2700,Math.min(4300,Math.abs(currentX)*8.2));
-  person.style.setProperty("transition-duration",duration+"ms","important");
-  person.style.setProperty("transform","translateX(0)","important");
-  await wait(duration+180);
-  currentX=0;setPosition(0,true);scene.classList.remove("walking");scene.classList.add("resting");
- };
- const setLamp=n=>lamp(n)?.classList.add("is-lit"),clearLamp=n=>lamp(n)?.classList.remove("is-lit");
- const setLampCount=count=>{for(let n=1;n<=4;n++)lamp(n)?.classList.toggle("is-lit",n<=count)};
- const setSceneStage=stage=>{scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light");scene.classList.add("scene-"+stage)};
- const placeForStage=stage=>{
-  person.style.setProperty("transition-duration","0ms","important");currentX=0;setPosition(0,stage==="dark");
-  if(stage==="dark"){scene.classList.add("resting");setLampCount(allOffAtDark?0:1)}
-  else{const n=stages.indexOf(stage)+1;currentX=centerX(lamp(n))-centerX(person);setPosition(currentX,false);scene.classList.remove("resting");setLampCount(n)}
- };
- const initial=stageNow();setSceneStage(initial);placeForStage(initial);
- direction=initial==="light"?-1:initial==="dark"?1:direction;
- localStorage.setItem(directionKey,String(direction));
- button.addEventListener("click",async()=>{
-  if(button.dataset.animating==="1")return;
-  const from=stageNow(),index=stages.indexOf(from);
-  if(from==="light")direction=-1;
-  if(from==="dark")direction=1;
-  const next=stages[index+direction];if(!next)return;
-  button.dataset.animating="1";button.disabled=true;button.setAttribute("aria-busy","true");
-  try{
-   if(direction===1){
-    if(from==="dark"&&allOffAtDark){await moveTo(lamp(1));setLamp(1);allOffAtDark=false;await wait(700)}
-    const nextLamp=index+2;
-    await moveTo(lamp(nextLamp));setLamp(nextLamp);await wait(750);
-   }else if(next==="dark"){
-    await moveTo(lamp(1));clearLamp(2);await wait(650);
-    await moveHome();clearLamp(1);allOffAtDark=true;await wait(750);
-   }else{
-    const previousLamp=index;
-    await moveTo(lamp(previousLamp));clearLamp(previousLamp+1);await wait(750);
-   }
-   setTheme(next);setSceneStage(next);
-   if(next==="dark")placeForStage("dark");
-   if(next==="light")direction=-1;if(next==="dark")direction=1;
-   localStorage.setItem(directionKey,String(direction));
-   localStorage.setItem(allOffKey,allOffAtDark?"1":"0");
-  }catch(error){
-   console.error("Lamp story transition failed:",error);
-   const safe=stageNow();setSceneStage(safe);placeForStage(safe);
-  }finally{
-   button.disabled=false;button.removeAttribute("aria-busy");button.dataset.animating="0";
-  }
- });
+ const button=$("themePull");
+ if(!button)return;
+ button.addEventListener("click",()=>setTheme(document.body.classList.contains("theme-light")?"dark":"light"));
 })();
