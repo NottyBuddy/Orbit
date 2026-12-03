@@ -14,10 +14,10 @@ function setTheme(theme){
  document.body.classList.toggle("theme-light-mid",stage==="light-mid");
  document.body.dataset.themeStage=stage;
  document.documentElement.style.colorScheme=light?"light":"dark";
- const themeWallpaper="none";
+ const themeWallpaper=stage==="dark-mid"?'url("Orbit_Blue_Theme_Wallpaper.png")':stage==="light-mid"?'url("Orbit_Yellow_Theme_Wallpaper.png")':"none";
  document.body.style.setProperty("background-image",themeWallpaper,"important");
- document.body.style.setProperty("background-position","center center","important");
- document.body.style.setProperty("background-size","cover","important");
+ document.body.style.setProperty("background-position","center top","important");
+ document.body.style.setProperty("background-size","100% auto","important");
  document.body.style.setProperty("background-repeat","no-repeat","important");
  document.body.style.setProperty("background-attachment","fixed","important");
  const meta=document.querySelector('meta[name="theme-color"]');
