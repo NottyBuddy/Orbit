@@ -1630,8 +1630,8 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 .theme-pull{width:56px!important;min-width:56px!important}
 @media(max-width:720px){.topbar>.lamp-story .lamp-set{left:5%;right:5%}.topbar>.lamp-story .lamp-walker{left:88px}}
 /* The intermediate Blue and Yellow themes retain the supplied background artwork, tinted to their palette. */
-body.theme-dark-mid:before{background-image:linear-gradient(115deg,rgba(12,48,88,.72),rgba(18,59,103,.48)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
-body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(242,195,57,.66),rgba(255,224,112,.48)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-dark-mid:before{background-image:none!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-light-mid:before{background-image:none!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
 body.theme-dark-mid:after,body.theme-light-mid:after{background:none!important;background-image:none!important;filter:none!important}
 @media(prefers-reduced-motion:reduce){.topbar>.lamp-story *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
@@ -1731,12 +1731,12 @@ body.theme-dark-mid:after,body.theme-light-mid:after{background:none!important;b
 /* Repair Blue and Yellow wallpaper layers: earlier mid-theme rules had explicitly disabled both pseudo backgrounds. */
 body.theme-dark-mid:before{
  content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
- background-image:linear-gradient(115deg,rgba(8,34,70,.52),rgba(18,72,128,.30)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important
 }
 body.theme-light-mid:before{
  content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
- background-image:linear-gradient(115deg,rgba(235,190,65,.46),rgba(255,224,112,.24)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important
 }
 body.theme-dark-mid:after{content:""!important;position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(7,20,43,.14),rgba(7,20,43,.38))!important}
@@ -1769,8 +1769,8 @@ body.theme-dark-mid .topbar,body.theme-light-mid .topbar{backdrop-filter:blur(9p
 
 
 /* Visible mid-theme photo backdrops with translucent UI surfaces. */
-body.theme-dark-mid:before{background-image:linear-gradient(115deg,rgba(8,34,70,.38),rgba(18,72,128,.20)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
-body.theme-light-mid:before{background-image:linear-gradient(115deg,rgba(235,190,65,.32),rgba(255,224,112,.14)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
+body.theme-dark-mid:before{background-image:none!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
+body.theme-light-mid:before{background-image:none!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
 body.theme-dark-mid:after{background:linear-gradient(180deg,rgba(7,20,43,.10),rgba(7,20,43,.24))!important}
 body.theme-light-mid:after{background:linear-gradient(180deg,rgba(255,241,190,.06),rgba(143,105,31,.10))!important}
 body.theme-dark-mid{--surface:rgba(35,45,70,.62);--surface-2:rgba(35,50,79,.72);--surface-3:rgba(40,55,86,.82)}
@@ -1792,12 +1792,12 @@ body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .c
 /* V7: reliable GitHub Pages project-site wallpapers, applied to the page canvas itself. */
 body.theme-dark-mid{
  background-color:#123B67!important;
- background-image:linear-gradient(115deg,rgba(8,34,70,.30),rgba(18,72,128,.16)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
 }
 body.theme-light-mid{
  background-color:#F4D66F!important;
- background-image:linear-gradient(115deg,rgba(235,190,65,.24),rgba(255,224,112,.12)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
 }
 body.theme-dark-mid:before,body.theme-light-mid:before{background:none!important;background-image:none!important}
@@ -1842,10 +1842,10 @@ body.theme-dark-mid:before,body.theme-light-mid:before{
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important
 }
 body.theme-dark-mid:before{
- background-image:linear-gradient(110deg,rgba(8,43,83,.24),rgba(13,66,117,.30)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important
+ background-image:linear-gradient(110deg,rgba(8,43,83,.24),rgba(13,66,117,.30)),none!important
 }
 body.theme-light-mid:before{
- background-image:linear-gradient(110deg,rgba(255,204,67,.20),rgba(255,225,129,.24)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important
+ background-image:linear-gradient(110deg,rgba(255,204,67,.20),rgba(255,225,129,.24)),none!important
 }
 body.theme-dark-mid:after,body.theme-light-mid:after{content:none!important;display:none!important}
 body.theme-dark-mid>.shell,body.theme-light-mid>.shell{position:relative!important;z-index:1!important;background:transparent!important;background-image:none!important}
@@ -1901,13 +1901,13 @@ body.theme-dark-mid .main-area :is(h1,h2,h3,h4,p,span,label,button,a),body.theme
 /* Final correction: restore full-colour Blue / Yellow photo themes and compact the character. */
 body.theme-dark-mid{
  background-color:#123D70!important;
- background-image:linear-gradient(115deg,rgba(5,43,86,.10),rgba(10,92,155,.08)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
  filter:none!important
 }
 body.theme-light-mid{
  background-color:#F4D36A!important;
- background-image:linear-gradient(115deg,rgba(255,190,30,.08),rgba(255,226,125,.06)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
  filter:none!important
 }
@@ -1974,12 +1974,12 @@ body.theme-light-mid :is(h1,h2,h3,h4,p,span,label,button,a),body.theme-light-mid
 /* Keep original Blue/Yellow photography visible; remove the heavy opaque yellow wash. */
 body.theme-dark-mid{
  background-color:#153E69!important;
- background-image:linear-gradient(110deg,rgba(8,43,78,.08),rgba(10,73,124,.04)),url("/Orbit/Orbit_Blue_Theme_Wallpaper.png?v=blue-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
 }
 body.theme-light-mid{
  background-color:#E8C75D!important;
- background-image:linear-gradient(110deg,rgba(255,211,91,.035),rgba(255,235,164,.025)),url("/Orbit/Orbit_Yellow_Theme_Wallpaper.png?v=yellow-uploaded-20261203")!important;
+ background-image:none!important;
  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
 }
 body.theme-dark-mid:before,body.theme-light-mid:before,body.theme-dark-mid:after,body.theme-light-mid:after{
@@ -2032,4 +2032,10 @@ body.theme-dark-mid:before,body.theme-light-mid:before{
  body.theme-dark-mid:before,body.theme-light-mid:before{
   background-size:min(100%,1900px) auto!important;
  }
+}
+
+/* Blue and Yellow wallpaper slots intentionally cleared for replacement uploads. */
+body.theme-dark-mid,body.theme-light-mid,
+body.theme-dark-mid:before,body.theme-light-mid:before{
+ background-image:none!important;
 }
