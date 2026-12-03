@@ -2034,8 +2034,13 @@ body.theme-dark-mid:before,body.theme-light-mid:before{
  }
 }
 
-/* Blue and Yellow wallpaper slots intentionally cleared for replacement uploads. */
-body.theme-dark-mid,body.theme-light-mid,
-body.theme-dark-mid:before,body.theme-light-mid:before{
- background-image:none!important;
+/* Blue and Yellow themes use their newly uploaded, separate wallpapers. */
+body.theme-dark-mid{background-image:url("Orbit_Blue_Theme_Wallpaper.png")!important}
+body.theme-light-mid{background-image:url("Orbit_Yellow_Theme_Wallpaper.png")!important}
+body.theme-dark-mid,body.theme-light-mid{
+ background-position:center top!important;background-size:100% auto!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+@media(min-width:1600px){
+ body.theme-dark-mid,body.theme-light-mid{background-size:min(100%,1900px) auto!important}
 }
