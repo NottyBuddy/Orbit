@@ -802,69 +802,73 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// One character rests on the right-side bed, walks to each lamp, and returns to sleep on reverse.
+// Ordered four-lamp choreography. One sleeper starts on the right-side bed.
 (()=>{
- const button=$("themePull"),scene=$("lampStory"),person=$("lampCharacter"),topbar=scene?.closest(".topbar");
- if(!button||!scene||!person||button.dataset.lampStoryReady==="5")return;
- button.dataset.lampStoryReady="5";
+ const button=$("themePull"),scene=$("lampStory"),person=$("lampCharacter");
+ if(!button||!scene||!person||button.dataset.lampStoryReady==="7")return;
+ button.dataset.lampStoryReady="7";
  const stages=["dark","dark-mid","light-mid","light"];
  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const lamp=n=>scene.querySelector(".l"+n);
+ const allOffKey="orbit_lamp_story_v7_all_off";
+ let allOffAtDark=localStorage.getItem(allOffKey)==="1";
  let currentX=0;
- let allOffAtDark=localStorage.getItem("orbit_lamp_all_off")==="1";
- const centerX=el=>{const r=el.getBoundingClientRect(),s=scene.getBoundingClientRect();return r.left+r.width/2-s.left};
+ const centerX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
+ const setPosition=(x,resting=false)=>{
+  person.style.setProperty("transform",resting?"translateX("+x+"px) rotate(90deg) scale(.68)":"translateX("+x+"px) scale(.78)","important");
+ };
  const moveTo=async target=>{
-  const delta=centerX(target)-centerX(person);
-  const destination=currentX+delta;
-  const duration=Math.max(2200,Math.min(3600,Math.abs(delta)*7.2));
+  // Normalize the sleeper pose at its current horizontal position before measuring.
   person.classList.remove("is-resting");
   person.classList.add("is-walking");
-  person.style.transitionDuration=duration+"ms";
-  person.style.transform="translateX("+destination+"px)";
+  setPosition(currentX,false);
+  const delta=centerX(target)-centerX(person);
+  const destination=currentX+delta;
+  const duration=Math.max(2600,Math.min(3900,Math.abs(delta)*7.8));
+  person.style.setProperty("transition-duration",duration+"ms","important");
+  setPosition(destination,false);
   scene.classList.add("walking");
   currentX=destination;
-  await wait(duration+120);
+  await wait(duration+180);
  };
  const moveHome=async()=>{
-  const duration=Math.max(2600,Math.min(3800,Math.abs(currentX)*7.2));
-  person.style.transitionDuration=duration+"ms";
-  person.style.transform="translateX(0)";
-  await wait(duration+120);
+  const duration=Math.max(2800,Math.min(4100,Math.abs(currentX)*7.8));
+  person.style.setProperty("transition-duration",duration+"ms","important");
+  setPosition(0,true);
+  await wait(duration+180);
   currentX=0;
-  person.style.transform="translateX(0) rotate(90deg) scale(.78)";
-  person.style.transform="translateX(0) rotate(90deg) scale(.78)";
   person.classList.remove("is-walking");
   person.classList.add("is-resting");
   scene.classList.remove("walking");
   scene.classList.add("resting");
  };
- const setLamps=count=>{
-  for(let n=1;n<=4;n++)lamp(n)?.classList.toggle("is-lit",n<=count);
+ const setLamp=n=>lamp(n)?.classList.add("is-lit");
+ const clearLamp=n=>lamp(n)?.classList.remove("is-lit");
+ const setLampCount=count=>{for(let n=1;n<=4;n++)lamp(n)?.classList.toggle("is-lit",n<=count)};
+ const stageClass=stage=>{
+  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light");
+  scene.classList.add("scene-"+stage);
  };
- const countFor=stage=>stage==="dark"?(allOffAtDark?0:1):stages.indexOf(stage)+1;
- const placeAtStage=stage=>{
-  const n=stage==="dark"?0:stages.indexOf(stage)+1;
-  if(n>0){
-   person.style.transform="translateX(0)";
-   const delta=centerX(lamp(n))-centerX(person);
-   currentX=delta;
-   person.style.transform="translateX("+currentX+"px)";
-   person.classList.remove("is-resting");
-   person.classList.add("is-walking");
+ const placeForStage=stage=>{
+  person.style.setProperty("transition-duration","0ms","important");
+  if(stage==="dark"){
+   currentX=0;setPosition(0,true);
+   person.classList.add("is-resting");person.classList.remove("is-walking");
+   scene.classList.add("resting");
+   setLampCount(allOffAtDark?0:1);
   }else{
-   currentX=0;person.style.transform="translateX(0) rotate(90deg) scale(.78)";person.classList.add("is-resting");person.classList.remove("is-walking");
+   const n=stages.indexOf(stage)+1;
+   setPosition(0,false);
+   currentX=centerX(lamp(n))-centerX(person);
+   setPosition(currentX,false);
+   person.classList.remove("is-resting");person.classList.add("is-walking");
+   scene.classList.remove("resting");
+   setLampCount(n);
   }
  };
- const paint=stage=>{
-  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light","walking","resting");
-  scene.classList.add("scene-"+stage);
-  setLamps(countFor(stage));
-  person.style.transitionDuration="0ms";
-  placeAtStage(stage);
-  if(stage==="dark")scene.classList.add("resting");
- };
  const initial=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
- paint(initial);
+ stageClass(initial);
+ placeForStage(initial);
  button.addEventListener("click",async()=>{
   if(button.dataset.animating==="1")return;
   const from=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
@@ -873,35 +877,43 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   const next=stages[index+(forward?1:-1)];
   if(!next)return;
   button.dataset.animating="1";
-  if(forward){
-   // After a completed reverse cycle, relight lamp 1 on arrival, then continue to lamp 2.
-   if(from==="dark"&&allOffAtDark){await moveTo(lamp(1));lamp(1)?.classList.add("is-lit");await wait(750);allOffAtDark=false;}
-   // Dark already has lamp 1 lit; walk to the next lamp before lighting it.
-   const nextLampNumber=stages.indexOf(next)+1;
-   await moveTo(lamp(nextLampNumber));
-   lamp(nextLampNumber)?.classList.add("is-lit");
-   await wait(900);
-   if(next==="light")await wait(700);
-  }else if(next==="dark"){
-   // Return to lamp 1, extinguish lamp 2, then go to bed and extinguish lamp 1 last.
-   await moveTo(lamp(1));
-   lamp(2)?.classList.remove("is-lit");
-   await wait(800);
-   await moveHome();
-   lamp(1)?.classList.remove("is-lit");
-   allOffAtDark=true;
-   await wait(700);
-  }else{
-   // Reverse one lamp at a time: arrive at the previous lamp, then turn off the one just left.
-   const previousLampNumber=stages.indexOf(next)+1;
-   await moveTo(lamp(previousLampNumber));
-   lamp(previousLampNumber+1)?.classList.remove("is-lit");
-   await wait(850);
+  button.disabled=true;
+  try{
+   if(forward){
+    // After a full reverse cycle, relight lamp 1 only after reaching it.
+    if(from==="dark"&&allOffAtDark){
+     await moveTo(lamp(1));setLamp(1);await wait(700);allOffAtDark=false;
+    }
+    const nextLamp=index+2;
+    await moveTo(lamp(nextLamp));
+    setLamp(nextLamp);
+    await wait(850);
+   }else if(next==="dark"){
+    // Switch off lamp 2 on arrival at lamp 1; lamp 1 is the final light to go out at the bed.
+    await moveTo(lamp(1));
+    clearLamp(2);
+    await wait(650);
+    await moveHome();
+    clearLamp(1);
+    allOffAtDark=true;
+    await wait(850);
+   }else{
+    // Reverse arrival: reach the previous lamp, then switch off the lamp just left.
+    const previousLamp=index;
+    await moveTo(lamp(previousLamp));
+    clearLamp(previousLamp+1);
+    await wait(850);
+   }
+   setTheme(next);
+   stageClass(next);
+   if(next==="dark"){
+    person.classList.add("is-resting");person.classList.remove("is-walking");
+    scene.classList.add("resting");
+   }
+   localStorage.setItem(allOffKey,allOffAtDark?"1":"0");
+  }finally{
+   button.disabled=false;
+   button.dataset.animating="0";
   }
-  setTheme(next);
-  paint(next);
-  if(next==="dark")allOffAtDark=true;
-  localStorage.setItem("orbit_lamp_all_off",allOffAtDark?"1":"0");
-  button.dataset.animating="0";
  });
 })();
