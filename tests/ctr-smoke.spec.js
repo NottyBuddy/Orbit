@@ -24,7 +24,7 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   await expect(page.locator("#toggleNotificationPanel")).toBeAttached();
   await expect(page.locator("#themePull")).toBeAttached();
   await expect(page.locator("#exportCrmData")).toBeAttached();
-  const assets = await Promise.all(["./styles.css?v=nav-composer-final-check-20261203", "./app.js?v=nav-composer-final-check-20261203", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
+  const assets = await Promise.all(["./styles.css?v=remove-shared-notes-page-20261203", "./app.js?v=nav-composer-final-check-20261203", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
   expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200]);
   const cssSource=await (await request.get(new URL("./styles.css?v=nav-composer-final-check-20261203","https://nottybuddy.github.io/Orbit/").toString())).text();
@@ -118,27 +118,27 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
   await completeAvatarGate(page);
   const group = page.locator("#groupView");
-  await expect(group).toBeVisible();
-  await expect(page.locator("#personalView")).toBeHidden();
+  await expect(group).toBeHidden();
+  await expect(page.locator("#personalView")).toBeVisible();
   for (const view of ["personal", "direct", "followups"]) {
     await page.locator('[data-view="' + view + '"]').click();
     await expect(group).toBeHidden();
     await expect(page.locator("#" + view + "View")).toBeVisible();
   }
-  await expect(page.locator('[data-view="group"]')).toHaveCount(1);
+  await expect(page.locator('[data-view="group"]')).toHaveCount(0);
   await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
   await expect(group).toBeHidden();
 });
-test("Workspace navigation contains only Notes, Personal, Direct Msgs and Follow-ups", async ({ page }) => {
+test("Workspace navigation contains only Personal, Direct Msgs and Follow-ups", async ({ page }) => {
   await page.goto("./");
   const nav = page.locator(".top-nav > button[data-view]");
-  await expect(nav).toHaveCount(4);
-  await expect(nav.nth(0)).toContainText("Notes");
-  await expect(nav.nth(1)).toContainText("Personal");
-  await expect(nav.nth(2)).toContainText("Direct Msgs");
-  await expect(nav.nth(3)).toContainText("Follow-ups");
+  await expect(nav).toHaveCount(3);
+  await expect(nav.nth(0)).toContainText("Personal");
+  await expect(nav.nth(1)).toContainText("Direct Msgs");
+  await expect(nav.nth(2)).toContainText("Follow-ups");
   await expect(page.locator('.top-nav [data-view="dashboard"]')).toHaveCount(0);
-  await expect(page.locator('.top-nav [data-view="group"]')).toHaveCount(1);
+  await expect(page.locator('.top-nav [data-view="group"]')).toHaveCount(0);
+  await expect(page.locator("#groupView")).toBeHidden();
   const css = await (await page.request.get(new URL("./styles.css?v=nav-composer-final-check-20261203", "https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(css).toContain(".composer{margin-top:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}");
 });
