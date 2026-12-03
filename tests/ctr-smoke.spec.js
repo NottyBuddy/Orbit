@@ -24,9 +24,9 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   await expect(page.locator("#toggleNotificationPanel")).toBeAttached();
   await expect(page.locator("#themePull")).toBeAttached();
   await expect(page.locator("#exportCrmData")).toBeAttached();
-  const assets = await Promise.all(["./styles.css?v=avatar-daily-limit-ist-20261128", "./app.js?v=avatar-daily-limit-ist-20261128", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
+  const assets = await Promise.all(["./styles.css?v=avatar-daily-limit-ist-20261128", "./app.js?v=avatar-daily-limit-ist-20261128", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./Orbit_Blue_Theme_Wallpaper.png", "./Orbit_Yellow_Theme_Wallpaper.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
-  expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200]);
+  expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]);
   const cssSource=await (await request.get(new URL("./styles.css?v=avatar-daily-limit-ist-20261128","https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(cssSource).toContain("Dark.png");
   expect(cssSource).toContain("Light.png");
@@ -223,12 +223,12 @@ test("Light Theme wallpaper is rendered behind the app surfaces", async ({ page,
 
 test("Blue and Yellow stages load their wallpapers and use one consistent character", async ({ page, request }) => {
   await page.goto("./");
-  const darkAsset = await request.get(new URL("./Dark.png?theme-check=blue", "https://nottybuddy.github.io/Orbit/").toString());
-  const lightAsset = await request.get(new URL("./Light.png?theme-check=yellow", "https://nottybuddy.github.io/Orbit/").toString());
-  expect(darkAsset.status(), "Dark.png must load for Blue theme").toBe(200);
-  expect(lightAsset.status(), "Light.png must load for Yellow theme").toBe(200);
-  expect(darkAsset.headers()["content-type"] || "").toContain("image/png");
-  expect(lightAsset.headers()["content-type"] || "").toContain("image/png");
+  const blueAsset = await request.get(new URL("./Orbit_Blue_Theme_Wallpaper.png?theme-check=blue", "https://nottybuddy.github.io/Orbit/").toString());
+  const yellowAsset = await request.get(new URL("./Orbit_Yellow_Theme_Wallpaper.png?theme-check=yellow", "https://nottybuddy.github.io/Orbit/").toString());
+  expect(blueAsset.status(), "Blue theme wallpaper must load").toBe(200);
+  expect(yellowAsset.status(), "Yellow theme wallpaper must load").toBe(200);
+  expect(blueAsset.headers()["content-type"] || "").toContain("image/png");
+  expect(yellowAsset.headers()["content-type"] || "").toContain("image/png");
 
   const blue = await page.evaluate(() => {
     if (typeof setTheme !== "function") return null;
@@ -239,7 +239,7 @@ test("Blue and Yellow stages load their wallpapers and use one consistent charac
     };
   });
   expect(blue?.stage).toBe("dark-mid");
-  expect(blue?.wallpaper).toContain("Dark.png");
+  expect(blue?.wallpaper).toContain("Orbit_Blue_Theme_Wallpaper.png");
 
   const yellow = await page.evaluate(() => {
     setTheme("light-mid");
@@ -249,7 +249,7 @@ test("Blue and Yellow stages load their wallpapers and use one consistent charac
     };
   });
   expect(yellow.stage).toBe("light-mid");
-  expect(yellow.wallpaper).toContain("Light.png");
+  expect(yellow.wallpaper).toContain("Orbit_Yellow_Theme_Wallpaper.png");
 
   const character = await page.evaluate(() => ({
     count: document.querySelectorAll("#lampCharacter").length,
