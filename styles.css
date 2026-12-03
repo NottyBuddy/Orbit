@@ -1497,3 +1497,8 @@ body.theme-light:not(.theme-light-mid){color-scheme:light;--bg:#F7F6F2;--text:#2
 .theme-pull .sleeper-icon{width:34px;height:28px;display:block}
 @media(max-width:700px){.lamp-set{left:26%;right:3%}.lamp-bed{left:4px}.lamp-walker{left:83px}}
 @media(prefers-reduced-motion:reduce){.wake-up .lamp-bed,.wake-up .sleep-person,.walk-to-mid .lamp-walker,.walk-to-light .lamp-walker,.walk-to-mid .walker-leg,.walk-to-light .walker-leg,.walk-home .lamp-walker{animation-duration:.01ms!important}}
+
+/* Midday palette must not inherit the full-light image or glass overrides. */
+body.theme-light-mid:before,body.theme-light-mid:after{background:none!important;background-image:none!important;filter:none!important}
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{background:var(--surface)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important}
+body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,body.theme-dark-mid .notification-panel,body.theme-dark-mid .modal,body.theme-dark-mid .modal-card{background:var(--surface)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important}
