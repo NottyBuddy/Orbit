@@ -2089,3 +2089,7 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 .theme-pull{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:40px!important;padding:5px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text)!important}
 .theme-pull>svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 .theme-pull .portal-caption{font-size:8px;letter-spacing:.08em}
+
+
+/* Shared CRM Notes page retired from the agent workspace; records remain stored. */
+#groupView{display:none!important}
