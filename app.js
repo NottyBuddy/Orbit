@@ -847,7 +847,10 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   scene.classList.toggle("resting",stage==="dark");
  };
  const initialStage=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
- if(initialStage==="dark"&&allOffAtDark)currentX=0;
+ if(initialStage!=="dark"){
+  const initialStep=stages.indexOf(initialStage)+1;
+  currentX=lampCenter(lampForStep(initialStep))-personCenter();
+ }
  paint(initialStage);
  button.addEventListener("click",async()=>{
   if(button.dataset.animating==="1")return;
