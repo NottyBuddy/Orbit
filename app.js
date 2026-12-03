@@ -811,7 +811,11 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
  const lamp=n=>scene.querySelector(".l"+n);
  const allOffKey="orbit_lamp_story_v7_all_off";
+ const directionKey="orbit_lamp_story_v7_direction";
  let allOffAtDark=localStorage.getItem(allOffKey)==="1";
+ const initialStage=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
+ // Direction persists across clicks: move forward until Light, then reverse until Dark.
+ let direction=initialStage==="light"?-1:initialStage==="dark"?1:(localStorage.getItem(directionKey)==="-1"?-1:1);
  let currentX=0;
  const centerX=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
  const setPosition=(x,resting=false)=>{
@@ -866,15 +870,21 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
    setLampCount(n);
   }
  };
- const initial=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
+ const initial=initialStage;
  stageClass(initial);
  placeForStage(initial);
+ if(initial==="light")direction=-1;
+ if(initial==="dark")direction=1;
+ localStorage.setItem(directionKey,String(direction));
  button.addEventListener("click",async()=>{
   if(button.dataset.animating==="1")return;
   const from=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
   const index=stages.indexOf(from);
-  const forward=from!=="light";
-  const next=stages[index+(forward?1:-1)];
+  // Do not infer direction from the current theme: keep the full forward/reverse leg.
+  if(from==="light")direction=-1;
+  if(from==="dark")direction=1;
+  const forward=direction===1;
+  const next=stages[index+direction];
   if(!next)return;
   button.dataset.animating="1";
   button.disabled=true;
@@ -910,6 +920,9 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
     person.classList.add("is-resting");person.classList.remove("is-walking");
     scene.classList.add("resting");
    }
+   if(next==="light")direction=-1;
+   if(next==="dark")direction=1;
+   localStorage.setItem(directionKey,String(direction));
    localStorage.setItem(allOffKey,allOffAtDark?"1":"0");
   }finally{
    button.disabled=false;
