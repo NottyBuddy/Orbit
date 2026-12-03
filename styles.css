@@ -2044,3 +2044,15 @@ body.theme-dark-mid,body.theme-light-mid{
 @media(min-width:1600px){
  body.theme-dark-mid,body.theme-light-mid{background-size:min(100%,1900px) auto!important}
 }
+
+
+/* Orbit workspace alignment + frameless writing surface */
+.topbar{position:relative;top:auto;width:100%;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+.top-nav{justify-content:flex-start;align-self:center;min-width:0}
+.workspace{margin-top:10px}
+.chat{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 18px 10px}
+.composer{flex:0 0 auto;margin-top:10px;padding:6px 4px 2px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.composer textarea{display:block;width:100%;min-height:54px;max-height:150px;resize:vertical;margin:0;padding:8px 6px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.composer-foot{border-top:0!important;padding:4px 4px 0}
+@media(max-width:1050px){.topbar{grid-template-columns:auto minmax(0,1fr);row-gap:8px}.top-meta{grid-column:1/-1;justify-content:flex-end}.top-nav{justify-content:flex-start;flex-wrap:wrap}}
+@media(max-width:700px){.topbar{position:relative;top:auto;grid-template-columns:minmax(0,1fr);gap:8px}.top-nav{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.top-meta{grid-column:auto;justify-content:flex-start;flex-wrap:wrap}.chat{height:calc(100svh - 185px);min-height:420px;padding:0 8px 8px}.composer{margin-top:6px}.composer textarea{min-height:54px;max-height:120px}}
