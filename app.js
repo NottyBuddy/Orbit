@@ -783,7 +783,7 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Lamp Story Switch: four cinematic lighting stages with a sleeper-to-walker character.
+// Lamp Story Switch: sleep -> sit up -> walk -> switch on all four lamps.
 (()=>{
  const button=$("themePull");
  if(!button||button.dataset.lampStoryReady==="1")return;
@@ -793,34 +793,44 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
   const topbar=document.querySelector(".topbar");
   if(!topbar||topbar.querySelector(".lamp-story"))return;
   const scene=document.createElement("div");
-  scene.className="lamp-story";
+  scene.className="lamp-story scene-"+(document.body.dataset.themeStage||"dark");
   scene.setAttribute("aria-hidden","true");
   scene.innerHTML='<div class="lamp-bed"><span class="bed-head"></span><span class="bed-mattress"></span><span class="sleep-person"><i></i></span><span class="sleep-z">Z</span></div><div class="lamp-set"><i class="lamp l1"><b></b></i><i class="lamp l2"><b></b></i><i class="lamp l3"><b></b></i><i class="lamp l4"><b></b></i></div><div class="lamp-walker"><i class="walker-head"></i><i class="walker-body"></i><i class="walker-arm"></i><i class="walker-leg leg-a"></i><i class="walker-leg leg-b"></i></div>';
   topbar.appendChild(scene);
+  if(["light-mid","light"].includes(document.body.dataset.themeStage||"dark"))[1,2,3,4].forEach(n=>scene.classList.add("lamp-on-"+n));
  };
- const current=()=>{const saved=document.body.dataset.themeStage||localStorage.getItem("orbit_lamp_stage");return stages.indexOf(saved)<0? (document.body.classList.contains("theme-light")?"light":"dark"):saved};
+ const current=()=>{const saved=document.body.dataset.themeStage||localStorage.getItem("orbit_lamp_stage");return stages.includes(saved)?saved:(document.body.classList.contains("theme-light")?"light":"dark")};
  button.addEventListener("click",()=>{
   if(button.dataset.animating==="1")return;
-  button.dataset.animating="1";
-  makeScene();
-  const scene=document.querySelector(".lamp-story");
-  const next=stages[(stages.indexOf(current())+1)%stages.length];
-  const from=current();
+  button.dataset.animating="1";makeScene();
+  const scene=document.querySelector(".lamp-story"),from=current(),next=stages[(stages.indexOf(from)+1)%4];
+  scene.className="lamp-story scene-"+from;
+  scene.style.setProperty("--walk-distance",Math.max(160,Math.min(620,document.querySelector(".topbar").clientWidth-155))+"px");
+  const clearTimer=(id)=>window.clearTimeout(id);
   document.body.classList.add("lamp-story-running");
-  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light","scene-turning");
-  scene.classList.add("scene-"+from,"scene-turning","to-"+next);
-  scene.style.setProperty("--walk-distance",Math.max(180,Math.min(620,document.querySelector(".topbar").clientWidth-150))+"px");
-  const delays=[500,1050,1600,2150];
-  delays.forEach((delay,index)=>window.setTimeout(()=>scene.classList.add("lamp-on-"+(index+1)),delay));
-  // The palette progresses with the walking character and each lamp, not in one abrupt toggle.
-  window.setTimeout(()=>setTheme(next==="dark"?"dark-mid":next==="dark-mid"?"light-mid":"light-mid"),620);
-  window.setTimeout(()=>setTheme(next),2150);
-  window.setTimeout(()=>{
-   scene.classList.remove("scene-turning","to-"+next);
-   scene.classList.add("scene-"+next);
-   document.body.classList.remove("lamp-story-running");
-   button.dataset.animating="0";
-  },2900);
+  if(from==="dark"&&next==="dark-mid"){
+   scene.classList.add("wake-up");
+   window.setTimeout(()=>setTheme("dark-mid"),720);
+   window.setTimeout(()=>{scene.className="lamp-story scene-dark-mid";document.body.classList.remove("lamp-story-running");button.dataset.animating="0"},1350);
+  }else if(from==="dark-mid"&&next==="light-mid"){
+   scene.classList.add("walk-to-mid");
+   window.setTimeout(()=>scene.classList.add("lamp-on-1"),500);
+   window.setTimeout(()=>scene.classList.add("lamp-on-2"),1050);
+   window.setTimeout(()=>setTheme("light-mid"),1250);
+   window.setTimeout(()=>{scene.className="lamp-story scene-light-mid lamp-on-1 lamp-on-2";document.body.classList.remove("lamp-story-running");button.dataset.animating="0"},2200);
+  }else if(from==="light-mid"&&next==="light"){
+   scene.classList.add("walk-to-light");
+   window.setTimeout(()=>scene.classList.add("lamp-on-3"),520);
+   window.setTimeout(()=>scene.classList.add("lamp-on-4"),1050);
+   window.setTimeout(()=>setTheme("light"),1350);
+   window.setTimeout(()=>{scene.className="lamp-story scene-light lamp-on-1 lamp-on-2 lamp-on-3 lamp-on-4";document.body.classList.remove("lamp-story-running");button.dataset.animating="0"},2250);
+  }else{
+   scene.classList.add("lights-out");
+   window.setTimeout(()=>scene.classList.remove("lamp-on-4","lamp-on-3"),450);
+   window.setTimeout(()=>scene.classList.remove("lamp-on-2","lamp-on-1"),900);
+   window.setTimeout(()=>setTheme("dark"),1250);
+   window.setTimeout(()=>{scene.className="lamp-story scene-dark";document.body.classList.remove("lamp-story-running");button.dataset.animating="0"},2050);
+  }
  });
  makeScene();
 })();
