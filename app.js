@@ -348,12 +348,12 @@ function renderDirect(){
  }else{
   selectedDirectKey="";
   $("directRecipient").value="";
-  $("dmThreadHeader").innerHTML='<div class="dm-empty-avatar">✉</div><div><strong>CTR Messages</strong><small>Select a contact to view your conversation</small></div>';
-  $("directNotes").innerHTML='<div class="dm-empty-thread"><div class="dm-empty-mark">✉</div><strong>Your conversations</strong><span>Select a team member from the contact list to open the chat.</span></div>';
+  $("dmThreadHeader").innerHTML='<div class="dm-empty-avatar">✉</div><div><strong>Direct messages</strong><small>Your private conversations</small></div>';
+  $("directNotes").innerHTML='<div class="dm-empty-thread"><div class="dm-empty-mark">✉</div><strong>Your conversations</strong><span>Private messages with your team appear here</span></div>';
   $("directInput").disabled=true;
   $("dmImageInput").disabled=true;
   $("directForm").querySelector('button[type="submit"]').disabled=true;
-  $("dmComposeHint").textContent="Choose a contact to start messaging.";
+  $("dmComposeHint").textContent="";
  }
  $("directView").querySelector(".dm-inbox")?.classList.toggle("mobile-thread-open",mobileThreadOpen&&!!active);
 }
