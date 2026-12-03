@@ -2093,3 +2093,52 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 
 /* Shared CRM Notes page retired from the agent workspace; records remain stored. */
 #groupView{display:none!important}
+
+
+/* Direct Messages — one continuous WhatsApp-style workspace */
+.app-view:has(#directView:not(.hidden)) .global-search-wrap{display:none!important}
+#directView{overflow:hidden!important;min-height:0!important}
+#directView .dm-inbox{display:grid!important;grid-template-columns:minmax(285px,31%) minmax(0,1fr)!important;gap:0!important;flex:1 1 auto!important;min-height:0!important;height:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;border:1px solid color-mix(in srgb,var(--text) 10%,transparent)!important;border-radius:14px!important;background:rgba(12,12,18,.22)!important}
+#directView .dm-list-pane,#directView .dm-thread-pane{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:0!important;min-height:0!important}
+#directView .dm-list-pane{border-right:1px solid color-mix(in srgb,var(--text) 13%,transparent)!important}
+#directView .dm-list-tools{padding:14px 12px 10px!important;gap:10px!important;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)!important}
+#directView .dm-new-recipient{width:100%!important;min-height:40px!important;margin:0!important;padding:9px 12px!important;border-radius:8px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--text)!important;font-size:12px!important;font-weight:650!important}
+#directView #directSearch{width:100%!important;min-height:40px!important;margin:0!important;padding:10px 13px!important;border:0!important;border-radius:9px!important;background:rgba(255,255,255,.075)!important;box-shadow:none!important;font-size:12px!important}
+#directView .dm-filter-row{gap:7px!important;padding:0 2px!important}
+#directView .dm-filter{padding:7px 12px!important;border-radius:20px!important;font-size:11px!important}
+#directView .dm-inbox-list{padding:0!important;scrollbar-width:thin}
+#directView .dm-conversation{min-height:74px!important;padding:12px 14px!important;gap:12px!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent)!important;background:transparent!important;transition:background .16s ease!important}
+#directView .dm-conversation:hover,#directView .dm-conversation.selected{background:rgba(255,255,255,.085)!important}
+#directView .dm-avatar{width:44px!important;height:44px!important;flex-basis:44px!important;border:0!important;background:rgba(255,255,255,.09)!important}
+#directView .dm-convo-copy{gap:5px!important}
+#directView .dm-convo-copy strong{font-size:12px!important;font-weight:700!important}
+#directView .dm-convo-copy>span{font-size:10px!important;opacity:.76!important}
+#directView .dm-convo-meta{font-size:9px!important}
+#directView .dm-thread-header{min-height:66px!important;padding:10px 18px!important;gap:12px!important;border-bottom:1px solid color-mix(in srgb,var(--text) 12%,transparent)!important;background:rgba(255,255,255,.025)!important}
+#directView .dm-avatar-large{width:42px!important;height:42px!important;flex-basis:42px!important}
+#directView .dm-thread-header strong{font-size:13px!important;font-weight:750!important}
+#directView .dm-thread-header small{font-size:10px!important}
+#directView .dm-thread-messages{padding:22px clamp(14px,3vw,42px)!important;gap:8px!important;background:transparent!important}
+#directView .dm-message{width:fit-content!important;max-width:min(76%,650px)!important;padding:10px 13px!important;margin:0!important;gap:5px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.09)!important;color:var(--text)!important;box-shadow:none!important}
+#directView .dm-message.mine{align-self:flex-end!important;background:#075e48!important;color:#f2fff9!important;border-radius:12px 12px 3px 12px!important}
+#directView .dm-message:not(.mine){align-self:flex-start!important;border-radius:12px 12px 12px 3px!important}
+#directView .dm-message-person{font-size:9px!important;opacity:.78!important}
+#directView .dm-message-person strong{color:inherit!important}
+#directView .dm-message-body{font-size:12px!important;line-height:1.55!important;color:inherit!important}
+#directView .dm-message time{font-size:9px!important;opacity:.7!important;color:inherit!important}
+#directView .dm-message-actions{opacity:.65!important}
+#directView .dm-date-separator{align-self:center!important;margin:10px auto!important;padding:6px 12px!important;border-radius:8px!important;background:rgba(30,30,38,.65)!important;font-size:10px!important}
+#directView .dm-compose-wrap{padding:12px 16px 14px!important;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)!important;background:rgba(0,0,0,.10)!important}
+#directView .dm-compose-hint,#directView #directRecipient{display:none!important}
+#directView .dm-composer{display:flex!important;align-items:flex-end!important;gap:9px!important;padding:7px 9px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:13px!important;background:rgba(255,255,255,.075)!important}
+#directView .dm-composer textarea{flex:1 1 auto!important;min-width:0!important;width:100%!important;min-height:44px!important;max-height:130px!important;padding:11px 12px!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font-size:13px!important;line-height:1.5!important;resize:none!important}
+#directView .dm-composer textarea:focus{outline:0!important;box-shadow:none!important}
+#directView .dm-composer textarea::placeholder{font-size:13px!important;opacity:.72!important}
+#directView .dm-image-button{width:38px!important;min-width:38px!important;height:38px!important;flex:0 0 38px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--text)!important}
+#directView .dm-image-button small{display:none!important}
+#directView .dm-send-btn{width:38px!important;height:38px!important;flex:0 0 38px!important;border:0!important;border-radius:50%!important;background:#075e48!important;color:#fff!important;box-shadow:none!important}
+#directView .dm-empty-thread{margin:auto!important;max-width:360px!important;padding:28px!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:9px!important;color:var(--muted)!important}
+#directView .dm-empty-thread .dm-empty-mark{width:58px!important;height:58px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:rgba(255,255,255,.08)!important;font-size:25px!important}
+#directView .dm-empty-thread strong{font-size:15px!important;color:var(--text)!important}
+#directView .dm-empty-thread span{font-size:11px!important}
+@media(max-width:760px){#directView .dm-inbox{grid-template-columns:minmax(0,1fr)!important;border-radius:12px!important}#directView .dm-list-pane{border-right:0!important}#directView .dm-thread-pane{display:none!important}#directView .dm-inbox.mobile-thread-open .dm-list-pane{display:none!important}#directView .dm-inbox.mobile-thread-open .dm-thread-pane{display:flex!important}#directView .dm-conversation{min-height:68px!important}#directView .dm-thread-header{min-height:58px!important;padding:8px 12px!important}#directView .dm-thread-messages{padding:14px 10px!important}#directView .dm-message{max-width:88%!important}#directView .dm-compose-wrap{padding:8px!important}#directView .dm-composer{gap:5px!important}#directView .dm-composer textarea{min-height:42px!important;max-height:110px!important}}
