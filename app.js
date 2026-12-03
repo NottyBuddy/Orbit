@@ -19,19 +19,8 @@ function setTheme(theme){
  const b=$("themePull");
  if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title="Lighting: "+stage+" — click for next stage";b.setAttribute("aria-label",b.title)}
  try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark");localStorage.setItem("orbit_lamp_stage",stage)}catch{}
-} const stage=["dark","dark-mid","light-mid","light"].includes(theme)?theme:"dark";
- const light=stage==="light"||stage==="light-mid";
- document.body.classList.toggle("theme-light",light);
- document.body.classList.toggle("theme-dark-mid",stage==="dark-mid");
- document.body.classList.toggle("theme-light-mid",stage==="light-mid");
- document.body.dataset.themeStage=stage;
- document.documentElement.style.colorScheme=light?"light":"dark";
- const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.content=stage==="light"?"#f7f6fc":stage==="light-mid"?"#c9c9d5":stage==="dark-mid"?"#282638":"#100d1b";
- const b=$("themePull");
- if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title="Theme stage: "+stage+" — click for next lighting scene";b.setAttribute("aria-label",b.title)}
- try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark");localStorage.setItem("orbit_lamp_stage",stage)}catch{}
-}async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
+}
+async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
 async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal=[]}const {data,error}=await db.from("ctr_personal_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(personalOffset,personalOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];personalOffset+=page.length;personalHasMore=page.length===PAGE_SIZE;personal=reset?page:[...personal,...page];return page.length}
 
 let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
