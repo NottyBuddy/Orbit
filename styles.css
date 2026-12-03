@@ -2013,3 +2013,23 @@ body.theme-dark-mid .main-area :is(.muted,.subtle){color:#F4F8FF}
  .topbar>.lamp-story .lamp-walker{right:8px!important;top:13px!important;width:26px!important;height:23px!important}
  .topbar>.lamp-story .lamp-character-art{width:26px!important;height:23px!important}
 }
+
+
+/* Final wallpaper framing: show the full uploaded scene instead of cover-cropping it. */
+body.theme-dark-mid,body.theme-light-mid{
+ background-position:center top!important;
+ background-size:100% auto!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+body.theme-dark-mid:before,body.theme-light-mid:before{
+ background-position:center top!important;
+ background-size:100% auto!important;
+ background-repeat:no-repeat!important;
+}
+@media(min-width:1600px){
+ body.theme-dark-mid,body.theme-light-mid,
+ body.theme-dark-mid:before,body.theme-light-mid:before{
+  background-size:min(100%,1900px) auto!important;
+ }
+}
