@@ -1928,3 +1928,88 @@ body.theme-light-mid :is(h1,h2,h3,h4,p,span,label,button,a),body.theme-light-mid
  .topbar>.lamp-story .lamp-character-art{width:25px!important;height:22px!important;max-width:25px!important;max-height:22px!important}
  .theme-pull .theme-person-icon{width:19px!important;height:15px!important}
 }
+
+
+/* Orbit header scene + image-led theme polish (single character, lamps on the navbar). */
+.topbar{position:relative!important;isolation:isolate!important;overflow:visible!important}
+.topbar>.lamp-story{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:4!important;pointer-events:none!important;overflow:visible!important
+}
+.topbar>.lamp-story .lamp-set{
+ position:absolute!important;top:0!important;left:19%!important;right:13%!important;
+ height:24px!important;display:flex!important;flex-direction:row!important;
+ align-items:flex-start!important;justify-content:space-between!important
+}
+.topbar>.lamp-story .lamp{width:18px!important;height:24px!important;position:relative!important;flex:0 0 18px!important}
+.topbar>.lamp-story .lamp:before{top:0!important;left:8px!important;height:8px!important;width:2px!important}
+.topbar>.lamp-story .lamp:after{top:7px!important;left:1px!important;width:16px!important;height:10px!important}
+.topbar>.lamp-story .lamp b{top:16px!important;left:8px!important;height:6px!important}
+.topbar>.lamp-story .lamp-bed{
+ position:absolute!important;right:8px!important;left:auto!important;top:34px!important;bottom:auto!important;
+ width:58px!important;height:15px!important;z-index:2!important
+}
+.topbar>.lamp-story .lamp-bed .bed-head{width:5px!important;height:14px!important}
+.topbar>.lamp-story .lamp-bed .bed-mattress{width:52px!important;height:6px!important;right:4px!important}
+.topbar>.lamp-story .sleep-z{right:1px!important;top:-11px!important;font-size:8px!important}
+.topbar>.lamp-story .lamp-walker{
+ position:absolute!important;right:13px!important;left:auto!important;top:12px!important;bottom:auto!important;
+ width:29px!important;height:25px!important;min-width:0!important;max-width:29px!important;
+ z-index:5!important;opacity:1!important;overflow:visible!important;transform-origin:center!important
+}
+.topbar>.lamp-story .lamp-character-art{
+ display:block!important;width:29px!important;height:25px!important;max-width:29px!important;
+ max-height:25px!important;overflow:visible!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.24))!important
+}
+.topbar>.lamp-story .lamp-walker.is-resting{transform:translateX(0) rotate(0deg) scale(1)!important}
+.topbar>.lamp-story .lamp-walker.is-walking{transform:translateX(var(--unused-character-x,0px)) rotate(0deg) scale(1)!important}
+.topbar>.lamp-story .lamp-walker.is-resting .pose-sleep{display:block!important}
+.topbar>.lamp-story .lamp-walker.is-resting .pose-walk{display:none!important}
+.topbar>.lamp-story .lamp-walker.is-walking .pose-sleep{display:none!important}
+.topbar>.lamp-story .lamp-walker.is-walking .pose-walk{display:block!important}
+.topbar>.brand,.topbar>.top-nav,.topbar>.top-meta{position:relative!important;z-index:6!important}
+.theme-pull .theme-person-icon{width:23px!important;height:17px!important}
+.theme-pull .portal-caption{font-size:7px!important;line-height:8px!important}
+
+/* Keep original Blue/Yellow photography visible; remove the heavy opaque yellow wash. */
+body.theme-dark-mid{
+ background-color:#153E69!important;
+ background-image:linear-gradient(110deg,rgba(8,43,78,.08),rgba(10,73,124,.04)),url("/Orbit/Dark.png?v=orbit-blue-photo-final-20261203")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
+}
+body.theme-light-mid{
+ background-color:#E8C75D!important;
+ background-image:linear-gradient(110deg,rgba(255,211,91,.035),rgba(255,235,164,.025)),url("/Orbit/Light.png?v=orbit-yellow-photo-final-20261203")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important
+}
+body.theme-dark-mid:before,body.theme-light-mid:before,body.theme-dark-mid:after,body.theme-light-mid:after{
+ content:none!important;display:none!important;background:none!important;opacity:0!important
+}
+body.theme-dark-mid>.shell,body.theme-light-mid>.shell,
+body.theme-dark-mid .app-view,body.theme-light-mid .app-view,
+body.theme-dark-mid .main-area,body.theme-light-mid .main-area,
+body.theme-dark-mid .workspace,body.theme-light-mid .workspace{
+ background:transparent!important;background-image:none!important;filter:none!important
+}
+body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,
+body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,
+body.theme-dark-mid .notification-panel,body.theme-dark-mid .modal,body.theme-dark-mid .modal-card{
+ background:rgba(18,54,91,.34)!important;color:#F4F8FF!important;
+ backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important
+}
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,
+body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,
+body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{
+ background:rgba(255,239,184,.30)!important;color:#302713!important;
+ backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important
+}
+body.theme-light-mid .main-area :is(h1,h2,h3,h4,p,span,label,button,a),
+body.theme-light-mid .main-area :is(.muted,.subtle){color:#302713}
+body.theme-dark-mid .main-area :is(h1,h2,h3,h4,p,span,label,button,a),
+body.theme-dark-mid .main-area :is(.muted,.subtle){color:#F4F8FF}
+@media(max-width:700px){
+ .topbar>.lamp-story .lamp-set{left:16%!important;right:16%!important}
+ .topbar>.lamp-story .lamp-bed{right:4px!important;top:35px!important}
+ .topbar>.lamp-story .lamp-walker{right:8px!important;top:13px!important;width:26px!important;height:23px!important}
+ .topbar>.lamp-story .lamp-character-art{width:26px!important;height:23px!important}
+}
