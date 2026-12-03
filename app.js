@@ -556,12 +556,23 @@ async function ensureSupabaseLibrary(){
 }
 let authBootPromise=null;
 async function sessionIsActive(){
+ const {data,error}=await db.rpc("ctr_session_is_active");
+ if(error){
+  console.error("Workspace session validation RPC failed",error);
+  throw new Error(error.message||"The workspace session validation could not be completed.");
+ }
+ return data===true;
+}
+async function verifySessionOrExplain(){
  try{
-  const {data,error}=await db.rpc("ctr_session_is_active");
-  if(error)throw error;
-  return data===true;
- }catch(e){
-  console.warn("Session validation failed",e);
+  const active=await sessionIsActive();
+  if(active)return true;
+  await db.auth.signOut({scope:"local"});
+  status("Your sign-in session is not active in the workspace. Please sign in again. If this repeats, ask the workspace admin to verify the Supabase session setup.",true);
+  return false;
+ }catch(error){
+  await db.auth.signOut({scope:"local"});
+  status("Login blocked by workspace security validation: "+(error?.message||"Unknown session validation error")+". Please share this exact message with the workspace admin.",true);
   return false;
  }
 }
@@ -572,9 +583,9 @@ async function boot(){
  const {data,error}=await db.auth.getSession();if(error){status("Session error: "+error.message,true);$("authRetry")?.classList.remove("hidden");return}
  if(!authListenerReady){
   authListenerReady=true;
-  db.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{if(s?.user){if(await sessionIsActive()){if(!user||user.id!==s.user.id)await enter(s.user)}else{await db.auth.signOut({scope:"local"});status("Your previous session has expired. Please sign in again.",true)}}else{user=null;enteredUserId="";avatarGateActive=false;$("appView").classList.add("hidden");$("authView").classList.remove("hidden")}},0)});
+  db.auth.onAuthStateChange((_e,s)=>{setTimeout(async()=>{if(s?.user){if(await verifySessionOrExplain()){if(!user||user.id!==s.user.id)await enter(s.user)}}else{user=null;enteredUserId="";avatarGateActive=false;$("appView").classList.add("hidden");$("authView").classList.remove("hidden")}},0)});
  }
- if(data.session){if(await sessionIsActive())await enter(data.session.user);else{await db.auth.signOut({scope:"local"});status("Your previous session has expired. Please sign in again.",true)}}
+ if(data.session){if(await verifySessionOrExplain())await enter(data.session.user)}
 }
 let authListenerReady=false,enteredUserId="";
 async function connectAuth(){
