@@ -6,8 +6,20 @@ async function fetchAllRows(queryFactory,pageSize=500){const rows=[];for(let fro
 const PAGE_SIZE=50;let groupOffset=0,groupHasMore=false,personalOffset=0,personalHasMore=false,directOffset=0,directHasMore=false;let notifications=[],notificationUnread=0,notificationLoading=false,notificationRefreshPending=false;
 function csvCell(v){const value=v&&typeof v==="object"?JSON.stringify(v):String(v??"");return '"'+value.replace(/"/g,'""')+'"'}
 function downloadCsv(name,rows){if(!rows.length){status("No records available to export.");return}const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))],csv=[keys.map(csvCell).join(","),...rows.map(r=>keys.map(k=>csvCell(r[k])).join(","))].join("\r\n"),blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function setTheme(theme){const light=theme==="light";document.body.classList.toggle("theme-light",light);document.documentElement.style.colorScheme=light?"light":"dark";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=light?"#f7f6fc":"#100d1b";const b=$("themePull");if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title=light?"Click or pull Reality Machine to switch to dark theme":"Click or pull Reality Machine to switch to light theme";b.setAttribute("aria-label",b.title)}try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark")}catch{}}
-async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
+function setTheme(theme){
+ const stage=["dark","dark-mid","light-mid","light"].includes(theme)?theme:"dark";
+ const light=stage==="light"||stage==="light-mid";
+ document.body.classList.toggle("theme-light",light);
+ document.body.classList.toggle("theme-dark-mid",stage==="dark-mid");
+ document.body.classList.toggle("theme-light-mid",stage==="light-mid");
+ document.body.dataset.themeStage=stage;
+ document.documentElement.style.colorScheme=light?"light":"dark";
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=stage==="light"?"#f7f6fc":stage==="light-mid"?"#c9c9d5":stage==="dark-mid"?"#282638":"#100d1b";
+ const b=$("themePull");
+ if(b){b.setAttribute("aria-pressed",String(light));b.classList.toggle("is-light",light);b.title="Theme stage: "+stage+" — click for next lighting scene";b.setAttribute("aria-label",b.title)}
+ try{if(user)localStorage.setItem("ctr_theme_"+user.id,light?"light":"dark");localStorage.setItem("ctr_theme_preference",light?"light":"dark");localStorage.setItem("orbit_lamp_stage",stage)}catch{}
+}async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
 async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal=[]}const {data,error}=await db.from("ctr_personal_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(personalOffset,personalOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];personalOffset+=page.length;personalHasMore=page.length===PAGE_SIZE;personal=reset?page:[...personal,...page];return page.length}
 
 let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
@@ -511,7 +523,7 @@ function setupPresence(){
 function timeoutTask(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" timed out. Check your connection and retry.")),ms))])}
 async function enter(u){
  user=u;setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
- setTheme(localStorage.getItem("ctr_theme_"+u.id)||"dark");
+ setTheme(localStorage.getItem("orbit_lamp_stage")||localStorage.getItem("ctr_theme_"+u.id)||"dark");
  $("exportCrmData")?.classList.toggle("hidden",!isAdmin());
  const name=displayName(u.email);$("userEmail").textContent=name;updateNotificationButton();
  try{await timeoutTask(loadAvatarProfiles(),12000,"Avatar profile");const chosen=avatarFor(u.id);avatarGateActive=!chosen;const modal=$("accountSettingsModal");if(avatarGateActive){modal.classList.remove("hidden");modal.querySelector(".account-settings-close").hidden=true;$("accountSettingsTitle").textContent="Choose your avatar to continue";$("avatarGateMessage").textContent="Avatar selection is mandatory. Each avatar is unique, and you can change it once per day (India time).";renderAccountAvatars();status("Select an avatar before entering the workspace.");}else{modal.classList.add("hidden");modal.querySelector(".account-settings-close").hidden=false;$("accountSettingsTitle").textContent="Your chat avatar";$("avatarGateMessage").textContent="Each avatar can belong to only one team member. You may change your avatar once per day (India time).";}await timeoutTask(loadAll(),18000,"Initial records");realtime();setupPresence();await Promise.all([timeoutTask(loadDirect(),18000,"Chats"),timeoutTask(loadNotifications(),12000,"Notifications")])}catch(e){status("Database load issue: "+(e.message||"Unable to load records.")+" — tap Refresh to retry.")}
@@ -771,67 +783,44 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Chameleon Switch: 1.6s dust dissolve, theme swap while hidden, then snap rebuild.
+// Lamp Story Switch: four cinematic lighting stages with a sleeper-to-walker character.
 (()=>{
- const portal=$("themePull");
- if(!portal || portal.dataset.dimensionPortalReady==="1") return;
- portal.dataset.dimensionPortalReady="1";
- let transitioning=false;
- portal.addEventListener("click",()=>{
-  if(transitioning)return;
-  const shell=document.querySelector(".shell");
-  if(!shell)return;
-  transitioning=true;
-  const nextTheme=document.body.classList.contains("theme-light")?"dark":"light";
-  const layer=document.createElement("div");
-  layer.className="dimension-dust-layer";layer.setAttribute("aria-hidden","true");document.body.appendChild(layer);
-  portal.classList.add("is-portal-active");document.body.classList.add("dimension-flipping");
-  const selectors="header,aside,nav,main,section,article,[role='tab'],.card,.stat-card,.activity-card,button,a,h1,h2,h3,p,label,input,textarea,select,img";
-  const nodes=[...shell.querySelectorAll(selectors)].filter(node=>{
-   if(node===portal||node.closest(".theme-pull"))return false;
-   const r=node.getBoundingClientRect();
-   return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&getComputedStyle(node).visibility!=="hidden";
-  });
-  const points=[];
-  nodes.forEach(node=>{
-   const r=node.getBoundingClientRect(),color=getComputedStyle(node).color||"rgba(180,190,210,.9)";
-   const count=Math.max(2,Math.min(16,Math.round((r.width*r.height)/9500)));
-   for(let i=0;i<count;i++)points.push({x:r.left+Math.random()*r.width,y:r.top+Math.random()*r.height,color});
-  });
-  const total=Math.min(420,Math.max(180,points.length));
-  const chosen=points.length?Array.from({length:total},(_,i)=>points[Math.floor(i*points.length/total)]):[];
-  const cx=innerWidth/2,cy=innerHeight/2;
-  chosen.forEach((point,index)=>{
-   const dot=document.createElement("i");
-   dot.className="dimension-dust";dot.style.left=point.x+"px";dot.style.top=point.y+"px";dot.style.background=point.color;
-   const dx=point.x-cx,dy=point.y-cy,angle=Math.atan2(dy,dx)+(index%2?Math.PI/2:-Math.PI/2),swirl=25+(index%7)*15;
-   const inwardX=cx-point.x+Math.cos(angle)*swirl,inwardY=cy-point.y+Math.sin(angle)*swirl;
-   const gatherX=inwardX+Math.cos(angle)*75,gatherY=inwardY+Math.sin(angle)*75;
-   dot.animate([
-    {transform:"translate3d(0,0,0) scale(1)",opacity:.96,offset:0},
-    {transform:"translate3d("+(inwardX*.72)+"px,"+(inwardY*.72)+"px,0) scale(.58)",opacity:.92,offset:.35},
-    {transform:"translate3d("+gatherX+"px,"+gatherY+"px,0) scale(.08)",opacity:0,offset:.58},
-    {transform:"translate3d("+gatherX+"px,"+gatherY+"px,0) scale(.06)",opacity:0,offset:.64},
-    {transform:"translate3d("+(inwardX*.28)+"px,"+(inwardY*.28)+"px,0) scale(.55)",opacity:.86,offset:.84},
-    {transform:"translate3d(0,0,0) scale(1)",opacity:0,offset:1}
-   ],{duration:2700,delay:(index%29)*5,easing:"cubic-bezier(.2,.72,.18,1)",fill:"forwards"});
-   layer.appendChild(dot);
-  });
-  const shellMotion=shell.animate([
-   {transform:"scale(1)",opacity:1,filter:"blur(0px)",offset:0},
-   {transform:"scale(.9)",opacity:.56,filter:"blur(1px)",offset:.36},
-   {transform:"scale(.055)",opacity:0,filter:"blur(7px)",offset:.58},
-   {transform:"scale(.055)",opacity:0,filter:"blur(7px)",offset:.64},
-   {transform:"scale(1.035)",opacity:.78,filter:"blur(1px)",offset:.88},
-   {transform:"scale(1)",opacity:1,filter:"blur(0px)",offset:1}
-  ],{duration:2700,easing:"cubic-bezier(.2,.72,.18,1)",fill:"none"});
-  window.setTimeout(()=>setTheme(nextTheme),1600);
+ const button=$("themePull");
+ if(!button||button.dataset.lampStoryReady==="1")return;
+ button.dataset.lampStoryReady="1";
+ const stages=["dark","dark-mid","light-mid","light"];
+ const makeScene=()=>{
+  const topbar=document.querySelector(".topbar");
+  if(!topbar||topbar.querySelector(".lamp-story"))return;
+  const scene=document.createElement("div");
+  scene.className="lamp-story";
+  scene.setAttribute("aria-hidden","true");
+  scene.innerHTML='<div class="lamp-bed"><span class="bed-head"></span><span class="bed-mattress"></span><span class="sleep-person"><i></i></span><span class="sleep-z">Z</span></div><div class="lamp-set"><i class="lamp l1"><b></b></i><i class="lamp l2"><b></b></i><i class="lamp l3"><b></b></i><i class="lamp l4"><b></b></i></div><div class="lamp-walker"><i class="walker-head"></i><i class="walker-body"></i><i class="walker-arm"></i><i class="walker-leg leg-a"></i><i class="walker-leg leg-b"></i></div>';
+  topbar.appendChild(scene);
+ };
+ const current=()=>{const saved=document.body.dataset.themeStage||localStorage.getItem("orbit_lamp_stage");return stages.indexOf(saved)<0? (document.body.classList.contains("theme-light")?"light":"dark"):saved};
+ button.addEventListener("click",()=>{
+  if(button.dataset.animating==="1")return;
+  button.dataset.animating="1";
+  makeScene();
+  const scene=document.querySelector(".lamp-story");
+  const next=stages[(stages.indexOf(current())+1)%stages.length];
+  const from=current();
+  document.body.classList.add("lamp-story-running");
+  scene.classList.remove("scene-dark","scene-dark-mid","scene-light-mid","scene-light","scene-turning");
+  scene.classList.add("scene-"+from,"scene-turning","to-"+next);
+  scene.style.setProperty("--walk-distance",Math.max(180,Math.min(620,document.querySelector(".topbar").clientWidth-150))+"px");
+  const delays=[500,1050,1600,2150];
+  delays.forEach((delay,index)=>window.setTimeout(()=>scene.classList.add("lamp-on-"+(index+1)),delay));
+  // The palette progresses with the walking character and each lamp, not in one abrupt toggle.
+  window.setTimeout(()=>setTheme(next==="dark"?"dark-mid":next==="dark-mid"?"light-mid":"light-mid"),620);
+  window.setTimeout(()=>setTheme(next),2150);
   window.setTimeout(()=>{
-   try{shellMotion.cancel()}catch(_){}
-   layer.remove();document.body.classList.remove("dimension-flipping");portal.classList.remove("is-portal-active");
-   portal.setAttribute("aria-pressed",String(nextTheme==="light"));
-   portal.title="Chameleon Switch — change to "+(nextTheme==="light"?"light":"dark")+" theme";
-   portal.setAttribute("aria-label",portal.title);transitioning=false;
-  },2700);
+   scene.classList.remove("scene-turning","to-"+next);
+   scene.classList.add("scene-"+next);
+   document.body.classList.remove("lamp-story-running");
+   button.dataset.animating="0";
+  },2900);
  });
+ makeScene();
 })();
