@@ -1433,3 +1433,17 @@ body.theme-dark-mid:before{background:none}body.theme-light-mid:before{backgroun
 @keyframes zzz-fade{to{opacity:0;transform:translate(8px,-8px)}}
 @media(max-width:720px){.lamp-set{left:20%;right:3%}.lamp-bed{left:5px}.lamp-walker{left:82px}}
 @media(prefers-reduced-motion:reduce){.scene-turning .lamp-walker,.scene-turning .walker-leg,.scene-turning .lamp-bed,.scene-turning .sleep-z{animation-duration:.01ms!important}}
+
+/* Lamp-story character choreography refinements. */
+.scene-dark-mid .sleep-person{height:13px;transform:translateY(-5px) rotate(-12deg);transform-origin:left center}
+.scene-dark-mid .sleep-person i{transform:translate(3px,-3px)}
+.wake-up .lamp-bed{opacity:1;animation:bed-wake .7s ease both}
+.wake-up .sleep-person{animation:person-sit .7s cubic-bezier(.2,.8,.2,1) both}
+.wake-up .sleep-z{animation:zzz-fade .25s ease both}
+.walk-to-mid .lamp-walker,.walk-to-light .lamp-walker{opacity:1;animation:lamp-walk 1.75s cubic-bezier(.45,.05,.2,1) forwards}
+.walk-to-mid .walker-leg,.walk-to-light .walker-leg{animation:walker-step .24s ease-in-out infinite alternate}
+.walk-to-light .lamp-walker{animation-duration:1.95s}
+.lights-out .lamp-walker{opacity:1;animation:lamp-walk-back 1.25s ease-in-out forwards}
+@keyframes person-sit{0%{height:9px;transform:translateY(0) rotate(0)}65%{height:15px;transform:translateY(-8px) rotate(-18deg)}100%{height:13px;transform:translateY(-5px) rotate(-12deg)}}
+@keyframes bed-wake{0%{transform:translateY(8px)}100%{transform:translateY(0)}}
+@keyframes lamp-walk-back{from{transform:translateX(var(--walk-distance))}to{transform:translateX(0)}}
