@@ -1502,3 +1502,31 @@ body.theme-light:not(.theme-light-mid){color-scheme:light;--bg:#F7F6F2;--text:#2
 body.theme-light-mid:before,body.theme-light-mid:after{background:none!important;background-image:none!important;filter:none!important}
 body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{background:var(--surface)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important}
 body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,body.theme-dark-mid .notification-panel,body.theme-dark-mid .modal,body.theme-dark-mid .modal-card{background:var(--surface)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important}
+
+
+/* User-selected four-step palette: Dark -> Blue -> Yellow -> Light. */
+body.theme-dark-mid{
+ color-scheme:dark;
+ --bg:#123B67;--text:#F2F8FF;--muted:#BDD7EF;
+ --surface:#194B7D;--surface-2:#20598F;--surface-3:#28679F;
+ --border:rgba(210,235,255,.2);--shadow:0 18px 55px rgba(4,22,44,.28);
+ --accent:#83C8FF;--accent-2:#B4E0FF;--accent-soft:rgba(131,200,255,.2);
+ background-color:var(--bg)!important;color:var(--text)!important
+}
+body.theme-light-mid{
+ color-scheme:light;
+ --bg:#F4D66F;--text:#3A2D10;--muted:#76602A;
+ --surface:#FFE89A;--surface-2:#FFEDB0;--surface-3:#FFF3C9;
+ --border:rgba(111,81,13,.18);--shadow:0 16px 45px rgba(100,76,15,.12);
+ --accent:#B47B12;--accent-2:#D39A22;--accent-soft:rgba(180,123,18,.16);
+ background-color:var(--bg)!important;color:var(--text)!important
+}
+body.theme-dark-mid:before,body.theme-dark-mid:after,body.theme-light-mid:before,body.theme-light-mid:after{
+ background:none!important;background-image:none!important;filter:none!important
+}
+body.theme-dark-mid .glass,body.theme-dark-mid .topbar,body.theme-dark-mid .chat,body.theme-dark-mid .right-panel,body.theme-dark-mid .auth-card,body.theme-dark-mid .notification-panel,body.theme-dark-mid .modal,body.theme-dark-mid .modal-card{
+ background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important
+}
+body.theme-light-mid .glass,body.theme-light-mid .topbar,body.theme-light-mid .chat,body.theme-light-mid .right-panel,body.theme-light-mid .auth-card,body.theme-light-mid .notification-panel,body.theme-light-mid .modal,body.theme-light-mid .modal-card{
+ background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;box-shadow:var(--shadow)!important
+}
