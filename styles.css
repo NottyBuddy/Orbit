@@ -1726,3 +1726,43 @@ body.theme-dark-mid:after,body.theme-light-mid:after{background:none!important;b
 @media(max-width:1100px){.topbar{padding-top:48px!important}}
 @media(max-width:700px){.topbar{padding-top:48px!important}.topbar>.lamp-story .lamp-set{left:5%!important;right:18%!important}.topbar>.lamp-story .lamp-bed{right:4px!important}.topbar>.lamp-story .lamp-walker{right:29px!important}}
 @media(prefers-reduced-motion:reduce){.topbar>.lamp-story *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Repair Blue and Yellow wallpaper layers: earlier mid-theme rules had explicitly disabled both pseudo backgrounds. */
+body.theme-dark-mid:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-image:linear-gradient(115deg,rgba(8,34,70,.52),rgba(18,72,128,.30)),url("./Dark.png")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important
+}
+body.theme-light-mid:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background-image:linear-gradient(115deg,rgba(235,190,65,.46),rgba(255,224,112,.24)),url("./Light.png")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important
+}
+body.theme-dark-mid:after{content:""!important;position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(7,20,43,.14),rgba(7,20,43,.38))!important}
+body.theme-light-mid:after{content:""!important;position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(255,241,190,.10),rgba(143,105,31,.18))!important}
+body.theme-dark-mid .shell,body.theme-light-mid .shell{position:relative;z-index:2;background:transparent!important;background-image:none!important}
+body.theme-dark-mid .main-area,body.theme-light-mid .main-area{background:transparent!important}
+body.theme-dark-mid .topbar,body.theme-light-mid .topbar{backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}
+/* A single figure is both the sleeping bed character and the walking character. */
+.topbar>.lamp-story{z-index:5!important;overflow:visible!important}
+.topbar>.lamp-story .lamp-set{left:7%!important;right:14%!important;top:0!important}
+.topbar>.lamp-story .lamp-walker{right:37px!important;left:auto!important;bottom:3px!important;width:25px!important;height:43px!important;opacity:1!important;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.22,.68,.18,1)!important}
+.topbar>.lamp-story .lamp-walker.is-resting{transform:translateX(0) rotate(90deg) scale(.78)!important}
+.topbar>.lamp-story .lamp-walker.is-walking{transform:translateX(var(--unused-character-x,0px))}
+.topbar>.lamp-story .walker-head{width:12px!important;height:12px!important;left:7px!important;top:0!important;background:radial-gradient(circle at 35% 30%,#FFE1C8,#C78E70 75%)!important}
+.topbar>.lamp-story .walker-hair{width:14px!important;height:7px!important;left:6px!important;top:-1px!important;background:linear-gradient(90deg,#211D25,#554044)!important}
+.topbar>.lamp-story .walker-body{left:7px!important;top:11px!important;width:12px!important;height:19px!important;border-radius:5px 5px 4px 4px!important;background:linear-gradient(90deg,#7B9CC4,#304F78)!important}
+.topbar>.lamp-story .walker-shirt{left:9px!important;top:13px!important;width:8px!important;height:8px!important;background:#E9F0F8!important}
+.topbar>.lamp-story .walker-arm{top:14px!important;height:15px!important;width:4px!important;background:#D8AD91!important}
+.topbar>.lamp-story .walker-leg{top:28px!important;height:14px!important;width:5px!important;background:#29364D!important}
+.topbar>.lamp-story .lamp-bed{right:10px!important;left:auto!important;bottom:1px!important;opacity:1!important}
+.topbar>.lamp-story .sleep-z{right:3px!important;left:auto!important;top:-12px!important}
+.topbar>.lamp-story .lamp-walker.is-resting .walker-arm.arm-a{transform:rotate(75deg)!important}
+.topbar>.lamp-story .lamp-walker.is-resting .walker-arm.arm-b{transform:rotate(-75deg)!important}
+.topbar>.lamp-story .lamp-walker.is-resting .walker-leg.leg-a{transform:rotate(75deg)!important}
+.topbar>.lamp-story .lamp-walker.is-resting .walker-leg.leg-b{transform:rotate(-75deg)!important}
+.topbar>.lamp-story .lamp-walker.is-walking .walker-leg.leg-a{animation:orbit-step .34s ease-in-out infinite alternate}
+.topbar>.lamp-story .lamp-walker.is-walking .walker-leg.leg-b{animation:orbit-step .34s ease-in-out infinite alternate-reverse}
+.topbar>.lamp-story .lamp.is-lit:after{background:#FFE69A!important;box-shadow:0 0 15px 8px rgba(255,221,120,.78),0 20px 40px 14px rgba(255,220,126,.3)!important}
+.topbar>.lamp-story .lamp{transition:opacity .7s ease!important}
