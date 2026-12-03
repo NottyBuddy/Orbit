@@ -802,23 +802,57 @@ document.addEventListener("touchstart",e=>{const c=e.target.closest(".note[data-
  });
 })();
 
-// Single right-side theme control: one deliberate stage per click.
+// Single right-side lamp story control. Character stays inside this one control.
 (()=>{
  const button=$("themePull");
  if(!button||button.dataset.lampStoryReady==="1")return;
  button.dataset.lampStoryReady="1";
  const stages=["dark","dark-mid","light-mid","light"];
- const current=()=>stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:(document.body.classList.contains("theme-light")?"light":"dark");
- button.addEventListener("click",()=>{
+ const scene=button.querySelector(".lamp-control-scene");
+ const lamps=scene?[...scene.querySelectorAll(".story-lamp")]:[];
+ const sleeper=scene?.querySelector(".story-sleeper");
+ const walker=scene?.querySelector(".story-walker");
+ const count={dark:0,"dark-mid":0,"light-mid":2,light:4};
+ const paint=stage=>{
+  const n=count[stage]??0;
+  lamps.forEach((lamp,i)=>lamp.classList.toggle("is-lit",i<n));
+  scene?.classList.remove("stage-dark","stage-blue","stage-yellow","stage-light");
+  scene?.classList.add("stage-"+({dark:"dark","dark-mid":"blue","light-mid":"yellow",light:"light"}[stage]||"dark"));
+  if(sleeper)sleeper.style.opacity=(stage==="dark"||stage==="dark-mid")?"1":"0";
+  if(walker)walker.style.opacity=(stage==="light-mid"||stage==="light")?"1":"0";
+  if(walker)walker.style.transform=stage==="light-mid"?"translateX(24px)":stage==="light"?"translateX(47px)":"translateX(0)";
+ };
+ paint(document.body.dataset.themeStage||"dark");
+ const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
+ button.addEventListener("click",async()=>{
   if(button.dataset.animating==="1")return;
-  const from=current(),next=stages[(stages.indexOf(from)+1)%stages.length];
+  const from=stages.includes(document.body.dataset.themeStage)?document.body.dataset.themeStage:"dark";
+  const next=stages[(stages.indexOf(from)+1)%stages.length];
   button.dataset.animating="1";
-  button.classList.add("theme-stage-running");
-  const duration=from==="dark"||from==="light"?1900:2400;
-  window.setTimeout(()=>{
-   setTheme(next);
-   button.classList.remove("theme-stage-running");
-   button.dataset.animating="0";
-  },duration);
+  scene?.classList.remove("move-wake","move-yellow","move-light","move-home");
+  void scene?.offsetWidth;
+  if(from==="dark"){
+   scene?.classList.add("move-wake");
+   await wait(1900);
+  }else if(from==="dark-mid"){
+   scene?.classList.add("move-yellow");
+   await wait(650);lamps[0]?.classList.add("is-lit");
+   await wait(650);lamps[1]?.classList.add("is-lit");
+   await wait(1100);
+  }else if(from==="light-mid"){
+   scene?.classList.add("move-light");
+   await wait(650);lamps[2]?.classList.add("is-lit");
+   await wait(650);lamps[3]?.classList.add("is-lit");
+   await wait(1150);
+  }else{
+   scene?.classList.add("move-home");
+   await wait(650);lamps[3]?.classList.remove("is-lit");
+   await wait(650);lamps[2]?.classList.remove("is-lit");
+   await wait(1100);
+  }
+  setTheme(next);
+  paint(next);
+  scene?.classList.remove("move-wake","move-yellow","move-light","move-home");
+  button.dataset.animating="0";
  });
-})();;
+})();
