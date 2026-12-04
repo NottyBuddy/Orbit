@@ -623,7 +623,7 @@ $("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export 
 $("directRecipient").onchange=()=>{selectedDirectRecipient=$("directRecipient").value||"";selectedDirectKey=selectedDirectRecipient?directPairKey(user.id,selectedDirectRecipient):"";renderDirect()};
 $("dmNewRecipient").addEventListener("change",e=>{const id=e.target.value;if(!id)return;openDirectConversation(id);$("directInput").focus()});
 $("dmThreadHeader").addEventListener("click",e=>{if(e.target.closest("[data-dm-header-search]")){$("directSearch").focus();$("directSearch").select();return}if(window.matchMedia("(max-width:760px)").matches){mobileThreadOpen=false;$("directView").querySelector(".dm-inbox").classList.remove("mobile-thread-open")}});
- $("dmNewChatBtn")?.addEventListener("click",()=>{$("dmNewRecipient").focus();$("dmNewRecipient").click()});
+ $("dmNewChatBtn")?.addEventListener("click",()=>{const picker=$("dmNewRecipient");if(!picker)return;try{if(typeof picker.showPicker==="function")picker.showPicker();else{picker.focus();picker.click()}}catch{picker.focus();picker.click()}});
 document.querySelectorAll("[data-dm-filter]").forEach(b=>b.addEventListener("click",()=>{directInboxFilter=b.dataset.dmFilter;document.querySelectorAll("[data-dm-filter]").forEach(x=>x.classList.toggle("active",x===b));renderDirect()}));
  document.addEventListener("click",e=>{
  const t=e.target instanceof Element?e.target:null;if(!t)return;
