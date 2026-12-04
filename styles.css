@@ -2276,3 +2276,22 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 /* Retire the old animated lamp/character artwork completely. */
 .lamp-story,.lamp-set,.lamp-bed,.lamp-walker{display:none!important}
 .theme-pull .theme-person-icon{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+
+
+/* Live cache-busted navbar and header cleanup */
+.topbar{padding-top:12px!important;min-height:68px!important}
+.topbar>.lamp-story{display:none!important}
+.top-nav{gap:8px!important}
+.top-nav-btn{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:42px!important;padding:9px 13px!important;border-radius:12px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+.top-nav-btn svg{display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.top-nav-btn .nav-label{display:inline!important;font-size:11px!important;font-weight:700!important;letter-spacing:.01em!important}
+.top-nav-btn.active{color:var(--accent)!important;background:var(--accent-soft)!important;box-shadow:none!important}
+.top-nav-btn:hover{color:var(--text)!important;background:var(--surface-2)!important}
+.theme-pull{width:40px!important;min-width:40px!important;height:42px!important;justify-content:center!important;padding:0!important;margin:0 2px!important}
+.theme-pull .theme-person-icon{width:22px!important;height:22px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.theme-pull .portal-caption{display:none!important}
+@media(max-width:390px){
+ .top-nav-btn{padding:8px 7px!important;gap:5px!important}
+ .top-nav-btn svg{display:block!important;width:18px!important;height:18px!important;flex-basis:18px!important}
+ .top-nav-btn .nav-label{display:inline!important;font-size:9px!important}
+}
