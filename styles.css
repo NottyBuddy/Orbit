@@ -2120,7 +2120,7 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 #directView .dm-thread-header small{font-size:10px!important}
 #directView .dm-thread-messages{padding:22px clamp(14px,3vw,42px)!important;gap:8px!important;background:transparent!important}
 #directView .dm-message{width:fit-content!important;max-width:min(76%,650px)!important;padding:10px 13px!important;margin:0!important;gap:5px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.09)!important;color:var(--text)!important;box-shadow:none!important}
-#directView .dm-message.mine{align-self:flex-end!important;background:#075e48!important;color:#f2fff9!important;border-radius:12px 12px 3px 12px!important}
+#directView .dm-message.mine{align-self:flex-end!important;background:var(--accent)!important;color:var(--bg)!important;border-radius:12px 12px 3px 12px!important}
 #directView .dm-message:not(.mine){align-self:flex-start!important;border-radius:12px 12px 12px 3px!important}
 #directView .dm-message-person{font-size:9px!important;opacity:.78!important}
 #directView .dm-message-person strong{color:inherit!important}
@@ -2188,7 +2188,7 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 #directView .dm-thread-actions{margin-left:auto!important}
 #directView .dm-thread-messages{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:9px!important;padding:22px clamp(18px,4vw,54px)!important;background:transparent!important}
 #directView .dm-message{position:relative!important;max-width:min(72%,620px)!important;padding:10px 13px 8px!important;border-radius:12px!important;background:color-mix(in srgb,var(--surface-3) 78%,transparent)!important;color:var(--text)!important;box-shadow:none!important}
-#directView .dm-message.mine{align-self:flex-end!important;background:#075e48!important;color:#f5fff9!important;border-radius:12px 12px 3px 12px!important}
+#directView .dm-message.mine{align-self:flex-end!important;background:var(--accent)!important;color:var(--bg)!important;border-radius:12px 12px 3px 12px!important}
 #directView .dm-message:not(.mine){align-self:flex-start!important;border-radius:12px 12px 12px 3px!important}
 #directView .dm-message-person{display:flex!important;align-items:center!important;gap:6px!important;margin-bottom:4px!important}
 #directView .dm-message-avatar{width:19px!important;height:19px!important;flex:0 0 19px!important}
@@ -2201,8 +2201,8 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
 #directView .dm-composer textarea::placeholder{color:var(--muted)!important;opacity:.9!important}
 #directView .dm-image-button{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;color:var(--muted)!important}
 #directView .dm-image-button:hover{background:var(--accent-soft)!important;color:var(--accent)!important}
-#directView .dm-send-btn{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;background:#16865f!important;color:white!important;font-size:15px!important}
-#directView .dm-send-btn:not(:disabled):hover{transform:scale(1.06)!important;background:#0d704e!important}
+#directView .dm-send-btn{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;background:var(--accent)!important;color:var(--bg)!important;font-size:15px!important}
+#directView .dm-send-btn:not(:disabled):hover{transform:scale(1.06)!important;background:var(--accent-2)!important}
 #directView .dm-send-btn:disabled{opacity:.35!important}
 #directView .dm-empty-thread{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex:1 1 auto!important;margin:auto!important;padding:30px!important;text-align:center!important;color:var(--muted)!important}
 #directView .dm-empty-thread .dm-empty-mark{width:64px!important;height:64px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:var(--accent-soft)!important;color:var(--accent)!important;font-size:26px!important}
