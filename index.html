@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#100d1b"><title>IndiNext Orbit — Sales Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=whatsapp-chat-ui-20261204">
+<link rel="stylesheet" href="styles.css?v=orbit-dm-final-polish-20261204">
 <!-- Supabase is loaded asynchronously by app.js with CDN fallbacks. -->
 </head>
 <body>
@@ -25,35 +25,6 @@
 <section id="appView" class="app-view hidden">
 <div class="main-area">
 <header class="topbar glass">
-<div class="lamp-story scene-dark" id="lampStory" aria-hidden="true">
- <div class="lamp-set"><span class="lamp l1"><b></b></span><span class="lamp l2"><b></b></span><span class="lamp l3"><b></b></span><span class="lamp l4"><b></b></span></div>
- <div class="lamp-bed"><span class="bed-head"></span><span class="bed-mattress"></span><span class="sleep-z">Zz</span></div>
- <div class="lamp-walker is-resting" id="lampCharacter">
-  <svg class="lamp-character-art" viewBox="0 0 120 100" aria-hidden="true">
-   <defs>
-    <linearGradient id="ocSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE7D4"/><stop offset=".5" stop-color="#D8A181"/><stop offset="1" stop-color="#9D6049"/></linearGradient>
-    <linearGradient id="ocJacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8EADD4"/><stop offset=".4" stop-color="#31547F"/><stop offset="1" stop-color="#142844"/></linearGradient>
-    <linearGradient id="ocPants" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#626D80"/><stop offset=".55" stop-color="#30394B"/><stop offset="1" stop-color="#151F30"/></linearGradient>
-    <linearGradient id="ocShirt"><stop stop-color="#FFF"/><stop offset="1" stop-color="#C8D5E5"/></linearGradient>
-    <linearGradient id="ocShoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF"/><stop offset=".7" stop-color="#DFE6EF"/><stop offset="1" stop-color="#9AA9BC"/></linearGradient>
-    <linearGradient id="ocHair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64505A"/><stop offset=".5" stop-color="#211B26"/><stop offset="1" stop-color="#090D16"/></linearGradient>
-    <linearGradient id="ocPillow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF"/><stop offset=".55" stop-color="#C8D9F1"/><stop offset="1" stop-color="#7593C0"/></linearGradient>
-    <filter id="ocShadow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-   </defs>
-   <g class="pose-sleep" filter="url(#ocShadow)">
-    <ellipse cx="66" cy="84" rx="47" ry="5" fill="#111827" opacity=".22"/><rect x="5" y="48" width="34" height="24" rx="10" fill="url(#ocPillow)"/><path d="M10 53q13-8 25 1" fill="none" stroke="#FFF" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
-    <path d="M38 48q14-8 29 1l27 16q7 5 2 12-4 6-13 2L47 67q-13-6-14-13Z" fill="url(#ocPants)"/><path d="M67 61q16 4 25 13l-5 8q-15 0-25-10ZM80 68q11 2 17 8l-3 7q-12 0-19-8Z" fill="url(#ocShoe)"/>
-    <path d="M35 40q11-7 25 0l22 14q6 5 1 12-4 6-12 2L43 57q-12-5-13-11Z" fill="url(#ocJacket)"/><path d="M47 43q8-3 15 3l12 8-8 8-19-10Z" fill="url(#ocShirt)"/>
-    <path d="M37 48q-7 4-11 11l8 7q9-5 13-13M28 53q-7-1-10 5l8 7q6-1 9-5" fill="url(#ocSkin)"/><circle cx="29" cy="43" r="12" fill="url(#ocSkin)"/><path d="M17 42q-2-12 10-16 13-3 17 9-8-4-15-1-4 5-12 8Z" fill="url(#ocHair)"/><path d="M20 45q3 2 6 0M31 49q4 2 7-1" fill="none" stroke="#704B43" stroke-width="1.3" stroke-linecap="round"/><path d="M46 44q8-4 17 2" fill="none" stroke="#B9D0EA" stroke-opacity=".7" stroke-width="1.5"/>
-   </g>
-   <g class="pose-walk" filter="url(#ocShadow)">
-    <ellipse cx="61" cy="94" rx="22" ry="4" fill="#111827" opacity=".18"/><path class="leg-back" d="M49 52q-7 13-14 25l7 5q12-10 18-25Z" fill="url(#ocPants)"/><path d="M39 78q-7 4-9 10 1 4 17 4l5-4-5-7Z" fill="url(#ocShoe)"/><path class="leg-front" d="M66 53q7 13 11 25l-7 5q-11-11-16-25Z" fill="url(#ocPants)"/><path d="M69 78q9 2 14 9-1 5-17 4l-7-4 3-7Z" fill="url(#ocShoe)"/>
-    <path d="M47 27q11-7 23 0l6 28q-15 8-31 0Z" fill="url(#ocJacket)"/><path d="M55 27q7-3 12 2l4 20-9 5-8-22Z" fill="url(#ocShirt)"/><path class="arm-back" d="M48 31q-9 7-12 20l6 4q9-8 12-17Z" fill="url(#ocSkin)"/><path class="arm-front" d="M70 31q10 5 14 19l-6 5q-10-8-12-17Z" fill="url(#ocSkin)"/><path d="M46 53q15 7 31 0" fill="none" stroke="#B9D0EA" stroke-opacity=".7" stroke-width="1.4"/>
-    <rect x="55" y="19" width="10" height="11" rx="4" fill="url(#ocSkin)"/><circle cx="60" cy="14" r="11" fill="url(#ocSkin)"/><path d="M49 14q-2-13 11-15 13 0 13 13-5-5-13-5-5 5-11 7Z" fill="url(#ocHair)"/><path d="M54 16q3 2 5 0M65 20q-3 3-7 1" fill="none" stroke="#704B43" stroke-width="1.1" stroke-linecap="round"/><path d="M50 11q5-9 14-8" fill="none" stroke="#C4A6AE" stroke-opacity=".55" stroke-width="1.5"/>
-   </g>
-  </svg>
- </div>
-</div>
 <div class="brand compact"><div class="brand-mark"><img class="ctr-emblem" src="orbit-logo-transparent.png" alt="IndiNext Orbit logo"></div><div><div class="brand-name">INDINEXT<br>ORBIT</div><div class="brand-sub">SALES WORKSPACE</div></div></div>
 <nav class="top-nav" aria-label="Workspace navigation">
 
@@ -64,7 +35,7 @@
 <div class="global-search-wrap" data-tooltip="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr-only" for="globalSearch">Search all CRM records</label><input id="globalSearch" type="search" placeholder="Search" aria-label="Search all CRM records"><div id="globalSearchResults" class="global-search-results hidden" role="region" aria-live="polite"></div></div>
 </nav>
 <div class="top-meta"><span class="live-dot" title="Live"></span><span class="live-label">Live</span><span class="divider"></span><span id="userEmail">—</span><button id="toggleNotificationPanel" class="header-icon-btn notification-toggle" type="button" title="Unread messages" aria-label="Show unread messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notificationBadge" class="notification-badge hidden">0</span><span class="unread-button-label">Unread</span></button><button id="refreshData" class="header-icon-btn" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button><button id="signOut" class="header-icon-btn" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></button><button id="themePull" class="theme-pull dimension-portal" type="button" title="Change theme" aria-label="Change theme" aria-pressed="false">
-<svg class="theme-person-icon" viewBox="0 0 48 32" aria-hidden="true"><defs><linearGradient id="miniCoat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8EADD4"/><stop offset="1" stop-color="#1B3558"/></linearGradient><linearGradient id="miniFace"><stop stop-color="#FFE7D4"/><stop offset="1" stop-color="#B77B60"/></linearGradient></defs><path d="M3 26V19q0-3 4-3h36v10H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="11" height="9" rx="4" fill="#D9E7FA"/><path d="M17 17q6-8 15-3l8 7q-1 4-6 3l-11-4Z" fill="url(#miniCoat)"/><circle cx="18" cy="12" r="6" fill="url(#miniFace)"/><path d="M12 11q-1-7 6-8 7 0 7 7-4-3-8-1-2 2-5 2Z" fill="#211D28"/></svg><span class="portal-caption">THEME</span></button></div>
+<svg class="theme-person-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span class="portal-caption">THEME</span></button></div>
 </header>
 <div id="unreadFocusOverlay" class="unread-focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Unread messages"><section class="unread-focus-card"><div class="unread-focus-heading"><span class="unread-focus-eyebrow">INBOX FOCUS</span><h2>Unread messages</h2><p>Open each update to mark it as read. Your workspace returns to normal when all are read.</p></div><div id="unreadFocusList" class="unread-focus-list"><div class="empty-state">Loading unread messages…</div></div></section></div>
 
@@ -101,4 +72,4 @@
 </div>
 <footer class="app-footer">INDINEXT ORBIT · SALES WORKSPACE <span>Updates sync across signed-in users</span></footer>
 </div>
-</section></main><script src="app.js?v=whatsapp-chat-ui-20261204d"></script></body></html>
+</section></main><script src="app.js?v=orbit-dm-final-polish-20261204"></script></body></html>
