@@ -2272,3 +2272,7 @@ body.theme-light-mid{color-scheme:light;--bg:#F7F6F2;--text:#24232B;--muted:#777
  #directView .dm-composer textarea{min-height:42px!important;max-height:108px!important}
  #directView .dm-send-btn,#directView .dm-image-button{width:39px!important;height:39px!important;flex-basis:39px!important}
 }
+
+/* Retire the old animated lamp/character artwork completely. */
+.lamp-story,.lamp-set,.lamp-bed,.lamp-walker{display:none!important}
+.theme-pull .theme-person-icon{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
