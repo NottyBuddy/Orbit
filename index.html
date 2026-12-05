@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#100d1b"><title>IndiNext Orbit — Sales Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=orbit-remove-header-unread-20261205-1">
+<link rel="stylesheet" href="styles.css?v=orbit-restore-chat-unread-filter-20261205-1">
 <!-- Supabase is loaded asynchronously by app.js with CDN fallbacks. -->
 </head>
 <body>
@@ -58,7 +58,7 @@
 
 <div class="dm-inbox">
 <aside class="dm-list-pane">
-<div class="dm-list-tools"><div class="dm-list-heading"><strong>Chats</strong><button id="dmNewChatBtn" type="button" class="dm-icon-btn" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><select id="dmNewRecipient" class="dm-new-recipient" aria-label="Start a new conversation"><option value="">＋ New chat</option></select><input id="directSearch" type="search" placeholder="Search conversations…" aria-label="Search conversations"><div class="dm-filter-row"><button class="dm-filter active" data-dm-filter="all" type="button">All</button></div></div>
+<div class="dm-list-tools"><div class="dm-list-heading"><strong>Chats</strong><button id="dmNewChatBtn" type="button" class="dm-icon-btn" title="New chat" aria-label="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><select id="dmNewRecipient" class="dm-new-recipient" aria-label="Start a new conversation"><option value="">＋ New chat</option></select><input id="directSearch" type="search" placeholder="Search conversations…" aria-label="Search conversations"><div class="dm-filter-row"><button class="dm-filter active" data-dm-filter="all" type="button">All</button><button class="dm-filter" data-dm-filter="unread" type="button">Unread</button></div></div>
 <div id="directInboxList" class="dm-inbox-list"><div class="empty-state">Loading conversations…</div></div>
 </aside>
 <section class="dm-thread-pane">
@@ -71,4 +71,4 @@
 </div>
 <footer class="app-footer">INDINEXT ORBIT · SALES WORKSPACE <span>Updates sync across signed-in users</span></footer>
 </div>
-</section></main><script src="app.js?v=orbit-remove-header-unread-20261205-1"></script></body></html>
+</section></main><script src="app.js?v=orbit-restore-chat-unread-filter-20261205-1"></script></body></html>
