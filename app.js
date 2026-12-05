@@ -495,8 +495,7 @@ function renderNotificationCentre(){
  const trigger=$("toggleNotificationPanel");
  if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread notifications":"Open notification center")}
  if(list)list.innerHTML=notifications.length?notifications.map(n=>'<button type="button" class="unread-focus-item '+(n.read_at?"is-read":"is-unread")+'" data-notification-id="'+esc(n.id)+'"><span class="unread-focus-dot"></span><span><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new update.")+'</small><time>'+esc(time(n.created_at))+'</time></span><b>'+(n.read_at?"Open ↗":"Mark read ↗")+'</b></button>').join(""):'<div class="unread-focus-empty"><strong>You’re all caught up</strong><span>No notifications yet.</span></div>';
- const overlay=$("unreadFocusOverlay");
- if(!notificationUnread&&overlay)overlay.classList.add("hidden");
+
 }
 async function loadNotifications(){
  if(!user)return;if(notificationLoading){notificationRefreshPending=true;return}notificationLoading=true;notificationRefreshPending=false;
