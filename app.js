@@ -451,7 +451,7 @@ function showView(v){
  $("directView").classList.toggle("hidden",v!=="direct");
  $("followupsView").classList.toggle("hidden",v!=="followups");
  if(v==="followups")loadFollowups();
- $("dashboardView").classList.toggle("hidden",v!=="dashboard");if(v==="dashboard")renderAgentDashboard();
+ $("dashboardView").classList.toggle("hidden",v!=="dashboard");$("adminSecurityPanel")?.classList.toggle("hidden",!isAdmin());if(v==="dashboard")renderAgentDashboard();
  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
  if(v==="direct"){mobileThreadOpen=false;$("directView").querySelector(".dm-inbox").classList.remove("mobile-thread-open");loadDirect();markSeen("direct")}if(v==="group")markSeen("group");
 }
@@ -491,7 +491,7 @@ function renderNotificationCentre(){
  const badge=$("notificationBadge");
  if(badge){badge.textContent=notificationUnread>99?"99+":String(notificationUnread);badge.classList.toggle("hidden",!notificationUnread)}
  const trigger=$("toggleNotificationPanel");
- if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread messages":"No unread messages")}
+ if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread messages":"Open notification center")}
  const unread=notifications.filter(n=>!n.read_at);
  if(list)list.innerHTML=unread.length?unread.map(n=>'<button type="button" class="unread-focus-item" data-notification-id="'+esc(n.id)+'"><span class="unread-focus-dot"></span><span><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new update.")+'</small><time>'+esc(time(n.created_at))+'</time></span><b>Read ↗</b></button>').join(""):'<div class="unread-focus-empty"><strong>You’re all caught up</strong><span>No unread messages remaining.</span></div>';
  const overlay=$("unreadFocusOverlay");
@@ -645,10 +645,10 @@ $("forgotPassword").onclick=async()=>{if(!db){status("Connecting to sign-in serv
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 $("refreshData").onclick=refreshMessages;
 $("enableNotifications")?.addEventListener("click",enableNotifications);
-$("toggleNotificationPanel")?.addEventListener("click",async()=>{if(!notificationUnread)await loadNotifications();if(notificationUnread){$("unreadFocusOverlay")?.classList.remove("hidden");renderNotificationCentre()}});
-$("unreadFocusList")?.addEventListener("click",e=>{const row=e.target.closest("[data-notification-id]");if(row){const item=notifications.find(n=>n.id===row.dataset.notificationId);openNotification(item)}});
+$("toggleNotificationPanel")?.addEventListener("click",async()=>{if(!notifications.length)await loadNotifications();$("unreadFocusOverlay")?.classList.remove("hidden");renderNotificationCentre()});
+$("unreadFocusList")?.addEventListener("click",e=>{const row=e.target.closest("[data-notification-id]");if(row){const item=notifications.find(n=>n.id===row.dataset.notificationId);openNotification(item)}});\n$("closeNotificationCentre")?.addEventListener("click",()=>$("unreadFocusOverlay")?.classList.add("hidden"));\n$("markAllNotificationsRead")?.addEventListener("click",markAllNotificationsRead);\n$("unreadFocusOverlay")?.addEventListener("click",e=>{if(e.target.id==="unreadFocusOverlay")e.target.classList.add("hidden")});
 
-$("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
+$("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});\n$("securityExportCrm")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including private notes and direct messages, to a CSV file on this device? Keep it secure."))exportAllCrmData()});\n$("verifySessionNow")?.addEventListener("click",async()=>{if(!isAdmin())return;const b=$("verifySessionNow");b.disabled=true;b.textContent="Checking…";try{const active=await sessionIsActive();status(active?"Security check passed: this session is active.":"Session is not active. Please sign in again.");if(!active)await db.auth.signOut({scope:"local"})}catch(err){status("Session verification failed: "+(err.message||"Unknown error"))}finally{b.disabled=false;b.textContent="Verify current session"}});
 $("directRecipient").onchange=()=>{selectedDirectRecipient=$("directRecipient").value||"";selectedDirectKey=selectedDirectRecipient?directPairKey(user.id,selectedDirectRecipient):"";renderDirect()};
 $("dmNewRecipient").addEventListener("change",e=>{const id=e.target.value;if(!id)return;openDirectConversation(id);$("directInput").focus()});
 $("dmThreadHeader").addEventListener("click",e=>{if(e.target.closest("[data-dm-header-search]")){$("directSearch").focus();$("directSearch").select();return}if(window.matchMedia("(max-width:760px)").matches){mobileThreadOpen=false;$("directView").querySelector(".dm-inbox").classList.remove("mobile-thread-open")}});
