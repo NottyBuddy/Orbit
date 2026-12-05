@@ -2560,3 +2560,18 @@ body.theme-light:has(#directView:not(.hidden))::after{
 #followupsView .followup-list{margin-top:12px}
 #followupsView .followup-item{background:var(--surface-2);border:0;border-radius:12px;padding:14px}
 @media(max-width:700px){#followupsView .followup-controls{align-items:stretch}#followupsView .followup-controls input[type=search],#followupsView .followup-controls select{max-width:none;width:100%}#followupsView .followup-custom-dates{width:100%;flex-wrap:wrap}#followupsView .followup-custom-dates label{flex:1;min-width:120px}#followupsView .followup-custom-dates input{width:100%}}
+
+/* Team Lead Console + Follow-ups 2.0 */
+.dashboard-console-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 18px;padding:4px 2px}
+.dashboard-console-heading h2{margin:4px 0;font-size:22px;color:var(--text)}
+.dashboard-console-heading p{margin:0;color:var(--muted);font-size:12px}
+.dashboard-console-eyebrow{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:800}
+#teamLeadConsoleNav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#followupsView .followup-item.is-overdue{border-left:3px solid #c65a54}
+#followupsView .followup-overdue-summary{padding:10px 13px;margin:0 0 10px;border-radius:10px;background:rgba(198,90,84,.10);color:var(--text);font-size:12px;font-weight:700}
+#followupsView .followup-meta{display:block;color:var(--muted);margin-top:5px}
+#followupsView .followup-history-panel{margin-top:14px;padding:14px;border-radius:12px;background:var(--surface-2)}
+.followup-history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.followup-history-row{display:grid;grid-template-columns:130px minmax(150px,1fr);gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.followup-history-row span,.followup-history-row small{color:var(--muted);font-size:11px}
+@media(max-width:700px){.dashboard-console-heading{align-items:flex-start}.dashboard-console-heading h2{font-size:19px}.followup-history-row{grid-template-columns:1fr;gap:3px}}
