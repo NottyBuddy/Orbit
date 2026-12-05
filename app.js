@@ -28,7 +28,7 @@ async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal
 
 let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
 let groupFilter="",dateFilter="",personalFilter="",directFilter="",followupSearchFilter="",followupStatusFilter="all",followupDatePreset="all",followupSortOrder="oldest";
-let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;
+let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;let dmStars=new Set(),dmReactions=[],dmPinnedPeers=new Set();
 let adminAuditAgentId="",adminAuditPairKey="",adminAuditSearch="",adminAuditDate="",adminAuditCategory="";
 let adminAuditData=null,adminAuditRequest=0,adminAuditSort="newest",adminAuditDatePreset="all",adminAuditFrom="",adminAuditTo="";
 let dashboardFrom="",dashboardTo="";
@@ -404,7 +404,7 @@ async function loadDirect(){
   if(newOld&&team.some(p=>p.user_id===newOld))newSel.value=newOld;
   let query=db.from("ctr_direct_messages").select("*").order("created_at",{ascending:false}).order("id",{ascending:false});
   if(!isAdmin())query=query.or("sender_id.eq."+user.id+",recipient_id.eq."+user.id);
-  const first=await query.range(0,PAGE_SIZE-1);if(first.error)throw first.error;direct=(first.data||[]).filter(m=>m&&m.sender_id&&m.recipient_id).reverse();directOffset=first.data?.length||0;directHasMore=directOffset===PAGE_SIZE;
+  const first=await query.range(0,PAGE_SIZE-1);if(first.error)throw first.error;direct=(first.data||[]).filter(m=>m&&m.sender_id&&m.recipient_id).reverse();directOffset=first.data?.length||0;directHasMore=directOffset===PAGE_SIZE;dmStars=new Set();dmReactions=[];dmPinnedPeers=new Set();try{const [stars,reactions,pins]=await Promise.all([db.from("ctr_dm_message_stars").select("message_id").eq("user_id",user.id),db.from("ctr_dm_message_reactions").select("message_id,user_id,emoji"),db.from("ctr_dm_chat_pins").select("peer_id").eq("user_id",user.id)]);if(!stars.error)dmStars=new Set((stars.data||[]).map(x=>String(x.message_id)));if(!reactions.error)dmReactions=reactions.data||[];if(!pins.error)dmPinnedPeers=new Set((pins.data||[]).map(x=>String(x.peer_id)));}catch(metaError){console.warn("Chat enhancements need supabase-orbit-chat-enhancements.sql",metaError)}
   if(sequence!==directLoadSequence)return;
   renderDirect();renderPersonal();updateUnread();if(isAdmin())renderAgentDashboard();
   if(inbox)inbox.setAttribute("aria-busy","false");
