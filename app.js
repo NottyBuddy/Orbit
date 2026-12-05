@@ -493,16 +493,14 @@ function renderNotificationCentre(){
  const badge=$("notificationBadge");
  if(badge){badge.textContent=notificationUnread>99?"99+":String(notificationUnread);badge.classList.toggle("hidden",!notificationUnread)}
  const trigger=$("toggleNotificationPanel");
- if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread messages":"Open notification center")}
- const unread=notifications.filter(n=>!n.read_at);
- if(list)list.innerHTML=unread.length?unread.map(n=>'<button type="button" class="unread-focus-item" data-notification-id="'+esc(n.id)+'"><span class="unread-focus-dot"></span><span><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new update.")+'</small><time>'+esc(time(n.created_at))+'</time></span><b>Read ↗</b></button>').join(""):'<div class="unread-focus-empty"><strong>You’re all caught up</strong><span>No unread messages remaining.</span></div>';
+ if(trigger){trigger.classList.toggle("has-unread",!!notificationUnread);trigger.setAttribute("aria-label",notificationUnread?"Show "+notificationUnread+" unread notifications":"Open notification center")}
+ if(list)list.innerHTML=notifications.length?notifications.map(n=>'<button type="button" class="unread-focus-item '+(n.read_at?"is-read":"is-unread")+'" data-notification-id="'+esc(n.id)+'"><span class="unread-focus-dot"></span><span><strong>'+esc(n.title||"New update")+'</strong><small>'+esc(n.body||"You have a new update.")+'</small><time>'+esc(time(n.created_at))+'</time></span><b>'+(n.read_at?"Open ↗":"Mark read ↗")+'</b></button>').join(""):'<div class="unread-focus-empty"><strong>You’re all caught up</strong><span>No notifications yet.</span></div>';
  const overlay=$("unreadFocusOverlay");
  if(!notificationUnread&&overlay)overlay.classList.add("hidden");
 }
-
 async function loadNotifications(){
  if(!user)return;if(notificationLoading){notificationRefreshPending=true;return}notificationLoading=true;notificationRefreshPending=false;
- try{const [list,count]=await Promise.all([db.from("ctr_notifications").select("*").eq("recipient_id",user.id).is("read_at",null).order("created_at",{ascending:false}).limit(100),db.from("ctr_notifications").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).is("read_at",null)]);if(list.error)throw list.error;if(count.error)throw count.error;notifications=list.data||[];notificationUnread=count.count||0;renderNotificationCentre()}
+ try{const [list,count]=await Promise.all([db.from("ctr_notifications").select("*").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(100),db.from("ctr_notifications").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).is("read_at",null)]);if(list.error)throw list.error;if(count.error)throw count.error;notifications=list.data||[];notificationUnread=count.count||0;renderNotificationCentre()}
  catch(e){const list=$("notificationList");if(list)list.innerHTML='<div class="empty-state">Notifications unavailable. '+esc(e.message)+'</div>';console.warn("CTR notification centre unavailable",e)}
  finally{notificationLoading=false;if(notificationRefreshPending){notificationRefreshPending=false;queueMicrotask(()=>loadNotifications())}}
 }
@@ -510,11 +508,11 @@ async function markAllNotificationsRead(){
  if(!user||!notificationUnread)return;
  const {error}=await db.from("ctr_notifications").update({read_at:new Date().toISOString()}).eq("recipient_id",user.id).is("read_at",null);
  if(error){status("Could not mark notifications read: "+error.message);return}
- notifications=[];notificationUnread=0;renderNotificationCentre();$("unreadFocusOverlay")?.classList.add("hidden");
+ notifications=notifications.map(n=>({...n,read_at:n.read_at||new Date().toISOString()}));notificationUnread=0;renderNotificationCentre();
 }
 async function openNotification(item){
  if(!item)return;
- if(!item.read_at){const readAt=new Date().toISOString();const {error}=await db.from("ctr_notifications").update({read_at:readAt}).eq("id",item.id).eq("recipient_id",user.id).is("read_at",null);if(error){status("Could not mark message as read: "+error.message);return}item.read_at=readAt;notifications=notifications.filter(n=>n.id!==item.id);notificationUnread=Math.max(0,notificationUnread-1);renderNotificationCentre()}
+ if(!item.read_at){const readAt=new Date().toISOString();const {error}=await db.from("ctr_notifications").update({read_at:readAt}).eq("id",item.id).eq("recipient_id",user.id).is("read_at",null);if(error){status("Could not mark message as read: "+error.message);return}item.read_at=readAt;notificationUnread=Math.max(0,notificationUnread-1);renderNotificationCentre()}
  if(item.kind==="direct"&&item.actor_id){await loadDirect();openDirectConversation(item.actor_id);showView("direct")}
  else if(item.kind==="followup"){showView("followups")}
  else{showView("group");if(item.reference_id){const card=document.querySelector('[data-note-id="'+CSS.escape(item.reference_id)+'"]');card?.scrollIntoView({behavior:"smooth",block:"center"})}}
