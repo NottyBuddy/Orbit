@@ -2637,3 +2637,11 @@ body.theme-light:has(#directView:not(.hidden))::after{
   .topbar>.top-nav>.top-nav-btn .nav-label{font-size:10px!important}
   .topbar>.top-nav>.global-search-wrap{flex:0 0 135px!important;min-width:135px!important}
 }
+
+/* Orbit chat, notification centre and admin security additions */
+.notification-trigger{position:relative}.notification-trigger.has-unread{color:var(--accent)}.notification-permission-btn{opacity:.82}
+.notification-centre-card{width:min(620px,calc(100vw - 30px));max-height:min(76svh,760px);overflow:auto}.notification-centre-actions{display:flex;justify-content:flex-end;gap:8px;padding:0 4px 10px}.unread-focus-list{max-height:54svh;overflow:auto}
+.dm-pinned-mark{font-style:normal;font-size:10px;margin-left:4px}.dm-header-pin{margin-left:auto;white-space:nowrap}
+.dm-star-action.is-starred{color:#d6a93d!important;font-weight:800}.dm-reaction-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.dm-reaction-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);font-size:10px;color:var(--muted)}.dm-reaction-btn.reacted{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.admin-security-panel{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2)}.admin-security-heading h3{margin:5px 0;font:750 17px Manrope,sans-serif}.admin-security-heading p,.admin-security-note{color:var(--muted);font-size:10px}.admin-security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:12px}.admin-security-grid article{display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.admin-security-grid article strong{font-size:11px}.admin-security-grid article span{font-size:10px;color:var(--muted);line-height:1.5}.admin-security-grid .message-action{align-self:flex-start}.admin-security-note{margin:12px 0 0;line-height:1.55}
+@media(max-width:700px){.notification-centre-card{padding:16px}.admin-security-grid{grid-template-columns:1fr}.dm-message{max-width:94%}}
