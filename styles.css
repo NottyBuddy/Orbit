@@ -2438,3 +2438,106 @@ body:has(#directView:not(.hidden)) .shell{
   #directView .dm-thread-messages{padding:14px 10px!important}
   #directView .dm-message{max-width:88%!important}
 }
+
+
+/* Viewport-aware alignment: keep Orbit full-width at browser zoom levels */
+html,body{width:100%;min-width:0;min-height:100%;margin:0}
+body{overflow-x:hidden}
+.shell{
+ width:100%!important;
+ max-width:none!important;
+ min-height:100svh!important;
+ padding:clamp(8px,1.5vw,24px)!important;
+ margin:0 auto!important;
+}
+.app-view{
+ width:100%!important;
+ min-height:0!important;
+ min-width:0!important;
+ flex:1 1 auto!important;
+}
+.main-area{
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ flex:1 1 auto!important;
+}
+.topbar{width:100%!important;max-width:none!important}
+#directView.direct-inbox-view:not(.hidden){
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ flex:1 1 auto!important;
+}
+#directView .dm-inbox{
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:100%!important;
+}
+#directView .dm-list-pane,
+#directView .dm-thread-pane{min-width:0!important;min-height:0!important}
+#directView .dm-thread-messages{min-width:0!important;overflow:auto!important}
+#directView .dm-message{min-width:0!important;overflow-wrap:anywhere!important}
+#directView .dm-composer{min-width:0!important}
+#directView .dm-composer textarea{width:100%!important;min-width:0!important;resize:none!important}
+@media(min-width:761px){
+ #directView .dm-inbox{grid-template-columns:minmax(260px,clamp(280px,25vw,380px)) minmax(0,1fr)!important}
+ #directView .dm-thread-pane{min-width:0!important}
+}
+@media(max-width:1100px){
+ .shell{padding:10px!important}
+ .topbar{gap:8px!important}
+ #directView .dm-inbox{grid-template-columns:minmax(240px,32%) minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+ .shell{padding:7px!important}
+ .app-view{min-height:0!important}
+ #directView .dm-inbox{grid-template-columns:minmax(0,1fr)!important}
+ #directView .dm-list-pane{width:100%!important;max-width:none!important}
+ #directView .dm-thread-pane{width:100%!important;max-width:none!important}
+ #directView .dm-inbox.mobile-thread-open .dm-thread-pane{min-height:0!important}
+ #directView .dm-thread-messages{flex:1 1 auto!important;min-height:0!important}
+}
+
+/* Restore the selected Orbit wallpaper on the chat screen */
+body:has(#directView:not(.hidden))::before{
+ background-image:url("./Dark.png")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ opacity:1!important;
+}
+body.theme-light:has(#directView:not(.hidden))::before{
+ background-image:url("./Light.png")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ opacity:1!important;
+}
+body:has(#directView:not(.hidden))::after{
+ background:linear-gradient(180deg,rgba(5,7,13,.34),rgba(5,7,13,.52))!important;
+}
+body.theme-light:has(#directView:not(.hidden))::after{
+ background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.44))!important;
+}
+#directView{background:transparent!important}
+#directView .dm-inbox{background:transparent!important}
+#directView .dm-list-pane{
+ background:color-mix(in srgb,var(--surface) 76%,transparent)!important;
+ backdrop-filter:blur(12px)!important;
+ -webkit-backdrop-filter:blur(12px)!important;
+}
+#directView .dm-thread-pane{
+ background:color-mix(in srgb,var(--surface) 48%,transparent)!important;
+ backdrop-filter:blur(5px)!important;
+ -webkit-backdrop-filter:blur(5px)!important;
+}
+#directView .dm-thread-header,
+#directView .dm-compose-wrap{
+ background:color-mix(in srgb,var(--surface) 74%,transparent)!important;
+}
+#directView .dm-thread-messages{background:transparent!important}
