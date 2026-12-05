@@ -27,7 +27,7 @@ async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const
 async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal=[]}const {data,error}=await db.from("ctr_personal_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(personalOffset,personalOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];personalOffset+=page.length;personalHasMore=page.length===PAGE_SIZE;personal=reset?page:[...personal,...page];return page.length}
 
 let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
-let groupFilter="",dateFilter="",personalFilter="",directFilter="",followupSearchFilter="";
+let groupFilter="",dateFilter="",personalFilter="",directFilter="",followupSearchFilter="",followupStatusFilter="all",followupDatePreset="all",followupSortOrder="oldest";
 let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;
 let adminAuditAgentId="",adminAuditPairKey="",adminAuditSearch="",adminAuditDate="",adminAuditCategory="";
 let adminAuditData=null,adminAuditRequest=0,adminAuditSort="newest",adminAuditDatePreset="all",adminAuditFrom="",adminAuditTo="";
@@ -85,9 +85,25 @@ function renderFollowups(){
  const box=$("followupList");if(!box)return;
  const pending=followups.filter(x=>x.status!=="completed");
  const q=followupSearchFilter.trim().toLowerCase();
- const rows=(q?followups.filter(f=>[f.customer_name,f.phone,f.details,team.find(t=>t.user_id===f.user_id)?.display_name||displayName(team.find(t=>t.user_id===f.user_id)?.email)].join(" ").toLowerCase().includes(q)):pending).sort((a,b)=>new Date(a.callback_at)-new Date(b.callback_at));
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const dayMs=86400000;
+ let from=null,to=null;
+ if(followupDatePreset==="today"){from=today;to=new Date(today.getTime()+dayMs-1)}
+ else if(followupDatePreset==="yesterday"){from=new Date(today.getTime()-dayMs);to=new Date(today.getTime()-1)}
+ else if(followupDatePreset==="7days"){from=new Date(today.getTime()-6*dayMs);to=new Date(today.getTime()+dayMs-1)}
+ else if(followupDatePreset==="month"){from=new Date(now.getFullYear(),now.getMonth(),1);to=new Date(now.getFullYear(),now.getMonth()+1,1)}
+ else if(followupDatePreset==="custom"){const f=$("followupDateFrom")?.value,t=$("followupDateTo")?.value;if(f)from=new Date(f+"T00:00:00");if(t)to=new Date(t+"T23:59:59.999")}
+ let rows=followups.filter(f=>{
+  if(followupStatusFilter==="pending"&&f.status==="completed")return false;
+  if(followupStatusFilter==="completed"&&f.status!=="completed")return false;
+  const d=new Date(f.callback_at);
+  if(from&&d<from)return false;if(to&&d>to)return false;
+  if(q&&! [f.customer_name,f.phone,f.details,team.find(t=>t.user_id===f.user_id)?.display_name||displayName(team.find(t=>t.user_id===f.user_id)?.email)].join(" ").toLowerCase().includes(q))return false;
+  return true;
+ });
+ rows.sort((a,b)=>followupSortOrder==="newest"?new Date(b.callback_at)-new Date(a.callback_at):new Date(a.callback_at)-new Date(b.callback_at));
  $("followupCount").textContent=pending.length;const navCount=$("followupNavCount");if(navCount)navCount.textContent=pending.length;
- box.innerHTML=rows.length?rows.map(f=>'<article class="followup-item" data-followup-id="'+f.id+'"><div class="followup-info"><strong>'+esc(f.customer_name)+'</strong><span>'+esc(f.phone)+'</span><time>'+esc(time(f.callback_at))+'</time><p>'+esc(f.details||"")+'</p><small class="followup-status">'+(f.status==="completed"?"Completed":"Pending")+' · '+esc(team.find(t=>t.user_id===f.user_id)?.display_name||displayName(team.find(t=>t.user_id===f.user_id)?.email))+'</small></div><div class="followup-actions"><button class="message-action" data-copy-phone="'+f.phone.replace(/\D/g,"")+'">Copy phone</button>'+(f.status!=="completed"?'<button class="message-action" data-follow-done="'+f.id+'">Complete</button>':'')+'</div></article>').join(""):(q?'<div class="empty-state">No matching follow-ups.</div>':'<div class="empty-state">No pending follow-ups.</div>');
+ box.innerHTML=rows.length?rows.map(f=>'<article class="followup-item" data-followup-id="'+f.id+'"><div class="followup-info"><strong>'+esc(f.customer_name)+'</strong><span>'+esc(f.phone)+'</span><time>'+esc(time(f.callback_at))+'</time><p>'+esc(f.details||"")+'</p><small class="followup-status">'+(f.status==="completed"?"Completed":"Pending")+' · '+esc(team.find(t=>t.user_id===f.user_id)?.display_name||displayName(team.find(t=>t.user_id===f.user_id)?.email))+'</small></div><div class="followup-actions"><button class="message-action" data-copy-phone="'+f.phone.replace(/\\D/g,"")+'">Copy phone</button>'+(f.status!=="completed"?'<button class="message-action" data-follow-done="'+f.id+'">Complete</button>':'')+'</div></article>').join(""):'<div class="empty-state">No follow-ups match these filters.</div>';
 }
 async function loadFollowups(){const box=$("followupList");try{followups=await fetchAllRows(()=>db.from("ctr_followups").select("*").order("callback_at",{ascending:true}).order("id",{ascending:true}));renderFollowups();renderAgentDashboard()}catch(e){followups=[];$("followupCount").textContent="!";box.innerHTML=`<div class="empty-state">Follow-ups are unavailable: ${esc(e.message)}.</div>`}}
 
@@ -414,6 +430,11 @@ function renderPersonal(){
  $("personalNotes").innerHTML=rows.length?rows.map(n=>{const owner=team.find(t=>t.user_id===n.user_id)?.display_name||(n.user_id===user.id?displayName(user.email):"CTR Member");return `<article class="note personal-note"><div class="note-top"><span class="note-author">${isAdmin()?esc(owner)+" · PERSONAL NOTE":"PRIVATE NOTE"}</span><span class="note-time">${esc(time(n.created_at))}${n.edited_at?" · edited":""}</span><button class="message-action" data-pedit="${n.id}">Edit</button>${n.user_id===user.id||isAdmin()? `<button class="delete-note" data-pdelete="${n.id}">${isAdmin()&&n.user_id!==user.id?"Admin · Delete":"Delete"}</button>`:""}</div><div class="note-body">${esc(n.body)}</div></article>`}).join(""):'<div class="empty-state"><h3>No matching personal notes</h3><p>Try clearing your search.</p></div>';
  if(personalHasMore)$("personalNotes").insertAdjacentHTML("beforeend",'<button type="button" class="older-page-btn" data-load-older-personal>Load older personal notes</button>');
 }
+$("followupSearch")?.addEventListener("input",e=>{followupSearchFilter=e.target.value||"";renderFollowups()});
+document.querySelectorAll("[data-follow-status]").forEach(b=>b.addEventListener("click",()=>{followupStatusFilter=b.dataset.followStatus;document.querySelectorAll("[data-follow-status]").forEach(x=>x.classList.toggle("active",x===b));renderFollowups()}));
+$("followupDatePreset")?.addEventListener("change",e=>{followupDatePreset=e.target.value;$("followupCustomDates")?.classList.toggle("hidden",followupDatePreset!=="custom");renderFollowups()});
+["followupDateFrom","followupDateTo"].forEach(id=>$(id)?.addEventListener("change",renderFollowups));
+$("followupSort")?.addEventListener("change",e=>{followupSortOrder=e.target.value;renderFollowups()});
 $("newFollowupBtn")?.addEventListener("click",()=>{const form=$("followupForm");form.classList.toggle("hidden");if(!form.classList.contains("hidden"))$("followupCustomer").focus();$("newFollowupBtn").textContent=form.classList.contains("hidden")?"＋ Create Follow-up":"− Close form";});
 function showView(v){
  $("appView").classList.toggle("direct-messages-active",v==="direct");
