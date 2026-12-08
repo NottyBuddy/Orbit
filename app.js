@@ -34,7 +34,24 @@ let adminAuditData=null,adminAuditRequest=0,adminAuditSort="newest",adminAuditDa
 let dashboardFrom="",dashboardTo="";
 const seenKey=k=>"ctr_seen_"+k+"_"+(user?.id||"");const markSeen=k=>{if(user)localStorage.setItem(seenKey(k),new Date().toISOString());updateUnread()};let unreadSeq=0;function updateUnread(){if(!user||!db)return;const seq=++unreadSeq,gSeen=localStorage.getItem(seenKey("group"))||"1970-01-01T00:00:00.000Z",dSeen=localStorage.getItem(seenKey("direct"))||"1970-01-01T00:00:00.000Z";Promise.all([db.from("ctr_group_notes").select("id",{count:"exact",head:true}).neq("user_id",user.id).gt("created_at",gSeen),db.from("ctr_direct_messages").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).gt("created_at",dSeen)]).then(([g,d])=>{if(seq!==unreadSeq)return;for(const [id,n] of [["groupUnread",g.count||0],["directUnread",d.count||0]]){const e=$(id);if(e){e.textContent=n;e.classList.toggle("hidden",!n)}}}).catch(()=>{})}
 const ADMIN_EMAIL="mahesh.s@hrhnext.com";
-const isAdmin=()=>String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
+let currentRole="agent";
+const isSuperAdmin=()=>currentRole==="super_admin";
+const isAdmin=()=>currentRole==="super_admin"||currentRole==="admin";
+async function loadMyRole(){
+ currentRole="agent";
+ const {data,error}=await db.rpc("ctr_get_my_role");
+ if(error){console.error("Role lookup failed",error);return false}
+ currentRole=String(data||"agent");
+ return true;
+}
+async function loadRoleManagement(){
+ if(!isSuperAdmin())return;
+ const host=$("roleManagementList");if(!host)return;
+ host.innerHTML='<div class="empty-state">Loading workspace roles…</div>';
+ const {data,error}=await db.rpc("ctr_list_member_roles");
+ if(error){host.innerHTML='<div class="empty-state">Could not load roles: '+esc(error.message)+'</div>';return}
+ host.innerHTML=(data||[]).map(p=>'<div class="role-management-row"><div><strong>'+esc(p.display_name||p.email||"Workspace member")+'</strong><small>'+esc(p.email||"")+'</small></div><span class="role-pill">'+esc(p.role==="super_admin"?"Super Admin":p.role==="admin"?"Admin":"Agent")+'</span>'+(p.role==="super_admin"?'': '<button type="button" class="message-action" data-role-toggle="'+esc(p.user_id)+'" data-current-role="'+esc(p.role)+'">'+(p.role==="admin"?"Make Agent":"Make Admin")+'</button>')+'</div>').join("")||'<div class="empty-state">No workspace members found.</div>';
+}
 const teamNames={
  "hrhca39899_indiframe@hrhnow.in":"Amrutha Shiva Kumar",
  "hrhca39898_indiframe@hrhnow.in":"Nandkishor Kasoju",
@@ -453,6 +470,8 @@ $("newFollowupBtn")?.addEventListener("click",()=>{const form=$("followupForm");
 function showView(v){
  const admin=isAdmin();
  const teamLeadNav=$("teamLeadConsoleNav");if(teamLeadNav)teamLeadNav.classList.toggle("hidden",!admin);
+ $("roleManagementPanel")?.classList.toggle("hidden",!isSuperAdmin());
+ if(v==="dashboard"&&admin&&isSuperAdmin())loadRoleManagement();
  if(v==="dashboard"&&!admin){$("dashboardView")?.classList.add("hidden");$("adminSecurityPanel")?.classList.add("hidden");status("Team Lead Console is restricted to the workspace admin.");v="group";}
  $("appView").classList.toggle("direct-messages-active",v==="direct");
  $("groupView").classList.toggle("hidden",v!=="group");
@@ -562,7 +581,10 @@ function setupPresence(){
 }
 function timeoutTask(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" timed out. Check your connection and retry.")),ms))])}
 async function enter(u){
- user=u;setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
+ user=u;currentRole="agent";
+ const roleLoaded=await loadMyRole();
+ if(!roleLoaded)status("Role verification unavailable. Admin privileges are disabled until role verification succeeds.");
+ setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
  setTheme(localStorage.getItem("ctr_theme_"+u.id)||localStorage.getItem("ctr_theme_preference")||"dark");
  $("exportCrmData")?.classList.toggle("hidden",!isAdmin());
  const name=displayName(u.email);$("userEmail").textContent=name;updateNotificationButton();
@@ -659,6 +681,15 @@ $("unreadFocusOverlay")?.addEventListener("click",e=>{if(e.target.id==="unreadFo
 
 $("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
 $("securityExportCrm")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including private notes and direct messages, to a CSV file on this device? Keep it secure."))exportAllCrmData()});
+$("roleManagementList")?.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-role-toggle]");if(!b||!isSuperAdmin())return;
+ const target=b.dataset.roleToggle,next=b.dataset.currentRole==="admin"?"agent":"admin";
+ if(!confirm("Change this member's role to "+(next==="admin"?"Admin":"Agent")+"?"))return;
+ b.disabled=true;
+ const {error}=await db.rpc("ctr_set_member_role",{p_user_id:target,p_role:next});
+ if(error){status("Role update failed: "+error.message);b.disabled=false;return}
+ status("Workspace role updated successfully.");await loadRoleManagement();
+});
 $("verifySessionNow")?.addEventListener("click",async()=>{if(!isAdmin())return;const b=$("verifySessionNow");b.disabled=true;b.textContent="Checking…";try{const active=await sessionIsActive();status(active?"Security check passed: this session is active.":"Session is not active. Please sign in again.");if(!active)await db.auth.signOut({scope:"local"})}catch(err){status("Session verification failed: "+(err.message||"Unknown error"))}finally{b.disabled=false;b.textContent="Verify current session"}});
 $("directRecipient").onchange=()=>{selectedDirectRecipient=$("directRecipient").value||"";selectedDirectKey=selectedDirectRecipient?directPairKey(user.id,selectedDirectRecipient):"";renderDirect()};
 $("dmNewRecipient").addEventListener("change",e=>{const id=e.target.value;if(!id)return;openDirectConversation(id);$("directInput").focus()});
