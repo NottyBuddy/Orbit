@@ -451,7 +451,9 @@ $("followupDatePreset")?.addEventListener("change",e=>{followupDatePreset=e.targ
 $("followupSort")?.addEventListener("change",e=>{followupSortOrder=e.target.value;renderFollowups()});
 $("newFollowupBtn")?.addEventListener("click",()=>{const form=$("followupForm");form.classList.toggle("hidden");if(!form.classList.contains("hidden"))$("followupCustomer").focus();$("newFollowupBtn").textContent=form.classList.contains("hidden")?"＋ Create Follow-up":"− Close form";});
 function showView(v){
- const teamLeadNav=$("teamLeadConsoleNav");if(teamLeadNav)teamLeadNav.classList.toggle("hidden",!isAdmin());
+ const admin=isAdmin();
+ const teamLeadNav=$("teamLeadConsoleNav");if(teamLeadNav)teamLeadNav.classList.toggle("hidden",!admin);
+ if(v==="dashboard"&&!admin){$("dashboardView")?.classList.add("hidden");$("adminSecurityPanel")?.classList.add("hidden");status("Team Lead Console is restricted to the workspace admin.");v="group";}
  $("appView").classList.toggle("direct-messages-active",v==="direct");
  $("groupView").classList.toggle("hidden",v!=="group");
  $("personalView").classList.toggle("hidden",v!=="personal");
