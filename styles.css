@@ -2655,3 +2655,12 @@ body.theme-light:has(#directView:not(.hidden))::after{
 .role-management-row small{font-size:11px;opacity:.7;overflow-wrap:anywhere}
 .role-pill{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(128,128,128,.12);white-space:nowrap}
 @media(max-width:600px){.role-management-row{flex-wrap:wrap}.role-management-row>div{flex:1 1 100%}}
+
+
+/* Workspace member management and restored admin agent cards */
+.member-create-form{display:grid;grid-template-columns:1fr 1.3fr .7fr auto;gap:9px;align-items:center;margin:14px 0}
+.member-create-form input,.member-create-form select{min-width:0;width:100%;min-height:38px;margin:0;padding:8px 11px;border:0;border-radius:9px;background:var(--surface);color:var(--text)}
+.role-remove-btn{color:#c85c58!important}
+.agent-cards-heading{margin:18px 0 10px;font-size:12px;font-weight:800;color:var(--muted)}
+@media(max-width:760px){.member-create-form{grid-template-columns:1fr 1fr}.member-create-form button{grid-column:1/-1}}
+@media(max-width:480px){.member-create-form{grid-template-columns:1fr}}
