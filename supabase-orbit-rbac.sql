@@ -18,6 +18,7 @@ language sql stable security definer
 set search_path=public,auth
 as $$
  select case
+  when not public.ctr_session_is_active() or not public.ctr_is_team_member() then 'agent'
   when lower(coalesce(auth.jwt()->>'email',''))='mahesh.s@hrhnext.com' then 'super_admin'
   when exists(select 1 from public.ctr_user_roles r where r.user_id=auth.uid() and r.role='admin') then 'admin'
   else 'agent'
@@ -43,7 +44,7 @@ returns table(user_id uuid,email text,display_name text,role text)
 language plpgsql stable security definer set search_path=public,auth
 as $$
 begin
- if not public.ctr_is_super_admin() then raise exception 'Only Super Admin can manage workspace roles'; end if;
+ if not public.ctr_session_is_active() or not public.ctr_is_team_member() or not public.ctr_is_super_admin() then raise exception 'Only an active Super Admin can manage workspace roles'; end if;
  return query
  select d.user_id,d.email,d.display_name,
   case when lower(coalesce(d.email,''))='mahesh.s@hrhnext.com' then 'super_admin'
@@ -61,7 +62,7 @@ returns text
 language plpgsql security definer set search_path=public,auth
 as $$
 begin
- if not public.ctr_is_super_admin() then raise exception 'Only Super Admin can assign roles'; end if;
+ if not public.ctr_session_is_active() or not public.ctr_is_team_member() or not public.ctr_is_super_admin() then raise exception 'Only an active Super Admin can assign roles'; end if;
  if p_role is null or p_role not in ('admin','agent') then raise exception 'Allowed roles are Admin and Agent'; end if;
  if p_user_id is null or p_user_id=auth.uid() then raise exception 'You cannot change your own Super Admin role'; end if;
  if not exists(select 1 from public.ctr_team_directory d where d.user_id=p_user_id) then
