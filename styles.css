@@ -2645,3 +2645,13 @@ body.theme-light:has(#directView:not(.hidden))::after{
 .dm-star-action.is-starred{color:#d6a93d!important;font-weight:800}.dm-reaction-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.dm-reaction-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);font-size:10px;color:var(--muted)}.dm-reaction-btn.reacted{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .admin-security-panel{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2)}.admin-security-heading h3{margin:5px 0;font:750 17px Manrope,sans-serif}.admin-security-heading p,.admin-security-note{color:var(--muted);font-size:10px}.admin-security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:12px}.admin-security-grid article{display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.admin-security-grid article strong{font-size:11px}.admin-security-grid article span{font-size:10px;color:var(--muted);line-height:1.5}.admin-security-grid .message-action{align-self:flex-start}.admin-security-note{margin:12px 0 0;line-height:1.55}
 @media(max-width:700px){.notification-centre-card{padding:16px}.admin-security-grid{grid-template-columns:1fr}.dm-message{max-width:94%}}
+
+/* Orbit RBAC role-management layout */
+.role-management-panel{margin-top:18px;padding-top:16px;border-top:1px solid var(--line,rgba(128,128,128,.18))}
+.role-management-list{display:grid;gap:8px;margin-top:12px}
+.role-management-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line,rgba(128,128,128,.14))}
+.role-management-row>div{display:grid;gap:3px;min-width:0}
+.role-management-row strong{font-size:13px}
+.role-management-row small{font-size:11px;opacity:.7;overflow-wrap:anywhere}
+.role-pill{font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(128,128,128,.12);white-space:nowrap}
+@media(max-width:600px){.role-management-row{flex-wrap:wrap}.role-management-row>div{flex:1 1 100%}}
