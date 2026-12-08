@@ -586,7 +586,7 @@ async function enter(u){
  if(!roleLoaded)status("Role verification unavailable. Admin privileges are disabled until role verification succeeds.");
  setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
  setTheme(localStorage.getItem("ctr_theme_"+u.id)||localStorage.getItem("ctr_theme_preference")||"dark");
- $("exportCrmData")?.classList.toggle("hidden",!isAdmin());
+ $("exportCrmData")?.classList.toggle("hidden",!isSuperAdmin());$("securityExportCrm")?.closest("article")?.classList.toggle("hidden",!isSuperAdmin());
  const name=displayName(u.email);$("userEmail").textContent=name;updateNotificationButton();
  try{await timeoutTask(loadAvatarProfiles(),12000,"Avatar profile");const chosen=avatarFor(u.id);avatarGateActive=!chosen;const modal=$("accountSettingsModal");if(avatarGateActive){modal.classList.remove("hidden");modal.querySelector(".account-settings-close").hidden=true;$("accountSettingsTitle").textContent="Choose your avatar to continue";$("avatarGateMessage").textContent="Avatar selection is mandatory. Each avatar is unique, and you can change it once per day (India time).";renderAccountAvatars();status("Select an avatar before entering the workspace.");}else{modal.classList.add("hidden");modal.querySelector(".account-settings-close").hidden=false;$("accountSettingsTitle").textContent="Your chat avatar";$("avatarGateMessage").textContent="Each avatar can belong to only one team member. You may change your avatar once per day (India time).";}await timeoutTask(loadAll(),18000,"Initial records");realtime();setupPresence();await Promise.all([timeoutTask(loadDirect(),18000,"Chats"),timeoutTask(loadNotifications(),12000,"Notifications")]);showView("group")}catch(e){status("Database load issue: "+(e.message||"Unable to load records.")+" — tap Refresh to retry.")}
 }
@@ -679,8 +679,8 @@ $("closeNotificationCentre")?.addEventListener("click",()=>$("unreadFocusOverlay
 $("markAllNotificationsRead")?.addEventListener("click",markAllNotificationsRead);
 $("unreadFocusOverlay")?.addEventListener("click",e=>{if(e.target.id==="unreadFocusOverlay")e.target.classList.add("hidden")});
 
-$("exportCrmData")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
-$("securityExportCrm")?.addEventListener("click",()=>{if(isAdmin()&&confirm("Export all CRM records, including private notes and direct messages, to a CSV file on this device? Keep it secure."))exportAllCrmData()});
+$("exportCrmData")?.addEventListener("click",()=>{if(isSuperAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
+$("securityExportCrm")?.addEventListener("click",()=>{if(isSuperAdmin()&&confirm("Export all CRM records, including private notes and direct messages, to a CSV file on this device? Keep it secure."))exportAllCrmData()});
 $("roleManagementList")?.addEventListener("click",async e=>{
  const b=e.target.closest("[data-role-toggle]");if(!b||!isSuperAdmin())return;
  const target=b.dataset.roleToggle,next=b.dataset.currentRole==="admin"?"agent":"admin";
