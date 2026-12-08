@@ -50,7 +50,7 @@ async function loadRoleManagement(){
  host.innerHTML='<div class="empty-state">Loading workspace roles…</div>';
  const {data,error}=await db.rpc("ctr_list_member_roles");
  if(error){host.innerHTML='<div class="empty-state">Could not load roles: '+esc(error.message)+'</div>';return}
- host.innerHTML=(data||[]).map(p=>'<div class="role-management-row"><div><strong>'+esc(p.display_name||p.email||"Workspace member")+'</strong><small>'+esc(p.email||"")+'</small></div><span class="role-pill">'+esc(p.role==="super_admin"?"Super Admin":p.role==="admin"?"Admin":"Agent")+'</span>'+(p.role==="super_admin"?'': '<button type="button" class="message-action" data-role-toggle="'+esc(p.user_id)+'" data-current-role="'+esc(p.role)+'">'+(p.role==="admin"?"Make Agent":"Make Admin")+'</button>')+'</div>').join("")||'<div class="empty-state">No workspace members found.</div>';
+ host.innerHTML=(data||[]).map(p=>'<div class="role-management-row"><div><strong>'+esc(p.display_name||p.email||"Workspace member")+'</strong><small>'+esc(p.email||"")+'</small></div><span class="role-pill">'+esc(p.role==="super_admin"?"Super Admin":p.role==="admin"?"Admin":"Agent")+'</span>'+(p.role==="super_admin"?'':'<button type="button" class="message-action" data-role-toggle="'+esc(p.user_id)+'" data-current-role="'+esc(p.role)+'">'+(p.role==="admin"?"Make Agent":"Make Admin")+'</button><button type="button" class="message-action role-remove-btn" data-member-remove="'+esc(p.user_id)+'" data-member-email="'+esc(p.email||"")+'">Remove</button>')+'</div>').join("")||'<div class="empty-state">No workspace members found.</div>';
 }
 const teamNames={
  "hrhca39899_indiframe@hrhnow.in":"Amrutha Shiva Kumar",
@@ -164,11 +164,12 @@ async function renderAgentDashboard(){
   const [g,p,pending,completed,messages]=await Promise.all([gq,pq,fq.neq("status","completed"),cq,mq]);
   return {id:t.user_id,name:t.display_name||displayName(t.email),groupCount:g.count||0,personalCount:p.count||0,notes:(g.count||0)+(p.count||0),pending:pending.count||0,completed:completed.count||0,messageCount:messages.count||0,error:g.error||p.error||pending.error||completed.error||messages.error};
  }));
+  const agentCards=rows.map(r=>{const total=r.groupCount+r.personalCount+r.messageCount+r.pending+r.completed;return `<button type="button" class="agent-card agent-card-select ${adminAuditAgentId===r.id?"selected":""}" data-audit-agent="${esc(r.id)}"><div class="agent-card-head"><span class="agent-profile-avatar">${directAvatar(r.name,r.id)}</span><span class="agent-profile-name"><strong>${esc(r.name)}</strong><small>${total} total activities</small></span><span class="agent-card-label">OPEN ↗</span></div><div class="agent-metrics"><div><strong>${r.error?"—":r.groupCount}</strong><span>Group Chats</span></div><div><strong>${r.error?"—":r.personalCount}</strong><span>Personal Notes</span></div><div><strong>${r.error?"—":r.messageCount}</strong><span>Direct Messages</span></div><div><strong>${r.error?"—":r.pending+r.completed}</strong><span>Follow-ups</span></div></div>${r.error?'<small class="agent-metric-error">Some counts could not be loaded.</small>':""}</button>`}).join("");
   if(isAdmin()){
    const totals=rows.reduce((a,r)=>({group:a.group+r.groupCount,personal:a.personal+r.personalCount,pending:a.pending+r.pending,completed:a.completed+r.completed,messages:a.messages+r.messageCount}),{group:0,personal:0,pending:0,completed:0,messages:0});
-   box.innerHTML='<div class="dashboard-total-grid"><div><strong>'+totals.group+'</strong><span>Group Chats</span></div><div><strong>'+totals.personal+'</strong><span>Personal Notes</span></div><div><strong>'+totals.messages+'</strong><span>Direct Messages</span></div><div><strong>'+totals.pending+'</strong><span>Pending Follow-ups</span></div><div><strong>'+totals.completed+'</strong><span>Completed Follow-ups</span></div></div>';
+   box.innerHTML='<div class="dashboard-total-grid"><div><strong>'+totals.group+'</strong><span>Group Chats</span></div><div><strong>'+totals.personal+'</strong><span>Personal Notes</span></div><div><strong>'+totals.messages+'</strong><span>Direct Messages</span></div><div><strong>'+totals.pending+'</strong><span>Pending Follow-ups</span></div><div><strong>'+totals.completed+'</strong><span>Completed Follow-ups</span></div></div><div class="agent-cards-heading">Agents · Select a card to view activity</div>'+agentCards;
   }else{
-   box.innerHTML=rows.map(r=>{const total=r.groupCount+r.personalCount+r.messageCount+r.pending+r.completed;return `<button type="button" class="agent-card agent-card-select ${adminAuditAgentId===r.id?"selected":""}" data-audit-agent="${esc(r.id)}"><div class="agent-card-head"><span class="agent-profile-avatar">${directAvatar(r.name,r.id)}</span><span class="agent-profile-name"><strong>${esc(r.name)}</strong><small>${total} total activities</small></span><span class="agent-card-label">OPEN ↗</span></div><div class="agent-metrics"><div><strong>${r.error?"—":r.groupCount}</strong><span>Group Chats</span></div><div><strong>${r.error?"—":r.personalCount}</strong><span>Personal Notes</span></div><div><strong>${r.error?"—":r.messageCount}</strong><span>Direct Messages</span></div><div><strong>${r.error?"—":r.pending+r.completed}</strong><span>Follow-ups</span></div></div>${r.error?'<small class="agent-metric-error">Some counts could not be loaded.</small>':""}</button>`}).join("");
+   box.innerHTML=agentCards;
   }
  const summary=$("dashboardSummary");
  if(summary){
@@ -682,13 +683,34 @@ $("unreadFocusOverlay")?.addEventListener("click",e=>{if(e.target.id==="unreadFo
 $("exportCrmData")?.addEventListener("click",()=>{if(isSuperAdmin()&&confirm("Export all CRM records, including personal notes, direct messages and customer contact details, to a CSV file on this device? Keep the file private."))exportAllCrmData()});
 $("securityExportCrm")?.addEventListener("click",()=>{if(isSuperAdmin()&&confirm("Export all CRM records, including private notes and direct messages, to a CSV file on this device? Keep it secure."))exportAllCrmData()});
 $("roleManagementList")?.addEventListener("click",async e=>{
- const b=e.target.closest("[data-role-toggle]");if(!b||!isSuperAdmin())return;
+ if(!isSuperAdmin())return;
+ const remove=e.target.closest("[data-member-remove]");
+ if(remove){
+  const target=remove.dataset.memberRemove,email=remove.dataset.memberEmail;
+  if(!confirm("Remove "+email+" from Orbit workspace access? Existing chats, notes and follow-up records will be retained."))return;
+  remove.disabled=true;
+  const {data,error}=await db.functions.invoke("ctr-manage-member",{body:{action:"remove",user_id:target}});
+  if(error||data?.error){status("Member removal failed: "+(error?.message||data.error));remove.disabled=false;return}
+  team=team.filter(p=>p.user_id!==target);if(adminAuditAgentId===target){adminAuditAgentId="";adminAuditData=null}status("Member access removed. Existing records were retained.");await loadRoleManagement();await renderAgentDashboard();return;
+ }
+ const b=e.target.closest("[data-role-toggle]");if(!b)return;
  const target=b.dataset.roleToggle,next=b.dataset.currentRole==="admin"?"agent":"admin";
  if(!confirm("Change this member's role to "+(next==="admin"?"Admin":"Agent")+"?"))return;
  b.disabled=true;
  const {error}=await db.rpc("ctr_set_member_role",{p_user_id:target,p_role:next});
  if(error){status("Role update failed: "+error.message);b.disabled=false;return}
- status("Workspace role updated successfully.");await loadRoleManagement();
+ status("Workspace role updated successfully.");await loadRoleManagement();await loadDirect();
+});
+$("memberCreateForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!isSuperAdmin())return;
+ const form=e.currentTarget,button=form.querySelector('button[type="submit"]');
+ const display_name=$("memberDisplayName").value.trim(),email=$("memberEmail").value.trim().toLowerCase(),role=$("memberRole").value;
+ if(!display_name||!email)return;
+ button.disabled=true;button.textContent="Creating…";
+ const {data,error}=await db.functions.invoke("ctr-manage-member",{body:{action:"invite",display_name,email,role}});
+ button.disabled=false;button.textContent="＋ Create member";
+ if(error||data?.error){status("Member creation failed: "+(error?.message||data.error));return}
+ form.reset();status(data?.invited?"Invitation sent to "+email:email+" added to workspace.");await loadRoleManagement();await loadDirect();await renderAgentDashboard();
 });
 $("verifySessionNow")?.addEventListener("click",async()=>{if(!isAdmin())return;const b=$("verifySessionNow");b.disabled=true;b.textContent="Checking…";try{const active=await sessionIsActive();status(active?"Security check passed: this session is active.":"Session is not active. Please sign in again.");if(!active)await db.auth.signOut({scope:"local"})}catch(err){status("Session verification failed: "+(err.message||"Unknown error"))}finally{b.disabled=false;b.textContent="Verify current session"}});
 $("directRecipient").onchange=()=>{selectedDirectRecipient=$("directRecipient").value||"";selectedDirectKey=selectedDirectRecipient?directPairKey(user.id,selectedDirectRecipient):"";renderDirect()};
