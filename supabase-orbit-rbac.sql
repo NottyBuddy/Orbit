@@ -62,7 +62,7 @@ language plpgsql security definer set search_path=public,auth
 as $$
 begin
  if not public.ctr_is_super_admin() then raise exception 'Only Super Admin can assign roles'; end if;
- if p_role not in ('admin','agent') then raise exception 'Allowed roles are Admin and Agent'; end if;
+ if p_role is null or p_role not in ('admin','agent') then raise exception 'Allowed roles are Admin and Agent'; end if;
  if p_user_id is null or p_user_id=auth.uid() then raise exception 'You cannot change your own Super Admin role'; end if;
  if not exists(select 1 from public.ctr_team_directory d where d.user_id=p_user_id) then
   raise exception 'Select an existing workspace member';
@@ -82,29 +82,29 @@ grant execute on function public.ctr_set_member_role(uuid,text) to authenticated
 -- Admin permissions: dashboard and moderation access; Agent remains excluded.
 drop policy if exists "Users and admin update group notes" on public.ctr_group_notes;
 create policy "Users and admin update group notes" on public.ctr_group_notes for update to authenticated
- using((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar())
- with check((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar());
+ using((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar())
+ with check((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar());
 drop policy if exists "Owners and admin delete group notes" on public.ctr_group_notes;
 create policy "Owners and admin delete group notes" on public.ctr_group_notes for delete to authenticated
- using((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar());
+ using((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar());
 
 drop policy if exists "Owners and CTR admin can read personal notes" on public.ctr_personal_notes;
 create policy "Owners and CTR admin can read personal notes" on public.ctr_personal_notes for select to authenticated
  using((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar());
 drop policy if exists "Users update own personal notes" on public.ctr_personal_notes;
 create policy "Users update own personal notes" on public.ctr_personal_notes for update to authenticated
- using((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar())
- with check((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar());
+ using((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar())
+ with check((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar());
 drop policy if exists "Users delete own personal notes" on public.ctr_personal_notes;
 create policy "Users delete own personal notes" on public.ctr_personal_notes for delete to authenticated
- using((auth.uid()=user_id or public.ctr_is_admin()) and public.ctr_has_avatar());
+ using((auth.uid()=user_id or public.ctr_is_super_admin()) and public.ctr_has_avatar());
 
 drop policy if exists "Participants and admin can read direct messages" on public.ctr_direct_messages;
 create policy "Participants and admin can read direct messages" on public.ctr_direct_messages for select to authenticated
  using((auth.uid()=sender_id or auth.uid()=recipient_id or public.ctr_is_admin()) and public.ctr_has_avatar());
 drop policy if exists "Users delete own direct messages" on public.ctr_direct_messages;
 create policy "Users delete own direct messages" on public.ctr_direct_messages for delete to authenticated
- using((auth.uid()=sender_id or public.ctr_is_admin()) and public.ctr_has_avatar());
+ using((auth.uid()=sender_id or public.ctr_is_super_admin()) and public.ctr_has_avatar());
 
 drop policy if exists "Admin can read moderation log" on public.ctr_moderation_log;
 create policy "Admin can read moderation log" on public.ctr_moderation_log for select to authenticated
