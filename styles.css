@@ -2667,3 +2667,67 @@ body.theme-light:has(#directView:not(.hidden))::after{
 
 /* Admin agent monitoring: daily activity table */
 .agent-daily-panel{margin:18px 0 22px;padding:16px 0;border-top:1px solid var(--line,rgba(140,140,150,.18));border-bottom:1px solid var(--line,rgba(140,140,150,.18))}.agent-daily-panel .agent-audit-section-title{margin-bottom:12px}.agent-daily-panel .agent-audit-section-title p{margin:4px 0 0;color:var(--muted,#888);font-size:12px}.agent-daily-table-wrap{width:100%;overflow-x:auto}.agent-daily-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}.agent-daily-table th,.agent-daily-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line,rgba(140,140,150,.12));white-space:nowrap}.agent-daily-table th{font-weight:700;color:var(--muted,#888);font-size:11px}.agent-daily-table td:not(:first-child){font-variant-numeric:tabular-nums}.agent-daily-table tbody tr:last-child td{border-bottom:0}.agent-message-direction{display:inline-block;margin-right:7px;padding:3px 6px;border-radius:5px;background:rgba(50,160,120,.12);font-size:10px;letter-spacing:.04em}.agent-record-attachment{display:block;margin-top:7px;color:var(--muted,#888);font-size:11px}
+
+
+/* Agent monitoring: keep the selected-agent report in normal document flow. */
+#dashboardView.admin-agent-page{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit{
+  display:block!important;
+  flex:none!important;
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior:auto;
+  padding:14px;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-audit-head{
+  position:relative!important;
+  top:auto!important;
+  z-index:1!important;
+  width:100%;
+  margin:0 0 14px;
+  background:var(--surface)!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-daily-panel{
+  display:block!important;
+  position:relative!important;
+  width:100%;
+  margin:0 0 16px;
+  clear:both;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-daily-table-wrap{
+  display:block!important;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-daily-table{
+  width:100%;
+  min-width:760px;
+  border-collapse:collapse;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-activity-cards,
+#dashboardView.admin-agent-page #agentChatAudit .agent-records-panel{
+  position:relative!important;
+  width:100%;
+  clear:both;
+  margin-top:14px;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-record-list{
+  overflow:visible!important;
+  max-height:none!important;
+}
+@media(max-width:700px){
+  #dashboardView.admin-agent-page{overflow:visible!important}
+  #dashboardView.admin-agent-page #agentChatAudit{overflow:visible!important;padding:10px}
+  #dashboardView.admin-agent-page #agentChatAudit .agent-daily-table{min-width:720px}
+}
