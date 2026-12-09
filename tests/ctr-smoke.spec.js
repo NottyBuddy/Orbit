@@ -132,14 +132,13 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await expect(page.locator('[data-view="dashboard"]')).toHaveCount(0);
   await expect(group).toBeHidden();
 });
-test("Workspace navigation contains only Personal, Direct Msgs and Follow-ups", async ({ page }) => {
+test("Workspace navigation exposes Direct Msgs and Follow-ups only; Team Lead Console stays role-gated", async ({ page }) => {
   await page.goto("./");
-  const nav = page.locator(".top-nav > button[data-view]");
-  await expect(nav).toHaveCount(3);
-  await expect(nav.nth(0)).toContainText("Personal");
-  await expect(nav.nth(1)).toContainText("Direct Msgs");
-  await expect(nav.nth(2)).toContainText("Follow-ups");
-  await expect(page.locator('.top-nav [data-view="dashboard"]')).toHaveCount(0);
+  const nav = page.locator(".top-nav > button[data-view]:not(.hidden)");
+  await expect(nav).toHaveCount(2);
+  await expect(nav.nth(0)).toContainText("Direct Msgs");
+  await expect(nav.nth(1)).toContainText("Follow-ups");
+  await expect(page.locator('.top-nav [data-view="dashboard"]')).toHaveClass(/hidden/);
   await expect(page.locator('.top-nav [data-view="group"]')).toHaveCount(0);
   await expect(page.locator("#groupView")).toBeHidden();
   const css = await (await page.request.get(new URL("./styles.css?v=direct-inbox-polish-20261203", "https://nottybuddy.github.io/Orbit/").toString())).text();
