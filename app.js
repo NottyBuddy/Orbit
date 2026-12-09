@@ -135,6 +135,9 @@ async function renderAgentDashboard(){
  const box=$("agentDashboard");if(!box||!user)return;
  $("dashboardView")?.classList.toggle("admin-agent-page",isAdmin());
  const auditPanel=$("agentChatAudit"),summaryPanel=$("dashboardSummary");
+ const securityPanel=$("adminSecurityPanel");
+ securityPanel?.classList.toggle("hidden",!isAdmin()||!!adminAuditAgentId);
+ $("roleManagementPanel")?.classList.toggle("hidden",!isSuperAdmin()||!!adminAuditAgentId);
  if(isAdmin()&&adminAuditAgentId){
   box.classList.add("hidden");
   summaryPanel?.classList.add("hidden");
