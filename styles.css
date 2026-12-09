@@ -2731,3 +2731,16 @@ body.theme-light:has(#directView:not(.hidden))::after{
   #dashboardView.admin-agent-page #agentChatAudit{overflow:visible!important;padding:10px}
   #dashboardView.admin-agent-page #agentChatAudit .agent-daily-table{min-width:720px}
 }
+
+
+/* Critical visibility fix: hidden workspace views must always stay hidden. */
+#dashboardView.admin-agent-page.hidden,
+#dashboardView.admin-agent-page #agentChatAudit.hidden{
+  display:none!important;
+}
+#dashboardView.admin-agent-page:not(.hidden){
+  display:block;
+}
+#dashboardView.admin-agent-page:not(.hidden) #agentChatAudit:not(.hidden){
+  display:block;
+}
