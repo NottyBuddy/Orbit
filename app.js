@@ -649,26 +649,28 @@ async function enter(u){
 }
 async function ensureSupabaseLibrary(){
  if(window.supabase?.createClient)return true;
- const esmSources=["https://esm.sh/@supabase/supabase-js@2","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"];
- for(const src of esmSources){
-  try{
-   const mod=await Promise.race([import(src),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Supabase module timed out")),12000))]);
-   if(typeof mod.createClient==="function"){window.supabase={createClient:mod.createClient};return true}
-  }catch(err){console.warn("Supabase ESM source failed",src,err)}
- }
- const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js","https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"];
- for(const src of sources){
+ const sources=[
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js",
+  "https://unpkg.com/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"
+ ];
+ for(let index=0;index<sources.length;index++){
+  const src=sources[index];
+  status("Loading secure sign-in service ("+(index+1)+"/"+sources.length+")…",true);
   try{
    await new Promise((resolve,reject)=>{
-    const script=document.createElement("script");script.src=src;script.async=true;
-    let settled=false;const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value)};
-    const timer=setTimeout(()=>finish(reject,new Error("Supabase library request timed out")),12000);
-    script.onload=()=>window.supabase?.createClient?finish(resolve):finish(reject,new Error("Supabase createClient is unavailable"));
-    script.onerror=()=>finish(reject,new Error("Could not load "+src));
+    const script=document.createElement("script");
+    let settled=false;
+    const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);script.onload=null;script.onerror=null;if(!window.supabase?.createClient)script.remove();fn(value)};
+    const timer=setTimeout(()=>finish(reject,new Error("The sign-in library took too long to load.")),9000);
+    script.src=src;
+    script.async=true;
+    script.crossOrigin="anonymous";
+    script.onload=()=>window.supabase?.createClient?finish(resolve):finish(reject,new Error("The sign-in library loaded but its client was unavailable."));
+    script.onerror=()=>finish(reject,new Error("Could not reach the sign-in library CDN."));
     document.head.appendChild(script);
    });
    if(window.supabase?.createClient)return true;
-  }catch(err){console.warn("Supabase UMD source failed",src,err)}
+  }catch(err){console.warn("Supabase CDN failed",src,err)}
  }
  return false;
 }
