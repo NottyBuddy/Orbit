@@ -38,11 +38,10 @@ let currentRole="agent";
 const isSuperAdmin=()=>currentRole==="super_admin";
 const isAdmin=()=>currentRole==="super_admin"||currentRole==="admin";
 async function loadMyRole(){
- currentRole="agent";
  const {data,error}=await db.rpc("ctr_get_my_role");
- if(error){console.error("Role lookup failed",error);return false}
- currentRole=String(data||"agent");
- return true;
+ if(error){console.error("Role lookup failed",error);return null}
+ const role=String(data||"agent");
+ return ["agent","admin","super_admin"].includes(role)?role:"agent";
 }
 async function loadRoleManagement(){
  if(!isSuperAdmin())return;
@@ -630,8 +629,9 @@ async function enter(u){
  user=u;currentRole="agent";
  // Switch away from the sign-in screen immediately after session validation.
  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");
- const roleLoaded=await timeoutTask(loadMyRole(),10000,"Role verification").catch(error=>{console.error("Role verification timed out",error);return false});
- if(!roleLoaded)status("Role verification unavailable. Admin privileges are disabled until role verification succeeds.");
+ const verifiedRole=await timeoutTask(loadMyRole(),10000,"Role verification").catch(error=>{console.error("Role verification timed out",error);return null});
+ currentRole=verifiedRole||"agent";
+ if(!verifiedRole)status("Role verification unavailable. Admin privileges are disabled for this session. Sign out and retry once your connection is stable.");
  setupAccountSettings();
  const themeMigrationKey="ctr_theme_magnetic_red_v1_"+u.id;
  let savedTheme="dark";
