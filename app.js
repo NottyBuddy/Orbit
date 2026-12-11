@@ -316,8 +316,9 @@ function openDirectConversation(id){
  const person=team.find(p=>String(p.user_id)===String(id));
  if(!person){status("This contact is not available in the team directory. Refresh and try again.");return}
  if(selectedDirectRecipient!==String(person.user_id)&&pendingDmImage){pendingDmImage=null;$("dmImageInput").value="";$("dmImagePreview").classList.add("hidden");$("dmImagePreview").innerHTML=""}
- const unreadForPeer=direct.filter(m=>m.sender_id===person.user_id&&m.recipient_id===user.id&&!m.read_at);dmUnreadDividerId=unreadForPeer.length?String(unreadForPeer[0].id):null;
+ const unreadForPeer=dmReceiptSchemaReady?direct.filter(m=>m.sender_id===person.user_id&&m.recipient_id===user.id&&!m.read_at):[];dmUnreadDividerId=unreadForPeer.length?String(unreadForPeer[0].id):null;
  selectedDirectRecipient=String(person.user_id);
+ dmReplyTargetId=null;renderDmReplyPreview();
  dmMessageSearch="";
  selectedDirectKey=directPairKey(user.id,person.user_id);
  $("directRecipient").value=selectedDirectRecipient;
