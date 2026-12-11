@@ -3429,3 +3429,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   #directView .dm-message{max-width:93%!important}
   #directView .dm-image-button{display:none!important}
 }
+
+/* Direct message composer: eight-line minimum with content-driven expansion. */
+#directView .dm-composer textarea{
+  min-height:208px!important;
+  height:208px;
+  max-height:none!important;
+  overflow-y:hidden!important;
+  resize:none!important;
+  line-height:1.45!important;
+  box-sizing:border-box!important;
+  align-self:flex-end!important;
+}
+#directView .dm-compose-wrap{flex:0 0 auto!important;min-height:0!important}
+@media(max-width:760px){
+  #directView .dm-composer textarea{min-height:184px!important;height:184px}
+}
