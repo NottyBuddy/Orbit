@@ -317,6 +317,7 @@ function openDirectConversation(id){
  if(!person){status("This contact is not available in the team directory. Refresh and try again.");return}
  if(selectedDirectRecipient!==String(person.user_id)&&pendingDmImage){pendingDmImage=null;$("dmImageInput").value="";$("dmImagePreview").classList.add("hidden");$("dmImagePreview").innerHTML=""}
  selectedDirectRecipient=String(person.user_id);
+ dmMessageSearch="";
  selectedDirectKey=directPairKey(user.id,person.user_id);
  $("directRecipient").value=selectedDirectRecipient;
  $("directRecipient").value=person.user_id;
