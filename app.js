@@ -379,6 +379,7 @@ function renderDirect(){
  }).join(""):'<div class="empty-state"><h3>No matching contacts</h3><p>Try another name or message keyword.</p></div>';
  // Conversation selection is handled by one stable delegated listener below.
  let active=allConversations.find(c=>c.otherId===selectedId);
+ $("directView").classList.toggle("has-active-chat",!!active);
  if(active){
   selectedDirectKey=active.key;
   $("directRecipient").value=active.otherId;
