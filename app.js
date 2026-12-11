@@ -30,7 +30,7 @@ let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlin
 let groupFilter="",dateFilter="",personalFilter="",directFilter="",dmMessageSearch="",followupSearchFilter="",followupStatusFilter="all",followupDatePreset="all",followupSortOrder="oldest";
 let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;let dmStars=new Set(),dmReactions=[],dmPinnedPeers=new Set(),dmReplyTargetId=null,dmReceiptSchemaReady=false,dmUnreadDividerId=null;
 let adminAuditAgentId="",adminAuditPairKey="",adminAuditSearch="",adminAuditDate="",adminAuditCategory="";
-let adminAuditData=null,adminAuditRequest=0,adminAuditSort="newest",adminAuditDatePreset="all",adminAuditFrom="",adminAuditTo="";
+let adminAuditData=null,adminAuditRequest=0,adminAuditLoadingAgentId="",adminAuditSort="newest",adminAuditDatePreset="all",adminAuditFrom="",adminAuditTo="";
 let dashboardFrom="",dashboardTo="";
 const seenKey=k=>"ctr_seen_"+k+"_"+(user?.id||"");const markSeen=k=>{if(user)localStorage.setItem(seenKey(k),new Date().toISOString());updateUnread()};let unreadSeq=0;function updateUnread(){if(!user||!db)return;const seq=++unreadSeq,gSeen=localStorage.getItem(seenKey("group"))||"1970-01-01T00:00:00.000Z",dSeen=localStorage.getItem(seenKey("direct"))||"1970-01-01T00:00:00.000Z";Promise.all([db.from("ctr_group_notes").select("id",{count:"exact",head:true}).neq("user_id",user.id).gt("created_at",gSeen),db.from("ctr_direct_messages").select("id",{count:"exact",head:true}).eq("recipient_id",user.id).gt("created_at",dSeen)]).then(([g,d])=>{if(seq!==unreadSeq)return;for(const [id,n] of [["groupUnread",g.count||0],["directUnread",d.count||0]]){const e=$(id);if(e){e.textContent=n;e.classList.toggle("hidden",!n)}}}).catch(()=>{})}
 const ADMIN_EMAIL="mahesh.s@hrhnext.com";
@@ -184,16 +184,22 @@ async function renderAgentDashboard(){
 }
 async function loadAdminAuditData(agentId){
  const request=++adminAuditRequest;
- const [sentRows,receivedRows,groupRows,personalRows,followupRows]=await Promise.all([
-  fetchAllRows(()=>db.from("ctr_direct_messages").select("*").eq("sender_id",agentId).order("created_at",{ascending:true}).order("id",{ascending:true})),
-  fetchAllRows(()=>db.from("ctr_direct_messages").select("*").eq("recipient_id",agentId).order("created_at",{ascending:true}).order("id",{ascending:true})),
-  fetchAllRows(()=>db.from("ctr_group_notes").select("*").eq("user_id",agentId).order("created_at",{ascending:false})),
-  fetchAllRows(()=>db.from("ctr_personal_notes").select("*").eq("user_id",agentId).order("created_at",{ascending:false})),
-  fetchAllRows(()=>db.from("ctr_followups").select("*").eq("user_id",agentId).order("callback_at",{ascending:false}))
- ]);
+ adminAuditLoadingAgentId=agentId;
+ const jobs=[
+  ["direct",()=>Promise.all([
+   fetchAllRows(()=>db.from("ctr_direct_messages").select("*").eq("sender_id",agentId).order("created_at",{ascending:true}).order("id",{ascending:true})),
+   fetchAllRows(()=>db.from("ctr_direct_messages").select("*").eq("recipient_id",agentId).order("created_at",{ascending:true}).order("id",{ascending:true}))
+  ]).then(([sent,received])=>[...new Map([...sent,...received].map(m=>[m.id,m])).values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at)))],
+  ["group",()=>fetchAllRows(()=>db.from("ctr_group_notes").select("*").eq("user_id",agentId).order("created_at",{ascending:false}))],
+  ["personal",()=>fetchAllRows(()=>db.from("ctr_personal_notes").select("*").eq("user_id",agentId).order("created_at",{ascending:false}))],
+  ["followups",()=>fetchAllRows(()=>db.from("ctr_followups").select("*").eq("user_id",agentId).order("callback_at",{ascending:false}))]
+ ];
+ const settled=await Promise.all(jobs.map(async([key,run])=>{try{return [key,await run(),null]}catch(error){return [key,[],error?.message||String(error)]}}));
  if(request!==adminAuditRequest)return;
- const directRows=[...new Map([...sentRows,...receivedRows].map(m=>[m.id,m])).values()].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
- adminAuditData={agentId,direct:directRows,group:groupRows,personal:personalRows,followups:followupRows};
+ const data={agentId,errors:{}};
+ for(const [key,rows,error] of settled){data[key]=rows;if(error)data.errors[key]=error}
+ adminAuditData=data;
+ adminAuditLoadingAgentId="";
 }
 function renderAdminChatExplorer(){
  const panel=$("agentChatAudit");if(!panel||!isAdmin())return;
@@ -201,7 +207,7 @@ function renderAdminChatExplorer(){
  const active=team.find(t=>t.user_id===adminAuditAgentId&&String(t.email||"").toLowerCase()!==ADMIN_EMAIL);
  if(!active){panel.innerHTML='<div class="agent-audit-empty">Select an agent card above to inspect their activity.</div>';return}
  const audit=adminAuditData?.agentId===active.user_id?adminAuditData:null;
- if(!audit){panel.innerHTML='<div class="empty-state">Loading '+esc(active.display_name||displayName(active.email))+' activity…</div>';loadAdminAuditData(active.user_id).then(()=>renderAdminChatExplorer()).catch(e=>{panel.innerHTML='<div class="empty-state">Agent records could not be loaded: '+esc(e.message)+'</div>'});return}
+ if(!audit){panel.innerHTML='<div class="empty-state">Loading '+esc(active.display_name||displayName(active.email))+' activity…</div>';if(adminAuditLoadingAgentId!==active.user_id){loadAdminAuditData(active.user_id).then(()=>renderAdminChatExplorer()).catch(e=>{adminAuditLoadingAgentId="";panel.innerHTML='<div class="empty-state">Agent records could not be loaded: '+esc(e.message)+' <button type="button" class="message-action" data-audit-retry>Retry</button></div>'})}return}
  const agentName=active.display_name||displayName(active.email);
  const category=adminAuditCategory;
  const directSent=audit.direct.filter(m=>m.sender_id===active.user_id),directReceived=audit.direct.filter(m=>m.recipient_id===active.user_id),directAll=audit.direct;
@@ -212,6 +218,7 @@ function renderAdminChatExplorer(){
   {id:"followups",title:"Follow-ups",desc:"Callbacks created, completed and still pending",count:audit.followups.length,icon:"◷"}
  ];
  const rows=category==="group"?audit.group:category==="personal"?audit.personal:category==="direct"?directAll:category==="followups"?audit.followups:[];
+ const categoryError=category&&audit.errors?.[category];
  const title=categories.find(x=>x.id===category)?.title||"";
  const q=adminAuditSearch.trim().toLowerCase();const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);const dateOf=x=>new Date(x.created_at||x.callback_at);const filtered=rows.filter(x=>{const sender=team.find(t=>t.user_id===(x.user_id||x.sender_id))||team.find(t=>String(t.email||"").toLowerCase()===String(x.author_email||"").toLowerCase()),recipient=team.find(t=>t.user_id===x.recipient_id);const fields=category==="followups"?[x.customer_name,x.phone,x.details,x.status,sender?.display_name]:category==="direct"?[x.body,sender?.display_name,recipient?.display_name,x.sender_email,x.recipient_email]:[x.body,sender?.display_name,x.author_email];const d=dateOf(x);let dateOK=true;if(adminAuditDatePreset==="today")dateOK=d>=today;else if(adminAuditDatePreset==="yesterday")dateOK=d>=yesterday&&d<today;else if(adminAuditDatePreset==="7days"){const start=new Date(today);start.setDate(start.getDate()-6);dateOK=d>=start}else if(adminAuditDatePreset==="custom"){if(adminAuditFrom&&d<new Date(adminAuditFrom+"T00:00:00"))dateOK=false;if(adminAuditTo&&d>new Date(adminAuditTo+"T23:59:59.999"))dateOK=false}return (!q||fields.filter(Boolean).join(" ").toLowerCase().includes(q))&&dateOK}).sort((a,b)=>{const n=dateOf(a)-dateOf(b);return adminAuditSort==="oldest"?n:-n});
  const renderRow=x=>{
@@ -228,7 +235,7 @@ function renderAdminChatExplorer(){
  const dailyHtml='<section class="agent-daily-panel"><div class="agent-audit-section-title"><div><h4>Daily Activity Breakdown</h4><p>India time (IST) · Messages and follow-up movement by date</p></div></div><div class="agent-daily-table-wrap"><table class="agent-daily-table"><thead><tr><th>Date</th><th>Msgs sent</th><th>Msgs received</th><th>Follow-ups created</th><th>Completed</th><th>Pending due</th><th>Overdue</th></tr></thead><tbody>'+(dailyRows.map(d=>'<tr><td>'+esc(new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(d.day+"T12:00:00+05:30")))+'</td><td>'+d.sent+'</td><td>'+d.received+'</td><td>'+d.created+'</td><td>'+d.completed+'</td><td>'+d.pendingDue+'</td><td>'+d.overdue+'</td></tr>').join("")||'<tr><td colspan="7">No activity recorded yet.</td></tr>')+'</tbody></table></div></section>';
  panel.innerHTML='<div class="agent-audit-head"><div class="agent-audit-identity"><span class="agent-profile-avatar agent-profile-avatar-large">'+directAvatar(agentName,active.user_id)+'</span><div><div class="eyebrow">ADMIN ONLY · AGENT MONITORING</div><h3>'+esc(agentName)+'</h3><p>'+totalActivity+' total activities</p></div></div><button type="button" class="message-action" data-audit-back-agents>← All Agents</button></div>'+
  (category?((category==="direct"||category==="followups")?dailyHtml:""):'<section class="agent-activity-hub"><div class="agent-activity-hub-heading"><div><span class="agent-hub-kicker">WORKSPACE ACTIVITY</span><h4>Explore agent activity</h4><p>Select a category to review its records, history and daily activity.</p></div><span class="agent-hub-count">'+categories.reduce((n,c)=>n+c.count,0)+' records</span></div><div class="agent-activity-cards">'+categories.map(c=>'<button type="button" class="agent-activity-card agent-activity-'+c.id+'" data-audit-category="'+c.id+'"><span class="agent-activity-card-top"><span class="agent-activity-icon">'+c.icon+'</span><span class="agent-activity-open">OPEN <span aria-hidden="true">↗</span></span></span><strong>'+c.title+'</strong><b>'+c.count+'</b><small>'+c.desc+'</small><span class="agent-activity-card-footer">View records <span aria-hidden="true">→</span></span></button>').join("")+'</div></section>')+
- (category?'<section class="agent-records-panel"><div class="agent-audit-section-title"><div><div class="agent-breadcrumb">Agents › '+esc(agentName)+' › '+title+'</div><h4>'+title+' · '+filtered.length+' records</h4></div><button type="button" class="message-action" data-audit-category-back>← Activity</button></div><div class="agent-audit-controls"><input id="agentChatAuditSearch" type="search" value="'+esc(adminAuditSearch)+'" placeholder="Search '+title.toLowerCase()+'…"><select id="agentAuditDatePreset" aria-label="Date range"><option value="all" '+(adminAuditDatePreset==="all"?"selected":"")+' >All dates</option><option value="today" '+(adminAuditDatePreset==="today"?"selected":"")+' >Today</option><option value="yesterday" '+(adminAuditDatePreset==="yesterday"?"selected":"")+' >Yesterday</option><option value="7days" '+(adminAuditDatePreset==="7days"?"selected":"")+' >Last 7 days</option><option value="custom" '+(adminAuditDatePreset==="custom"?"selected":"")+' >Custom</option></select><select id="agentAuditSort" aria-label="Sort records"><option value="newest" '+(adminAuditSort==="newest"?"selected":"")+' >Newest first</option><option value="oldest" '+(adminAuditSort==="oldest"?"selected":"")+' >Oldest first</option></select></div><div class="agent-audit-custom-range" '+(adminAuditDatePreset==="custom"?"":"hidden")+'><label>From <input id="agentAuditFrom" type="date" value="'+esc(adminAuditFrom)+'"></label><label>To <input id="agentAuditTo" type="date" value="'+esc(adminAuditTo)+'"></label></div><div class="agent-record-list">'+(filtered.map(renderRow).join("")||'<div class="empty-state">No '+title.toLowerCase()+' found for this agent.</div>')+'</div></section>':'');
+ (category?'<section class="agent-records-panel">'+(categoryError?'<div class="empty-state">Could not load '+esc(title)+': '+esc(categoryError)+' <button type="button" class="message-action" data-audit-retry>Retry</button></div>':'')+'<div class="agent-audit-section-title"><div><div class="agent-breadcrumb">Agents › '+esc(agentName)+' › '+title+'</div><h4>'+title+' · '+filtered.length+' records</h4></div><button type="button" class="message-action" data-audit-category-back>← Activity</button></div><div class="agent-audit-controls"><input id="agentChatAuditSearch" type="search" value="'+esc(adminAuditSearch)+'" placeholder="Search '+title.toLowerCase()+'…"><select id="agentAuditDatePreset" aria-label="Date range"><option value="all" '+(adminAuditDatePreset==="all"?"selected":"")+' >All dates</option><option value="today" '+(adminAuditDatePreset==="today"?"selected":"")+' >Today</option><option value="yesterday" '+(adminAuditDatePreset==="yesterday"?"selected":"")+' >Yesterday</option><option value="7days" '+(adminAuditDatePreset==="7days"?"selected":"")+' >Last 7 days</option><option value="custom" '+(adminAuditDatePreset==="custom"?"selected":"")+' >Custom</option></select><select id="agentAuditSort" aria-label="Sort records"><option value="newest" '+(adminAuditSort==="newest"?"selected":"")+' >Newest first</option><option value="oldest" '+(adminAuditSort==="oldest"?"selected":"")+' >Oldest first</option></select></div><div class="agent-audit-custom-range" '+(adminAuditDatePreset==="custom"?"":"hidden")+'><label>From <input id="agentAuditFrom" type="date" value="'+esc(adminAuditFrom)+'"></label><label>To <input id="agentAuditTo" type="date" value="'+esc(adminAuditTo)+'"></label></div><div class="agent-record-list">'+(filtered.map(renderRow).join("")||'<div class="empty-state">No '+title.toLowerCase()+' found for this agent.</div>')+'</div></section>':'');
 }
 let globalSearchRequest=0;
 async function globalSearch(query){
@@ -782,7 +789,8 @@ document.querySelectorAll("[data-dm-filter]").forEach(b=>b.addEventListener("cli
  document.addEventListener("click",e=>{
  const t=e.target instanceof Element?e.target:null;if(!t)return;
  const agent=t.closest("[data-audit-agent]");if(agent){adminAuditAgentId=agent.dataset.auditAgent;adminAuditPairKey="";adminAuditCategory="";adminAuditSearch="";adminAuditDate="";adminAuditData=null;$("auditBackButton")?.removeAttribute("hidden");renderAgentDashboard();return}const auditBack=t.closest("[data-audit-back]");if(auditBack){adminAuditAgentId="";adminAuditCategory="";adminAuditData=null;$("auditBackButton")?.setAttribute("hidden","");renderAgentDashboard();return}
- if(t.closest("[data-audit-back-agents]")){adminAuditAgentId="";adminAuditPairKey="";adminAuditCategory="";renderAgentDashboard();return}
+ if(t.closest("[data-audit-retry]")){adminAuditData=null;adminAuditLoadingAgentId="";renderAdminChatExplorer();return}
+ if(t.closest("[data-audit-back-agents]")){adminAuditAgentId="";adminAuditPairKey="";adminAuditCategory="";adminAuditData=null;adminAuditLoadingAgentId="";renderAgentDashboard();return}
  const category=t.closest("[data-audit-category]");if(category){adminAuditCategory=category.dataset.auditCategory;adminAuditSearch="";adminAuditDate="";renderAdminChatExplorer();return}
  if(t.closest("[data-audit-category-back]")){adminAuditCategory="";adminAuditSearch="";adminAuditDate="";renderAdminChatExplorer();return}
  if(t.closest("[data-audit-back-list]")){adminAuditPairKey="";renderAdminChatExplorer();return}
