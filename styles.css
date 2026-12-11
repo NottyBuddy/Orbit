@@ -4346,3 +4346,102 @@ body:not(.theme-light) .followup-form{
 body:not(.theme-light) .progress{background:#343538!important}
 body:not(.theme-light) .progress i{background:var(--accent)!important}
 body:not(.theme-light) ::selection{background:rgba(240,138,138,.3);color:#fff}
+
+
+/* Magnetic Black / Light Red — v2 consistency pass */
+body:not(.theme-light){
+ --bg:#101112!important;
+ --text:#F2EEEE!important;
+ --muted:#A7A0A0!important;
+ --surface:#191A1C!important;
+ --surface-2:#202123!important;
+ --surface-3:#27282B!important;
+ --border:rgba(238,220,220,.13)!important;
+ --accent:#F08A8A!important;
+ --accent-2:#FFAAAA!important;
+ --accent-soft:rgba(240,138,138,.15)!important;
+ --shadow:0 16px 44px rgba(0,0,0,.34)!important;
+ background:#101112!important;
+ color:#F2EEEE!important;
+}
+body:not(.theme-light) .shell,
+body:not(.theme-light) .app-view,
+body:not(.theme-light) .main-area{background:transparent!important;color:#F2EEEE!important}
+body:not(.theme-light) .glass,
+body:not(.theme-light) .topbar,
+body:not(.theme-light) .chat,
+body:not(.theme-light) .right-panel,
+body:not(.theme-light) .auth-card,
+body:not(.theme-light) .notification-panel,
+body:not(.theme-light) .modal,
+body:not(.theme-light) .modal-card,
+body:not(.theme-light) .account-settings-modal,
+body:not(.theme-light) .account-settings-card,
+body:not(.theme-light) .dashboard-card,
+body:not(.theme-light) .stat-card,
+body:not(.theme-light) .metric-card,
+body:not(.theme-light) .agent-card,
+body:not(.theme-light) .followup-item,
+body:not(.theme-light) .followup-form,
+body:not(.theme-light) .dm-list-pane,
+body:not(.theme-light) .dm-thread-pane{
+ background:#191A1C!important;
+ color:#F2EEEE!important;
+ border-color:rgba(238,220,220,.13)!important;
+ box-shadow:0 16px 44px rgba(0,0,0,.28)!important;
+}
+body:not(.theme-light) .topbar{background:rgba(25,26,28,.97)!important}
+body:not(.theme-light) .primary,
+body:not(.theme-light) .send-btn,
+body:not(.theme-light) .dm-send-btn,
+body:not(.theme-light) button.primary{
+ background:#F08A8A!important;
+ color:#26191A!important;
+ border-color:#F08A8A!important;
+}
+body:not(.theme-light) .top-nav-btn.active,
+body:not(.theme-light) .dm-filter.active,
+body:not(.theme-light) .followup-status-filters .dm-filter.active,
+body:not(.theme-light) .dm-conversation.selected{
+ background:rgba(240,138,138,.16)!important;
+ color:#FFAAAA!important;
+ border-color:rgba(240,138,138,.34)!important;
+}
+body:not(.theme-light) input,
+body:not(.theme-light) textarea,
+body:not(.theme-light) select,
+body:not(.theme-light) .dm-composer,
+body:not(.theme-light) .composer{
+ background:#202123!important;
+ color:#F2EEEE!important;
+ border-color:rgba(238,220,220,.16)!important;
+}
+body:not(.theme-light) .dm-message.mine,
+body:not(.theme-light) .note.mine{
+ background:rgba(240,138,138,.16)!important;
+ border-color:rgba(240,138,138,.3)!important;
+ color:#FFEDED!important;
+}
+body:not(.theme-light) .dm-message:not(.mine),
+body:not(.theme-light) .note:not(.mine),
+body:not(.theme-light) .date-separator,
+body:not(.theme-light) .tag{
+ background:#252629!important;
+ color:#E8E1E1!important;
+ border-color:rgba(238,220,220,.13)!important;
+}
+body:not(.theme-light) h1,
+body:not(.theme-light) h2,
+body:not(.theme-light) h3,
+body:not(.theme-light) h4,
+body:not(.theme-light) p,
+body:not(.theme-light) label,
+body:not(.theme-light) .brand-name{color:#F2EEEE}
+body:not(.theme-light) .muted,
+body:not(.theme-light) small,
+body:not(.theme-light) .note-meta,
+body:not(.theme-light) .dm-message-meta{color:#A7A0A0}
+body:not(.theme-light) .eyebrow,
+body:not(.theme-light) .text-btn{color:#F08A8A}
+body:not(.theme-light) .progress{background:#343538!important}
+body:not(.theme-light) .progress i{background:#F08A8A!important}
