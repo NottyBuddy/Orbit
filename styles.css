@@ -3474,3 +3474,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #directView:not(.has-active-chat) .dm-empty-thread strong{font-size:15px!important;color:var(--text)!important}
 #directView:not(.has-active-chat) .dm-empty-thread span{font-size:11px!important;line-height:1.6!important}
 @media(max-width:760px){#directView .dm-list-pane,#directView .dm-thread-pane{background:var(--surface)!important}#directView .dm-conversation{min-height:72px!important;padding:10px 13px!important}}
+
+
+/* Direct composer starts at one line and grows only with typed content */
+#directView .dm-composer textarea{box-sizing:border-box!important;min-height:0!important;height:auto;max-height:calc(1.45em * 6 + 22px)!important;padding:10px 13px!important;line-height:1.45!important;overflow-y:hidden;resize:none!important;align-self:flex-end!important}
+#directView .dm-composer{align-items:flex-end!important}
+#directView .dm-sent-tick{display:inline-block;margin-left:4px;color:#36a7ff;font-size:14px;font-weight:800;line-height:1;vertical-align:baseline}
+@media(max-width:760px){#directView .dm-composer textarea{min-height:0!important;max-height:calc(1.45em * 6 + 22px)!important;padding:10px 12px!important}}
