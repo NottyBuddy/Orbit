@@ -3445,3 +3445,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(max-width:760px){
   #directView .dm-composer textarea{min-height:184px!important;height:184px}
 }
+
+
+/* In-conversation message search */
+.dm-thread-search{width:min(220px,32vw);min-width:130px;height:34px;padding:0 11px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:9px;background:var(--surface-2,rgba(255,255,255,.06));color:inherit;font:inherit;font-size:12px;outline:none}
+.dm-thread-search:focus{border-color:var(--accent,#8e7cff);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#8e7cff) 18%,transparent)}
+.dm-message[hidden]{display:none!important}
+@media(max-width:760px){.dm-thread-search{width:min(150px,34vw);min-width:105px}}
