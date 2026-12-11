@@ -4763,3 +4763,28 @@ button{transition:color .18s ease,background .18s ease,transform .18s ease}
 
 /* The login layout must still respect the global hidden state after authentication. */
 .orbit-login.hidden{display:none!important}
+
+/* ORBIT STATE + LOGIN LAYOUT HARDENING */
+body .hidden{display:none!important}
+#authView.hidden,.orbit-login.hidden{display:none!important}
+#appView.hidden,.app-view.hidden{display:none!important}
+.app-view .notes-view.hidden{display:none!important}
+.orbit-login,.orbit-login *{box-sizing:border-box}
+.orbit-login{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);overflow:hidden}
+.orbit-login>.login-showcase,.orbit-login>.login-form-side{min-width:0;max-width:100%}
+.orbit-login .login-showcase{padding-inline:clamp(26px,4.6vw,72px)}
+.orbit-login .login-story{width:100%;max-width:650px;min-width:0}
+.orbit-login .login-story h1{max-width:100%;font-size:clamp(44px,5.45vw,78px);overflow-wrap:normal}
+.orbit-login .login-form-side{padding-inline:clamp(26px,4.5vw,70px)}
+.orbit-login .login-form-wrap,.orbit-login .login-copyright{width:min(100%,410px);min-width:0}
+@media(max-width:900px) and (min-width:681px){
+ .orbit-login{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+ .orbit-login .login-showcase,.orbit-login .login-form-side{padding-inline:clamp(22px,3.2vw,34px)}
+ .orbit-login .login-story h1{font-size:clamp(42px,5.2vw,58px);letter-spacing:-.065em}
+ .orbit-login .login-feature-list{gap:15px;margin-top:28px}
+}
+@media(max-width:680px){
+ .orbit-login{width:100%;min-height:100svh;overflow-x:hidden;overflow-y:visible}
+ .orbit-login .login-showcase,.orbit-login .login-form-side{width:100%;max-width:100%;padding-inline:22px}
+ .orbit-login .login-story h1{font-size:clamp(42px,11.5vw,58px)}
+}
