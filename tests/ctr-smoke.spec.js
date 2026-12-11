@@ -170,6 +170,44 @@ test("CTR layout fits desktop and mobile viewports without horizontal overflow",
   }
 });
 
+test("Login layout stays inside the viewport and keeps the workspace hidden at common sizes", async ({ page }) => {
+  await page.goto("./");
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1366, height: 768 },
+    { width: 1024, height: 768 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 360, height: 800 }
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(page.locator("#authView")).toBeVisible();
+    await expect(page.locator("#appView")).toBeHidden();
+    const layout = await page.evaluate(() => {
+      const rect = selector => {
+        const r = document.querySelector(selector).getBoundingClientRect();
+        return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width };
+      };
+      return {
+        viewportWidth: document.documentElement.clientWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        auth: rect("#authView"),
+        showcase: rect(".login-showcase"),
+        heading: rect(".login-story h1"),
+        formSide: rect(".login-form-side"),
+        form: rect(".login-form-wrap")
+      };
+    });
+    expect(layout.documentWidth, "Document horizontal overflow at " + viewport.width).toBeLessThanOrEqual(layout.viewportWidth + 1);
+    expect(layout.auth.left, "Login panel begins off-screen at " + viewport.width).toBeGreaterThanOrEqual(-1);
+    expect(layout.auth.right, "Login panel extends off-screen at " + viewport.width).toBeLessThanOrEqual(layout.viewportWidth + 1);
+    expect(layout.heading.left, "Login headline is clipped on the left at " + viewport.width).toBeGreaterThanOrEqual(layout.showcase.left - 1);
+    expect(layout.heading.right, "Login headline exceeds its column at " + viewport.width).toBeLessThanOrEqual(layout.showcase.right + 1);
+    expect(layout.form.left, "Login form exceeds its column on the left at " + viewport.width).toBeGreaterThanOrEqual(layout.formSide.left - 1);
+    expect(layout.form.right, "Login form exceeds its column on the right at " + viewport.width).toBeLessThanOrEqual(layout.formSide.right + 1);
+  }
+});
+
 test("Light Theme wallpaper is rendered behind the app surfaces", async ({ page, request }) => {
   await page.goto("./");
   const assetUrl = new URL("./Light.png?rev=20261125e", "https://nottybuddy.github.io/Orbit/").toString();
