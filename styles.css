@@ -4846,3 +4846,50 @@ body .hidden{display:none!important}
 #dashboardView.admin-agent-page .console-overview .dashboard-total-grid>div strong{font-feature-settings:"tnum"!important}
 #dashboardView.admin-agent-page .console-overview .dashboard-total-grid>div span{max-width:145px!important}
 @media(max-width:600px){#dashboardView.admin-agent-page .console-directory-tools{width:100%!important;justify-content:space-between!important}#dashboardView.admin-agent-page .console-agent-search{width:min(230px,65vw)!important}#dashboardView.admin-agent-page .console-section-heading{flex-wrap:wrap!important}}
+
+
+/* Agent monitoring — compact operational snapshot and consistent iconography */
+#dashboardView.admin-agent-page #agentChatAudit .agent-snapshot{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:0!important;margin:18px 0 22px!important;
+ border-top:1px solid var(--console-line)!important;
+ border-bottom:1px solid var(--console-line)!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ gap:7px!important;min-width:0!important;padding:14px 15px!important;
+ border-left:1px solid var(--console-line)!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div:first-child{border-left:0!important;padding-left:2px!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-snapshot span{
+ color:var(--muted)!important;font-size:10px!important;font-weight:600!important;line-height:1.35!important
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-snapshot strong{
+ color:var(--text)!important;font-size:23px!important;line-height:1!important;
+ font-weight:750!important;letter-spacing:-.04em!important;font-variant-numeric:tabular-nums!important
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-activity-card .agent-activity-icon{
+ display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+ border-radius:10px!important;background:color-mix(in srgb,var(--agent-card-accent,var(--accent)) 12%,transparent)!important;
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-activity-card .agent-activity-icon svg{
+ width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+#dashboardView.admin-agent-page #agentChatAudit .agent-activity-card>strong{letter-spacing:-.02em!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-record-row{padding:17px 2px!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-record-meta{align-items:center!important;flex-wrap:wrap!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-record-meta time{white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-record-row p{max-width:100%!important}
+#dashboardView.admin-agent-page #agentChatAudit .agent-audit-controls{margin:15px 0 12px!important}
+@media(max-width:900px){
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div:nth-child(4){border-left:0!important}
+}
+@media(max-width:560px){
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div{padding:11px 10px!important}
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div:nth-child(odd){border-left:0!important}
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot>div:first-child{padding-left:10px!important}
+ #dashboardView.admin-agent-page #agentChatAudit .agent-snapshot strong{font-size:20px!important}
+}
