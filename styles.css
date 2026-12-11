@@ -3550,3 +3550,220 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #directView .dm-send-btn:hover{transform:translateY(-1px)!important;filter:brightness(1.06)!important}
 #directView .dm-empty-thread{opacity:.94!important}
 @media(max-width:760px){#directView.direct-inbox-view:not(.hidden){border-radius:14px!important;box-shadow:none!important}#directView .dm-list-tools{padding:12px!important}#directView .dm-thread-header{min-height:60px!important;padding:9px 12px!important}#directView .dm-thread-messages{padding:16px 11px!important;gap:9px!important}#directView .dm-message{max-width:90%!important;padding:10px 12px!important}#directView .dm-compose-wrap{padding:10px!important}#directView .dm-message-actions{gap:3px!important}}
+
+
+ 
+/* Orbit Console — clean workspace, consistent icon language and calmer hierarchy */
+#dashboardView.admin-agent-page:not(.hidden){
+  gap:20px!important;
+  padding:clamp(14px,2.2vw,30px)!important;
+  background:transparent!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-heading{
+  position:relative!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;margin:0!important;padding:4px 2px 18px!important;
+  border:0!important;border-bottom:1px solid var(--border)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:var(--accent)!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.16em!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-eyebrow:before{
+  content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
+#dashboardView.admin-agent-page .dashboard-console-heading h2{
+  margin:10px 0 5px!important;font-size:clamp(24px,2.6vw,32px)!important;
+  font-weight:780!important;letter-spacing:-.045em!important;line-height:1.08!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-heading p{
+  margin:0!important;color:var(--muted)!important;font-size:12px!important;line-height:1.6!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-heading #auditBackButton{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  min-height:38px!important;padding:8px 13px!important;border:1px solid var(--border)!important;
+  border-radius:10px!important;background:var(--surface)!important;color:var(--text)!important;
+  font-size:11px!important;font-weight:700!important;box-shadow:none!important;
+}
+#dashboardView.admin-agent-page .dashboard-console-heading #auditBackButton:hover{
+  border-color:var(--accent)!important;background:var(--accent-soft)!important;
+}
+#dashboardView.admin-agent-page .dashboard-filters{
+  display:flex!important;align-items:end!important;gap:12px!important;flex-wrap:wrap!important;
+  padding:0 0 15px!important;border:0!important;border-bottom:1px solid var(--border)!important;
+  border-radius:0!important;background:transparent!important;
+}
+#dashboardView.admin-agent-page .dashboard-filters label{
+  display:grid!important;gap:6px!important;color:var(--muted)!important;
+  font-size:10px!important;font-weight:700!important;
+}
+#dashboardView.admin-agent-page .dashboard-filters input{
+  min-height:37px!important;padding:7px 11px!important;border:1px solid var(--border)!important;
+  border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;
+}
+#dashboardView.admin-agent-page #agentDashboard{
+  display:flex!important;flex-direction:column!important;gap:18px!important;
+  min-width:0!important;padding:0!important;
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:10px!important;margin:0!important;
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  justify-content:space-between!important;gap:16px!important;min-height:104px!important;
+  padding:15px 16px!important;border:1px solid var(--border)!important;
+  border-radius:13px!important;background:var(--surface)!important;
+  box-shadow:none!important;overflow:hidden!important;
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:after{
+  display:none!important;
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:before{
+  content:"";display:block;width:30px;height:30px;flex:0 0 30px;
+  border-radius:9px;background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:nth-child(1):before{content:"▦";display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:700}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:nth-child(2):before{content:"▤";display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:700}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:nth-child(3):before{content:"↗";display:grid;place-items:center;color:var(--accent);font-size:18px;font-weight:800}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:nth-child(4):before{content:"◷";display:grid;place-items:center;color:var(--accent);font-size:18px;font-weight:700}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div:nth-child(5):before{content:"✓";display:grid;place-items:center;color:var(--accent);font-size:17px;font-weight:800}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid strong{
+  font-size:clamp(23px,2.2vw,29px)!important;line-height:1!important;
+  font-weight:780!important;letter-spacing:-.045em!important;font-variant-numeric:tabular-nums!important;
+}
+#dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid span{
+  color:var(--muted)!important;font-size:10px!important;font-weight:650!important;line-height:1.35!important;
+}
+#dashboardView.admin-agent-page .agent-cards-heading{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:3px 0 0!important;color:var(--text)!important;font-size:14px!important;
+  font-weight:760!important;letter-spacing:-.02em!important;
+}
+#dashboardView.admin-agent-page .agent-cards-heading:before{
+  content:"";width:3px;height:16px;border-radius:4px;background:var(--accent);
+}
+#dashboardView.admin-agent-page .agent-dashboard{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))!important;
+  gap:12px!important;width:100%!important;padding:0!important;
+}
+#dashboardView.admin-agent-page .agent-card{
+  display:flex!important;flex-direction:column!important;gap:15px!important;
+  min-width:0!important;padding:16px!important;border:1px solid var(--border)!important;
+  border-radius:14px!important;background:var(--surface)!important;
+  box-shadow:none!important;transform:none!important;text-align:left!important;
+  transition:border-color .16s ease,background .16s ease!important;
+}
+#dashboardView.admin-agent-page .agent-card:hover{
+  transform:translateY(-2px)!important;border-color:color-mix(in srgb,var(--accent) 55%,var(--border))!important;
+  background:var(--surface-2)!important;box-shadow:0 8px 22px rgba(0,0,0,.055)!important;
+}
+#dashboardView.admin-agent-page .agent-card:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--accent) 30%,transparent)!important;outline-offset:2px!important;
+}
+#dashboardView.admin-agent-page .agent-card-head{
+  display:flex!important;align-items:center!important;gap:11px!important;min-width:0!important;
+}
+#dashboardView.admin-agent-page .agent-profile-avatar{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+#dashboardView.admin-agent-page .agent-profile-name{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+#dashboardView.admin-agent-page .agent-profile-name strong{
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  color:var(--text)!important;font-size:12px!important;font-weight:760!important;line-height:1.35!important;
+}
+#dashboardView.admin-agent-page .agent-profile-name small{color:var(--muted)!important;font-size:10px!important}
+#dashboardView.admin-agent-page .agent-card-label{
+  flex:0 0 auto!important;padding:6px 8px!important;border:1px solid var(--border)!important;
+  border-radius:8px!important;background:transparent!important;color:var(--muted)!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.04em!important;
+}
+#dashboardView.admin-agent-page .agent-metrics{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;margin:0!important;
+}
+#dashboardView.admin-agent-page .agent-metrics>div{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:5px!important;min-width:0!important;min-height:58px!important;
+  padding:9px!important;border:0!important;border-radius:9px!important;
+  background:var(--surface-2)!important;
+}
+#dashboardView.admin-agent-page .agent-metrics strong{
+  color:var(--text)!important;font-size:18px!important;font-weight:760!important;
+  letter-spacing:-.035em!important;font-variant-numeric:tabular-nums!important;
+}
+#dashboardView.admin-agent-page .agent-metrics span{
+  color:var(--muted)!important;font-size:9px!important;font-weight:650!important;
+  line-height:1.3!important;overflow-wrap:anywhere!important;
+}
+#dashboardView.admin-agent-page .agent-metric-error{color:#c65a54!important;font-size:10px!important}
+#dashboardView.admin-agent-page #adminSecurityPanel{
+  margin:4px 0 0!important;padding:18px!important;border:1px solid var(--border)!important;
+  border-radius:15px!important;background:var(--surface)!important;box-shadow:none!important;
+}
+#dashboardView.admin-agent-page .admin-security-heading h3{
+  margin:7px 0 4px!important;font-size:16px!important;font-weight:760!important;letter-spacing:-.025em!important;
+}
+#dashboardView.admin-agent-page .admin-security-heading p{margin:0!important;color:var(--muted)!important;font-size:11px!important}
+#dashboardView.admin-agent-page .admin-security-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;margin-top:15px!important;
+}
+#dashboardView.admin-agent-page .admin-security-grid article{
+  min-width:0!important;min-height:125px!important;padding:13px!important;
+  border:1px solid var(--border)!important;border-radius:11px!important;
+  background:var(--surface-2)!important;box-shadow:none!important;
+}
+#dashboardView.admin-agent-page .admin-security-grid article strong{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  color:var(--text)!important;font-size:11px!important;font-weight:750!important;
+}
+#dashboardView.admin-agent-page .admin-security-grid article strong:before{
+  content:"";width:25px;height:25px;flex:0 0 25px;border-radius:8px;
+  background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+#dashboardView.admin-agent-page .admin-security-grid article:nth-child(1) strong:before{content:"♙";display:grid;place-items:center;color:var(--accent)}
+#dashboardView.admin-agent-page .admin-security-grid article:nth-child(2) strong:before{content:"◉";display:grid;place-items:center;color:var(--accent)}
+#dashboardView.admin-agent-page .admin-security-grid article:nth-child(3) strong:before{content:"≋";display:grid;place-items:center;color:var(--accent)}
+#dashboardView.admin-agent-page .admin-security-grid article:nth-child(4) strong:before{content:"↓";display:grid;place-items:center;color:var(--accent);font-weight:800}
+#dashboardView.admin-agent-page .admin-security-grid article span{color:var(--muted)!important;font-size:10px!important;line-height:1.55!important}
+#dashboardView.admin-agent-page #roleManagementPanel{margin-top:18px!important;padding-top:17px!important;border-top:1px solid var(--border)!important}
+#dashboardView.admin-agent-page .member-create-form{gap:9px!important;margin:13px 0!important}
+#dashboardView.admin-agent-page .member-create-form input,
+#dashboardView.admin-agent-page .member-create-form select{
+  min-height:39px!important;padding:8px 11px!important;border:1px solid var(--border)!important;
+  border-radius:9px!important;background:var(--surface-2)!important;color:var(--text)!important;
+}
+#dashboardView.admin-agent-page .role-management-list{border-top:1px solid var(--border)!important}
+#dashboardView.admin-agent-page .role-management-row{padding:12px 9px!important}
+@media(max-width:1050px){
+  #dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #dashboardView.admin-agent-page .admin-security-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  #dashboardView.admin-agent-page:not(.hidden){gap:15px!important;padding:12px!important}
+  #dashboardView.admin-agent-page .dashboard-console-heading{align-items:flex-start!important;padding:2px 0 14px!important}
+  #dashboardView.admin-agent-page .dashboard-console-heading h2{font-size:23px!important}
+  #dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #dashboardView.admin-agent-page #agentDashboard>.dashboard-total-grid>div{min-height:94px!important;padding:12px!important}
+  #dashboardView.admin-agent-page .agent-dashboard{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  #dashboardView.admin-agent-page .agent-card{padding:13px!important}
+  #dashboardView.admin-agent-page .admin-security-grid{grid-template-columns:1fr!important}
+  #dashboardView.admin-agent-page .admin-security-grid article{min-height:0!important}
+  #dashboardView.admin-agent-page .member-create-form{grid-template-columns:1fr 1fr!important}
+  #dashboardView.admin-agent-page .member-create-form button{grid-column:1/-1}
+}
+@media(max-width:430px){
+  #dashboardView.admin-agent-page .dashboard-console-heading{flex-direction:column!important;align-items:stretch!important}
+  #dashboardView.admin-agent-page .dashboard-console-heading #auditBackButton{align-self:flex-start!important}
+  #dashboardView.admin-agent-page .agent-metrics{gap:5px!important}
+  #dashboardView.admin-agent-page .agent-metrics>div{padding:8px 6px!important}
+  #dashboardView.admin-agent-page .agent-metrics span{font-size:8px!important}
+  #dashboardView.admin-agent-page .member-create-form{grid-template-columns:1fr!important}
+  #dashboardView.admin-agent-page .member-create-form button{grid-column:auto}
+}
