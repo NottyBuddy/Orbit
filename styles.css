@@ -3995,3 +3995,72 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   #dashboardView.admin-agent-page .agent-activity-hub-heading,
   #dashboardView.admin-agent-page .agent-audit-section-title{align-items:flex-start!important}
 }
+
+
+/* Follow-ups workspace — cohesive queue, clear hierarchy and compact controls */
+#followupsView{width:100%;max-width:1480px;margin:0 auto;padding:clamp(8px,1.4vw,20px)!important}
+#followupsView .followup-queue-panel{padding:clamp(16px,2vw,26px)!important;border:1px solid var(--border)!important;border-radius:20px!important;background:color-mix(in srgb,var(--surface) 94%,transparent)!important;box-shadow:var(--shadow)!important}
+#followupsView .followup-toolbar{padding:2px 0 18px;border-bottom:1px solid var(--border);gap:16px}
+#followupsView .followup-heading{gap:12px}
+#followupsView .followup-heading h3{font:800 clamp(20px,2vw,25px)/1.2 "Manrope",sans-serif;letter-spacing:-.035em}
+#followupsView .followup-heading:after{content:"Manage callbacks, priorities and customer touchpoints";display:block;flex-basis:100%;margin:0 0 0 1px;color:var(--muted);font-size:12px;font-weight:400;order:3}
+#followupsView .followup-heading{flex-wrap:wrap}
+#followupsView .followup-heading h3{order:1}
+#followupsView .followup-heading .unread-badge{order:2}
+#followupsView .followup-create-btn{min-height:40px!important;padding:0 16px!important;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border))!important;border-radius:12px!important;background:var(--accent-soft)!important;color:var(--accent-2)!important;font-size:12px!important;font-weight:700!important}
+#followupsView .followup-create-btn:hover{filter:brightness(1.12)}
+#followupsView .followup-form:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px;margin:16px 0;border:1px solid var(--border);border-radius:15px;background:var(--surface-2)}
+#followupsView .followup-form input,#followupsView .followup-form select{width:100%;min-width:0;min-height:42px;margin:0;padding:10px 12px;border:1px solid var(--border)!important;border-radius:10px;background:var(--surface-3)!important;color:var(--text);font:inherit;font-size:12px}
+#followupsView .followup-form input:focus,#followupsView .followup-form select:focus,#followupsView .followup-controls input:focus,#followupsView .followup-controls select:focus{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:1px}
+#followupsView .followup-form button{min-height:42px!important;border-radius:10px!important;background:var(--accent)!important;color:#17131f!important;font-size:12px!important;font-weight:800!important}
+#followupsView .followup-controls{grid-template-columns:auto minmax(200px,1fr) minmax(135px,170px) minmax(135px,165px);gap:9px;margin:14px 0 12px;padding:0;border:0}
+#followupsView .followup-status-filters{padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);gap:3px}
+#followupsView .followup-status-filters .dm-filter{min-height:32px!important;padding:0 12px!important;border-radius:8px!important;color:var(--muted)!important;font-size:11px!important;font-weight:650!important}
+#followupsView .followup-status-filters .dm-filter.active{background:var(--accent-soft)!important;color:var(--accent-2)!important}
+#followupsView .followup-controls input[type=search],#followupsView .followup-controls select{min-height:40px;max-width:none;width:100%;padding:8px 12px;border:1px solid var(--border)!important;border-radius:11px;background:var(--surface-2)!important;color:var(--text);font:inherit;font-size:11px}
+#followupsView .followup-custom-dates{grid-column:1/-1;justify-content:flex-end;gap:10px}
+#followupsView .followup-custom-dates label{font-size:11px}
+#followupsView .followup-list{gap:9px;margin-top:8px}
+#followupsView .followup-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 17px;border:1px solid var(--border)!important;border-radius:14px;background:var(--surface-2)!important;box-shadow:none!important;transition:border-color .18s ease,background .18s ease}
+#followupsView .followup-item:hover{background:var(--surface-3)!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--border))!important;transform:none!important}
+#followupsView .followup-item.is-overdue{border-left:3px solid var(--danger)!important;padding-left:15px}
+#followupsView .followup-info{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:5px}
+#followupsView .followup-info>strong{font-size:14px;font-weight:750;letter-spacing:-.01em}
+#followupsView .followup-info>span{font-size:11px;color:var(--muted)!important}
+#followupsView .followup-info>time{font-size:11px}
+#followupsView .followup-info>p{font-size:12px;line-height:1.55}
+#followupsView .followup-info>.followup-status{font-size:10px;font-weight:650;letter-spacing:.025em}
+#followupsView .followup-meta{font-size:10px}
+#followupsView .followup-actions{justify-content:flex-end;gap:6px;max-width:390px}
+#followupsView .followup-actions button{min-height:32px!important;padding:0 10px!important;border:1px solid var(--border)!important;border-radius:9px!important;background:var(--surface-3)!important;color:var(--muted)!important;font-size:10px!important}
+#followupsView .followup-actions button[data-follow-done]{border-color:color-mix(in srgb,var(--success) 40%,var(--border))!important;color:var(--success)!important}
+#followupsView .followup-actions button:hover{background:var(--accent-soft)!important;color:var(--accent-2)!important}
+#followupsView .followup-overdue-summary{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid color-mix(in srgb,var(--danger) 25%,transparent);border-radius:11px;background:color-mix(in srgb,var(--danger) 9%,transparent);font-size:11px}
+#followupsView .followup-history-panel{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2)!important}
+#followupsView .followup-history-head{padding-bottom:10px;border-bottom:1px solid var(--border);font-size:13px}
+#followupsView .followup-history-row{grid-template-columns:minmax(120px,.6fr) minmax(180px,1fr);padding:12px 0}
+#followupsView .followup-history-row strong{font-size:11px}
+#followupsView .followup-history-row span,#followupsView .followup-history-row small{font-size:10px}
+#followupsView .empty-state{padding:32px 16px;border:1px dashed var(--border);border-radius:13px;text-align:center;color:var(--muted)!important}
+@media(max-width:900px){
+ #followupsView .followup-controls{grid-template-columns:1fr 1fr}
+ #followupsView .followup-controls input[type=search]{grid-column:1/-1}
+ #followupsView .followup-status-filters{grid-column:1/-1}
+ #followupsView .followup-item{grid-template-columns:1fr;gap:12px}
+ #followupsView .followup-actions{max-width:none;justify-content:flex-start}
+}
+@media(max-width:560px){
+ #followupsView{padding:6px!important}
+ #followupsView .followup-queue-panel{padding:13px!important;border-radius:15px!important}
+ #followupsView .followup-toolbar{align-items:flex-start}
+ #followupsView .followup-create-btn{width:100%}
+ #followupsView .followup-form:not(.hidden){grid-template-columns:1fr;padding:12px}
+ #followupsView .followup-controls{grid-template-columns:1fr}
+ #followupsView .followup-controls input[type=search]{grid-column:auto}
+ #followupsView .followup-custom-dates{display:grid;grid-template-columns:1fr 1fr}
+ #followupsView .followup-info{grid-template-columns:minmax(0,1fr)}
+ #followupsView .followup-info>strong,#followupsView .followup-info>span{grid-column:1;text-align:left}
+ #followupsView .followup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #followupsView .followup-actions button{width:100%}
+ #followupsView .followup-history-row{grid-template-columns:1fr}
+}
