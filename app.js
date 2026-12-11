@@ -796,7 +796,7 @@ $("directForm").onsubmit=async e=>{
   }
   const {error}=await db.from("ctr_direct_messages").insert({sender_id:user.id,recipient_id:recipient,sender_email:user.email,body,attachment_path:attachmentPath,attachment_name:image?.name||null,attachment_type:image?.type||null,attachment_size:image?.size||null});
   if(error){if(attachmentPath)await db.storage.from("orbit-dm-images").remove([attachmentPath]);status("Message could not be sent: "+error.message);return}
-  $("directInput").value="";pendingDmImage=null;if(pendingDmImageUrl)URL.revokeObjectURL(pendingDmImageUrl);pendingDmImageUrl=null;$("dmImageInput").value="";$("dmImagePreview").classList.add("hidden");$("dmImagePreview").innerHTML="";
+  $("directInput").value="";autoGrowDirectInput();pendingDmImage=null;if(pendingDmImageUrl)URL.revokeObjectURL(pendingDmImageUrl);pendingDmImageUrl=null;$("dmImageInput").value="";$("dmImagePreview").classList.add("hidden");$("dmImagePreview").innerHTML="";
   selectedDirectRecipient=String(recipient);
   selectedDirectKey=directPairKey(user.id,recipient);
   $("directRecipient").value=recipient;
@@ -883,6 +883,10 @@ if(rid&&emoji){target.disabled=true;const {error}=await db.rpc("ctr_toggle_group
 if(g){const note=group.find(x=>x.id===g);if(!note||(!isSuperAdmin()&&note.user_id!==user.id))return;if(!confirm("Permanently delete this group message?"))return;const {error}=await db.from("ctr_group_notes").delete().eq("id",g);if(error)status("Delete failed: "+error.message);else{await loadGroupPage(true);renderGroup();status("Group message deleted.")}}if(p){const note=personal.find(x=>x.id===p);if(!note||(!isSuperAdmin()&&note.user_id!==user.id))return;if(!confirm("Permanently delete this personal note?"))return;const {error}=await db.from("ctr_personal_notes").delete().eq("id",p);if(error)status("Delete failed: "+error.message);else{await loadPersonalPage(true);renderPersonal();status("Personal note deleted.")}}if(d){const msg=direct.find(x=>String(x.id)===String(d));if(!msg||(!isSuperAdmin()&&msg.sender_id!==user.id))return;if(!confirm("Permanently delete this direct message?"))return;target.disabled=true;const {error}=await db.from("ctr_direct_messages").delete().eq("id",d).eq("sender_id",msg.sender_id);target.disabled=false;if(error)status("Direct message delete failed: "+error.message);else{try{await loadDirect();renderDirect();status("Direct message deleted.")}catch(refreshError){status("Message deleted, but chat refresh failed: "+refreshError.message)}}}});
 $("signOut").onclick=async()=>{if(channel)await db.removeChannel(channel);if(presenceChannel)await db.removeChannel(presenceChannel);await db.auth.signOut({scope:"local"})};
 connectAuth().catch(err=>{console.error("CTR startup failed",err);status("App startup failed: "+(err?.message||"Please refresh the page."),true)});
+function autoGrowDirectInput(){const input=$("directInput");if(!input)return;input.style.height="auto";const style=getComputedStyle(input);const line=parseFloat(style.lineHeight)||22;const padding=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);const min=Math.max(8*line+padding,window.matchMedia("(max-width:760px)").matches?184:208);input.style.height=Math.max(min,input.scrollHeight)+"px"}
+$("directInput")?.addEventListener("input",autoGrowDirectInput);
+$("directInput")?.addEventListener("change",autoGrowDirectInput);
+window.addEventListener("resize",autoGrowDirectInput);
 function syncVisualViewport(){const height=window.visualViewport?.height||window.innerHeight;document.documentElement.style.setProperty("--app-viewport-height",height+"px")}
 syncVisualViewport();window.addEventListener("resize",syncVisualViewport);window.visualViewport?.addEventListener("resize",syncVisualViewport);
 ["noteInput","personalInput","directInput"].forEach(id=>$(id)?.addEventListener("focus",()=>setTimeout(syncVisualViewport,180)));
