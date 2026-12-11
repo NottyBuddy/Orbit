@@ -26,7 +26,7 @@ function setTheme(theme){
 async function loadGroupPage(reset=false){if(reset){groupOffset=0;group=[]}const {data,error}=await db.from("ctr_group_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(groupOffset,groupOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];groupOffset+=page.length;groupHasMore=page.length===PAGE_SIZE;const mapped=page.map(n=>({...n,chat_color:n.chat_color||"#8E7CFF"})).reverse();group=reset?mapped:[...mapped,...group];return page.length}
 async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal=[]}const {data,error}=await db.from("ctr_personal_notes").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(personalOffset,personalOffset+PAGE_SIZE-1);if(error)throw error;const page=data||[];personalOffset+=page.length;personalHasMore=page.length===PAGE_SIZE;personal=reset?page:[...personal,...page];return page.length}
 
-let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
+let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),typingUserIds=new Set(),dmTypingTimeout=null,avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
 let groupFilter="",dateFilter="",personalFilter="",directFilter="",dmMessageSearch="",followupSearchFilter="",followupStatusFilter="all",followupDatePreset="all",followupSortOrder="oldest";
 let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;let dmStars=new Set(),dmReactions=[],dmPinnedPeers=new Set(),dmReplyTargetId=null,dmReceiptSchemaReady=false,dmUnreadDividerId=null;
 let adminAuditAgentId="",adminAuditPairKey="",adminAuditSearch="",adminAuditDate="",adminAuditCategory="";
@@ -323,7 +323,7 @@ function openDirectConversation(id){
  selectedDirectKey=directPairKey(user.id,person.user_id);
  $("directRecipient").value=selectedDirectRecipient;
  $("directRecipient").value=person.user_id;
- $("directInput").value="";restoreDirectDraft();
+ stopDmTyping();$("directInput").value="";restoreDirectDraft();
  directFilter="";
  directInboxFilter="all";
  $("directSearch").value="";
@@ -387,7 +387,7 @@ function renderDirect(){
   selectedDirectKey=active.key;
   $("directRecipient").value=active.otherId;
   $("dmNewRecipient").value="";
-  $("dmThreadHeader").innerHTML=`<span class="dm-avatar dm-avatar-large">${directAvatar(active.name,active.otherId)}</span><div><strong>${esc(active.name)}</strong><small><span class="dm-presence-status ${onlineUserIds.has(active.otherId)?"online":"offline"}">${onlineUserIds.has(active.otherId)?"Online":"Offline"}</span> · Private conversation</small></div><div class="dm-thread-actions"><button type="button" class="dm-icon-btn" data-dm-header-search title="Search messages" aria-label="Search messages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><input id="dmThreadSearch" class="dm-thread-search hidden" type="search" placeholder="Find in this chat…" aria-label="Find messages in this chat" value="${esc(dmMessageSearch)}">${admin?'<span class="dm-admin-tag">ADMIN VIEW</span>':""}</div>`;
+  $("dmThreadHeader").innerHTML=`<span class="dm-avatar dm-avatar-large">${directAvatar(active.name,active.otherId)}</span><div><strong>${esc(active.name)}</strong><small><span class="dm-presence-status ${onlineUserIds.has(active.otherId)?"online":"offline"}">${typingUserIds.has(active.otherId)?"Typing…":onlineUserIds.has(active.otherId)?"Online":"Offline"}</span> · Private conversation</small></div><div class="dm-thread-actions"><button type="button" class="dm-icon-btn" data-dm-header-search title="Search messages" aria-label="Search messages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button><input id="dmThreadSearch" class="dm-thread-search hidden" type="search" placeholder="Find in this chat…" aria-label="Find messages in this chat" value="${esc(dmMessageSearch)}">${admin?'<span class="dm-admin-tag">ADMIN VIEW</span>':""}</div>`;
   const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="message-action dm-header-pin";pinButton.dataset.pinActiveChat=active.otherId;pinButton.textContent=dmPinnedPeers.has(active.otherId)?"📌 Unpin chat":"＋ Pin chat";$("dmThreadHeader").querySelector(".dm-thread-actions")?.append(pinButton);
   const box=$("directNotes"),near=box.scrollHeight-box.scrollTop-box.clientHeight<120;
   const threadQuery=dmMessageSearch.trim().toLowerCase();
@@ -595,12 +595,35 @@ function realtime(){
  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"ctr_notifications",filter:"recipient_id=eq."+user.id},loadNotifications)
  .subscribe(s=>{if(s==="SUBSCRIBED")status("Live sync connected · group updates appear automatically.");if(s==="CHANNEL_ERROR"||s==="TIMED_OUT")status("Live sync interrupted. Refresh to reconnect.")});
 }
+function currentDmPresence(){
+ const state=presenceChannel?.presenceState?.()||{},now=Date.now();
+ onlineUserIds=new Set(Object.keys(state).filter(id=>id!==user.id));
+ typingUserIds=new Set();
+ Object.entries(state).forEach(([id,entries])=>{
+  if(id===user.id)return;
+  const meta=Array.isArray(entries)?entries[entries.length-1]:entries;
+  if(meta?.typing_to===user.id&&meta?.typing===true&&now-Date.parse(meta.typing_at||0)<6500)typingUserIds.add(id);
+ });
+}
+async function publishDmPresence(typing=false){
+ if(!presenceChannel||!user)return;
+ try{await presenceChannel.track({user_id:user.id,display_name:displayName(user.email),online_at:new Date().toISOString(),typing:!!typing&&!!selectedDirectRecipient,typing_to:typing?selectedDirectRecipient:null,typing_at:new Date().toISOString()})}catch(error){console.warn("Typing presence update failed",error)}
+}
+function updateDmTyping(){
+ if(!selectedDirectRecipient||!presenceChannel)return;
+ publishDmPresence(true);
+ clearTimeout(dmTypingTimeout);
+ dmTypingTimeout=setTimeout(()=>publishDmPresence(false),1800);
+}
+function stopDmTyping(){clearTimeout(dmTypingTimeout);dmTypingTimeout=null;publishDmPresence(false)}
 function setupPresence(){
  if(presenceChannel)db.removeChannel(presenceChannel);
- onlineUserIds=new Set();
+ onlineUserIds=new Set();typingUserIds=new Set();
  presenceChannel=db.channel("ctr-presence",{config:{presence:{key:user.id}}})
- .on("presence",{event:"sync"},()=>{const state=presenceChannel.presenceState();onlineUserIds=new Set(Object.keys(state).filter(id=>id!==user.id));renderDirect()})
- .subscribe(async state=>{if(state==="SUBSCRIBED"){await presenceChannel.track({user_id:user.id,display_name:displayName(user.email),online_at:new Date().toISOString()})}});
+ .on("presence",{event:"sync"},()=>{currentDmPresence();renderDirect()})
+ .on("presence",{event:"join"},()=>{currentDmPresence();renderDirect()})
+ .on("presence",{event:"leave"},()=>{currentDmPresence();renderDirect()})
+ .subscribe(async state=>{if(state==="SUBSCRIBED"){await publishDmPresence(false);currentDmPresence();renderDirect()}});
 }
 function timeoutTask(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" timed out. Check your connection and retry.")),ms))])}
 async function enter(u){
@@ -908,7 +931,8 @@ window.addEventListener("resize",autoGrowDirectInput);
 function directDraftKey(peer=selectedDirectRecipient){return user&&peer?"orbit-dm-draft:"+user.id+":"+peer:""}
 function saveDirectDraft(){const key=directDraftKey();if(!key)return;try{const value=$("directInput").value;if(value)localStorage.setItem(key,value);else localStorage.removeItem(key)}catch(error){console.warn("Direct draft could not be saved",error)}}
 function restoreDirectDraft(){const key=directDraftKey();if(!key)return;try{$("directInput").value=localStorage.getItem(key)||""}catch(error){$("directInput").value=""}autoGrowDirectInput()}
-$("directInput")?.addEventListener("input",()=>{autoGrowDirectInput();saveDirectDraft()});
+$("directInput")?.addEventListener("input",()=>{autoGrowDirectInput();saveDirectDraft();if($("directInput").value.trim())updateDmTyping();else stopDmTyping()});
+$("directInput")?.addEventListener("blur",stopDmTyping);
 $("directInput")?.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("directForm").requestSubmit()}});
 
 function syncVisualViewport(){const height=window.visualViewport?.height||window.innerHeight;document.documentElement.style.setProperty("--app-viewport-height",height+"px")}
