@@ -17,6 +17,17 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   expect(response && response.status()).toBe(200);
   await expect(page).toHaveTitle(/IndiNext Orbit — Sales Workspace/i);
   await expect(page.locator("#authView")).toBeVisible();
+  await expect(page.locator("#appView")).toBeHidden();
+  await expect(page.locator(".topbar")).toBeHidden();
+  const loginState = await page.evaluate(() => ({
+    authDisplay: getComputedStyle(document.querySelector("#authView")).display,
+    appDisplay: getComputedStyle(document.querySelector("#appView")).display,
+    loginWidth: document.querySelector("#authView").getBoundingClientRect().width,
+    documentWidth: document.documentElement.clientWidth
+  }));
+  expect(loginState.authDisplay).not.toBe("none");
+  expect(loginState.appDisplay).toBe("none");
+  expect(loginState.loginWidth).toBeLessThanOrEqual(loginState.documentWidth + 1);
   await expect(page.locator("#email")).toBeVisible();
   await expect(page.locator("#password")).toBeVisible();
   await expect(page.locator("#authSubmit")).toBeEnabled();
@@ -62,6 +73,7 @@ test("authenticated agent can use all workspace sections and open Direct Chat", 
   await page.locator("#password").fill(password);
   await page.locator("#authSubmit").click();
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
+  await expect(page.locator("#authView")).toBeHidden();
   await completeAvatarGate(page);
 
   const sections = [
@@ -119,6 +131,7 @@ test("authenticated view switching hides inactive workspace sections", async ({ 
   await page.locator("#password").fill(password);
   await page.locator("#authSubmit").click();
   await expect(page.locator("#appView")).toBeVisible({ timeout: 30000 });
+  await expect(page.locator("#authView")).toBeHidden();
   await completeAvatarGate(page);
   const group = page.locator("#groupView");
   await expect(group).toBeHidden();
