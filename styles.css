@@ -4760,3 +4760,6 @@ button{transition:color .18s ease,background .18s ease,transform .18s ease}
  .orbit-login .login-showcase{padding-inline:17px}
  .orbit-login .login-form-side{padding-inline:17px}
 }
+
+/* The login layout must still respect the global hidden state after authentication. */
+.orbit-login.hidden{display:none!important}
