@@ -3481,3 +3481,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #directView .dm-composer{align-items:flex-end!important}
 #directView .dm-sent-tick{display:inline-block;margin-left:4px;color:#36a7ff;font-size:14px;font-weight:800;line-height:1;vertical-align:baseline}
 @media(max-width:760px){#directView .dm-composer textarea{min-height:0!important;max-height:calc(1.45em * 6 + 22px)!important;padding:10px 12px!important}}
+
+
+/* DM reply context and delivery/read receipts */
+#directView .dm-reply-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 12px 8px;padding:9px 12px;border-left:3px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--text)}
+#directView .dm-reply-preview.hidden{display:none!important}
+#directView .dm-reply-preview>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+#directView .dm-reply-preview strong{font-size:11px;color:var(--accent)}
+#directView .dm-reply-preview small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(520px,65vw);font-size:11px;color:var(--muted)}
+#directView #dmCancelReply{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:20px;cursor:pointer}
+#directView .dm-reply-quote{display:flex;flex-direction:column;gap:3px;margin:0 0 7px;padding:7px 10px;border-left:3px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent-soft) 72%,transparent);max-width:100%}
+#directView .dm-reply-quote strong{font-size:10px;color:var(--accent)}
+#directView .dm-reply-quote span{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#directView .dm-receipt-ticks{font-size:13px;font-weight:800;letter-spacing:-3px;padding-right:3px}
+#directView .dm-receipt-ticks.is-sent{color:#36a7ff}
+#directView .dm-receipt-ticks.is-delivered{color:#9aa3b2}
+#directView .dm-receipt-ticks.is-read{color:#36a7ff}
