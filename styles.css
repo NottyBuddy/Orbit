@@ -3497,3 +3497,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 #directView .dm-receipt-ticks.is-sent{color:#36a7ff}
 #directView .dm-receipt-ticks.is-delivered{color:#9aa3b2}
 #directView .dm-receipt-ticks.is-read{color:#36a7ff}
+
+#directView .dm-unread-divider{display:flex;align-items:center;gap:10px;margin:12px auto;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.02em;width:max-content;max-width:90%}
+#directView .dm-unread-divider:before,#directView .dm-unread-divider:after{content:"";width:28px;height:1px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
