@@ -631,7 +631,18 @@ async function enter(u){
  const roleLoaded=await loadMyRole();
  if(!roleLoaded)status("Role verification unavailable. Admin privileges are disabled until role verification succeeds.");
  setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
- setTheme(localStorage.getItem("ctr_theme_"+u.id)||localStorage.getItem("ctr_theme_preference")||"dark");
+ const themeMigrationKey="ctr_theme_magnetic_red_v1_"+u.id;
+ let savedTheme="dark";
+ try{
+  if(!localStorage.getItem(themeMigrationKey)){
+   localStorage.setItem(themeMigrationKey,"1");
+   localStorage.setItem("ctr_theme_"+u.id,"dark");
+   localStorage.setItem("ctr_theme_preference","dark");
+  }else{
+   savedTheme=localStorage.getItem("ctr_theme_"+u.id)||localStorage.getItem("ctr_theme_preference")||"dark";
+  }
+ }catch{}
+ setTheme(savedTheme);
  $("exportCrmData")?.classList.toggle("hidden",!isSuperAdmin());$("securityExportCrm")?.closest("article")?.classList.toggle("hidden",!isSuperAdmin());
  const name=displayName(u.email);$("userEmail").textContent=name;updateNotificationButton();
  try{await timeoutTask(loadAvatarProfiles(),12000,"Avatar profile");const chosen=avatarFor(u.id);avatarGateActive=!chosen;const modal=$("accountSettingsModal");if(avatarGateActive){modal.classList.remove("hidden");modal.querySelector(".account-settings-close").hidden=true;$("accountSettingsTitle").textContent="Choose your avatar to continue";$("avatarGateMessage").textContent="Avatar selection is mandatory. Each avatar is unique, and you can change it once per day (India time).";renderAccountAvatars();status("Select an avatar before entering the workspace.");}else{modal.classList.add("hidden");modal.querySelector(".account-settings-close").hidden=false;$("accountSettingsTitle").textContent="Your chat avatar";$("avatarGateMessage").textContent="Each avatar can belong to only one team member. You may change your avatar once per day (India time).";}await timeoutTask(loadAll(),18000,"Initial records");realtime();setupPresence();await Promise.all([timeoutTask(loadDirect(),18000,"Chats"),timeoutTask(loadNotifications(),12000,"Notifications")]);showView("group")}catch(e){status("Database load issue: "+(e.message||"Unable to load records.")+" — tap Refresh to retry.")}
