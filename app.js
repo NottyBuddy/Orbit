@@ -28,7 +28,7 @@ async function loadPersonalPage(reset=false){if(reset){personalOffset=0;personal
 
 let db,user,group=[],personal=[],direct=[],team=[],channel,presenceChannel,onlineUserIds=new Set(),avatarProfiles=[],avatarGateActive=false,avatarDailyRuleReady=false;
 let groupFilter="",dateFilter="",personalFilter="",directFilter="",dmMessageSearch="",followupSearchFilter="",followupStatusFilter="all",followupDatePreset="all",followupSortOrder="oldest";
-let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;let dmStars=new Set(),dmReactions=[],dmPinnedPeers=new Set(),dmReplyTargetId=null,dmReceiptSchemaReady=false;
+let selectedDirectKey="",selectedDirectRecipient="",directInboxFilter="all",mobileThreadOpen=false;let dmStars=new Set(),dmReactions=[],dmPinnedPeers=new Set(),dmReplyTargetId=null,dmReceiptSchemaReady=false,dmUnreadDividerId=null;
 let adminAuditAgentId="",adminAuditPairKey="",adminAuditSearch="",adminAuditDate="",adminAuditCategory="";
 let adminAuditData=null,adminAuditRequest=0,adminAuditSort="newest",adminAuditDatePreset="all",adminAuditFrom="",adminAuditTo="";
 let dashboardFrom="",dashboardTo="";
@@ -316,6 +316,7 @@ function openDirectConversation(id){
  const person=team.find(p=>String(p.user_id)===String(id));
  if(!person){status("This contact is not available in the team directory. Refresh and try again.");return}
  if(selectedDirectRecipient!==String(person.user_id)&&pendingDmImage){pendingDmImage=null;$("dmImageInput").value="";$("dmImagePreview").classList.add("hidden");$("dmImagePreview").innerHTML=""}
+ const unreadForPeer=direct.filter(m=>m.sender_id===person.user_id&&m.recipient_id===user.id&&!m.read_at);dmUnreadDividerId=unreadForPeer.length?String(unreadForPeer[0].id):null;
  selectedDirectRecipient=String(person.user_id);
  dmMessageSearch="";
  selectedDirectKey=directPairKey(user.id,person.user_id);
@@ -403,6 +404,7 @@ function renderDirect(){
    if(label!==lastDay){const divider=document.createElement("div");divider.className="dm-date-separator";divider.textContent=label;card.before(divider);lastDay=label}
    const copy=document.createElement("button");copy.type="button";copy.className="dm-copy-btn";copy.dataset.copyDm=msg.id;copy.textContent="Copy";card.append(copy);
   });
+  if(dmUnreadDividerId){const unreadCard=box.querySelector(`[data-dm-message="${CSS.escape(dmUnreadDividerId)}"]`);if(unreadCard){const divider=document.createElement("div");divider.className="dm-unread-divider";divider.textContent="Unread messages";unreadCard.before(divider)}}
   if(directHasMore)box.insertAdjacentHTML("afterbegin",'<button type="button" class="older-page-btn direct-older-page" data-load-older-direct>Load older messages</button>');
   if(near)requestAnimationFrame(()=>box.scrollTop=box.scrollHeight);
   $("directInput").disabled=false;
