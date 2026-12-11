@@ -4829,3 +4829,20 @@ body .hidden{display:none!important}
 #dashboardView.admin-agent-page .agent-directory-row:hover .agent-directory-open{color:var(--text)!important}
 @media(max-width:900px){#dashboardView.admin-agent-page .dashboard-total-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#dashboardView.admin-agent-page .dashboard-total-grid>div:nth-child(4){border-left:0!important}#dashboardView.admin-agent-page .agent-directory-table{overflow-x:auto!important}#dashboardView.admin-agent-page .agent-directory-header,#dashboardView.admin-agent-page .agent-directory-row{min-width:760px!important}}
 @media(max-width:600px){#dashboardView.admin-agent-page{padding:15px!important;gap:16px!important}#dashboardView.admin-agent-page .dashboard-console-heading{align-items:flex-start!important}#dashboardView.admin-agent-page .dashboard-console-heading h2{font-size:23px!important}#dashboardView.admin-agent-page .dashboard-filters{align-items:stretch!important}#dashboardView.admin-agent-page .dashboard-filters label{flex:1 1 130px!important}#dashboardView.admin-agent-page .dashboard-filters input{width:100%!important;min-width:0!important}#dashboardView.admin-agent-page .dashboard-total-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboardView.admin-agent-page .dashboard-total-grid>div{padding:10px 12px!important;border-left:0!important;border-bottom:1px solid var(--console-line)!important}#dashboardView.admin-agent-page .dashboard-total-grid>div:nth-child(odd){border-right:1px solid var(--console-line)!important}#dashboardView.admin-agent-page .dashboard-total-grid>div:last-child{border-bottom:0!important}#dashboardView.admin-agent-page .dashboard-total-grid>div:first-child{padding-left:12px!important}#dashboardView.admin-agent-page .console-section-heading{align-items:flex-start!important}}
+
+/* Refined directory controls and executive dashboard details */
+#dashboardView.admin-agent-page .console-agent-directory .console-section-heading{align-items:center!important}
+#dashboardView.admin-agent-page .console-directory-tools{display:flex!important;align-items:center!important;gap:12px!important}
+#dashboardView.admin-agent-page .console-agent-search{display:block!important;position:relative!important;width:min(260px,42vw)!important}
+#dashboardView.admin-agent-page .console-agent-search input{width:100%!important;min-height:36px!important;padding:8px 12px!important;border:1px solid var(--console-line)!important;border-radius:7px!important;background:transparent!important;color:var(--text)!important;font:inherit!important;font-size:11px!important;outline:none!important}
+#dashboardView.admin-agent-page .console-agent-search input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+#dashboardView.admin-agent-page .console-agent-search input::placeholder{color:var(--console-muted)!important}
+#dashboardView.admin-agent-page .agent-directory-header{position:sticky!important;top:0!important;background:var(--bg)!important;z-index:1!important}
+#dashboardView.admin-agent-page .agent-directory-row[hidden]{display:none!important}
+#dashboardView.admin-agent-page .agent-directory-row:active{background:color-mix(in srgb,var(--accent) 8%,transparent)!important}
+#dashboardView.admin-agent-page .agent-directory-row .agent-directory-open{opacity:.75!important;transition:opacity .15s ease!important}
+#dashboardView.admin-agent-page .agent-directory-row:hover .agent-directory-open{opacity:1!important}
+#dashboardView.admin-agent-page .console-overview .dashboard-total-grid>div{position:relative!important}
+#dashboardView.admin-agent-page .console-overview .dashboard-total-grid>div strong{font-feature-settings:"tnum"!important}
+#dashboardView.admin-agent-page .console-overview .dashboard-total-grid>div span{max-width:145px!important}
+@media(max-width:600px){#dashboardView.admin-agent-page .console-directory-tools{width:100%!important;justify-content:space-between!important}#dashboardView.admin-agent-page .console-agent-search{width:min(230px,65vw)!important}#dashboardView.admin-agent-page .console-section-heading{flex-wrap:wrap!important}}
