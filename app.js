@@ -628,9 +628,11 @@ function setupPresence(){
 function timeoutTask(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+" timed out. Check your connection and retry.")),ms))])}
 async function enter(u){
  user=u;currentRole="agent";
- const roleLoaded=await loadMyRole();
+ // Switch away from the sign-in screen immediately after session validation.
+ $("authView").classList.add("hidden");$("appView").classList.remove("hidden");
+ const roleLoaded=await timeoutTask(loadMyRole(),10000,"Role verification").catch(error=>{console.error("Role verification timed out",error);return false});
  if(!roleLoaded)status("Role verification unavailable. Admin privileges are disabled until role verification succeeds.");
- setupAccountSettings();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");
+ setupAccountSettings();
  const themeMigrationKey="ctr_theme_magnetic_red_v1_"+u.id;
  let savedTheme="dark";
  try{
