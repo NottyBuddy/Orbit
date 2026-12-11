@@ -4162,3 +4162,187 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  #directView .dm-message-actions{opacity:1}
  #directView .dm-composer textarea{font-size:12px!important}
 }
+
+
+/* =========================================================
+   ORBIT LIVE THEME — MAGNETIC BLACK × LIGHT RED
+   Visual-only layer. Existing layout, components and logic
+   remain unchanged. Light theme override remains available.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --bg:#101112;
+  --text:#F2EEEE;
+  --muted:#A7A0A0;
+  --surface:rgba(24,25,27,.97);
+  --surface-2:rgba(31,32,34,.98);
+  --surface-3:rgba(39,40,43,.99);
+  --border:rgba(238,220,220,.12);
+  --shadow:0 18px 54px rgba(0,0,0,.34);
+  --accent:#F08A8A;
+  --accent-2:#FFAAAA;
+  --accent-soft:rgba(240,138,138,.14);
+  --success:#75C9A5;
+  --danger:#F08A8A;
+}
+body:not(.theme-light){
+  color-scheme:dark;
+  background:#101112!important;
+  color:var(--text);
+}
+body:not(.theme-light):before{background:none!important}
+body:not(.theme-light):after{background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.18))!important}
+body:not(.theme-light) .glass,
+body:not(.theme-light) .topbar,
+body:not(.theme-light) .chat,
+body:not(.theme-light) .right-panel,
+body:not(.theme-light) .auth-card,
+body:not(.theme-light) .notification-panel,
+body:not(.theme-light) .modal,
+body:not(.theme-light) .modal-card{
+  background:var(--surface)!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--shadow);
+}
+body:not(.theme-light) .brand-name,
+body:not(.theme-light) h1,
+body:not(.theme-light) h2,
+body:not(.theme-light) h3,
+body:not(.theme-light) h4{color:var(--text)}
+body:not(.theme-light) .auth-card h1 span,
+body:not(.theme-light) .eyebrow,
+body:not(.theme-light) .dashboard-console-eyebrow{color:var(--accent)}
+body:not(.theme-light) input,
+body:not(.theme-light) textarea,
+body:not(.theme-light) select{
+  background:#202123!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+body:not(.theme-light) input:focus,
+body:not(.theme-light) textarea:focus,
+body:not(.theme-light) select:focus{
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px var(--accent-soft)!important;
+}
+body:not(.theme-light) .primary,
+body:not(.theme-light) .send-btn,
+body:not(.theme-light) .dm-send-btn,
+body:not(.theme-light) #followupsView .followup-form button{
+  background:linear-gradient(135deg,#F5A0A0,#E8797F)!important;
+  color:#28191A!important;
+  border-color:transparent!important;
+  box-shadow:0 7px 20px rgba(240,138,138,.17);
+}
+body:not(.theme-light) .primary:hover,
+body:not(.theme-light) .send-btn:hover,
+body:not(.theme-light) .dm-send-btn:hover{
+  background:linear-gradient(135deg,#FFB0B0,#F08A8A)!important;
+}
+body:not(.theme-light) .text-btn,
+body:not(.theme-light) .top-nav-btn.active,
+body:not(.theme-light) .top-nav-btn:hover,
+body:not(.theme-light) .message-action:hover,
+body:not(.theme-light) .refresh-btn:hover,
+body:not(.theme-light) .dm-icon-btn:hover{
+  color:var(--accent-2)!important;
+}
+body:not(.theme-light) .top-nav-btn.active,
+body:not(.theme-light) .dm-filter.active,
+body:not(.theme-light) .dm-filter-row .dm-filter.active,
+body:not(.theme-light) #followupsView .followup-status-filters .dm-filter.active{
+  background:var(--accent-soft)!important;
+  color:var(--accent-2)!important;
+}
+body:not(.theme-light) .unread-badge,
+body:not(.theme-light) .dm-unread-count,
+body:not(.theme-light) .notification-badge{
+  background:var(--accent)!important;
+  color:#28191A!important;
+}
+body:not(.theme-light) .dm-message.mine{
+  background:rgba(240,138,138,.13)!important;
+  border-color:rgba(240,138,138,.27)!important;
+}
+body:not(.theme-light) .dm-reply-quote,
+body:not(.theme-light) .dm-reply-preview{
+  border-left-color:var(--accent)!important;
+  background:rgba(240,138,138,.09)!important;
+}
+body:not(.theme-light) .dm-conversation.selected,
+body:not(.theme-light) .dm-conversation:hover,
+body:not(.theme-light) .dm-reaction-btn.reacted{
+  background:var(--accent-soft)!important;
+  border-color:rgba(240,138,138,.25)!important;
+}
+body:not(.theme-light) .followup-item.is-overdue{border-left-color:var(--accent)!important}
+body:not(.theme-light) .live-dot{background:var(--success);box-shadow:0 0 10px rgba(117,201,165,.4)}
+body:not(.theme-light) .theme-pull,
+body:not(.theme-light) .header-icon-btn,
+body:not(.theme-light) .message-action,
+body:not(.theme-light) .refresh-btn,
+body:not(.theme-light) .dm-icon-btn{
+  background:#202123!important;
+  border-color:var(--border)!important;
+  color:var(--muted)!important;
+}
+body:not(.theme-light) .theme-pull:hover,
+body:not(.theme-light) .header-icon-btn:hover,
+body:not(.theme-light) .message-action:hover,
+body:not(.theme-light) .refresh-btn:hover{
+  background:rgba(240,138,138,.11)!important;
+  color:var(--accent-2)!important;
+  border-color:rgba(240,138,138,.3)!important;
+}
+body:not(.theme-light) .dm-list-pane,
+body:not(.theme-light) .dm-thread-pane,
+body:not(.theme-light) .dm-thread-header,
+body:not(.theme-light) .dm-compose-wrap,
+body:not(.theme-light) .dm-composer,
+body:not(.theme-light) .followup-item,
+body:not(.theme-light) .followup-history-panel,
+body:not(.theme-light) .dashboard-summary article,
+body:not(.theme-light) .agent-card,
+body:not(.theme-light) .role-management-row{
+  background:#191A1C!important;
+  border-color:var(--border)!important;
+}
+body:not(.theme-light) .dm-list-tools,
+body:not(.theme-light) .dm-inbox-list,
+body:not(.theme-light) .dm-thread-messages{
+  background:transparent!important;
+}
+body:not(.theme-light) .dm-message:not(.mine),
+body:not(.theme-light) .note,
+body:not(.theme-light) .followup-form,
+body:not(.theme-light) .admin-security-grid article{
+  background:#202123!important;
+  border-color:var(--border)!important;
+}
+body:not(.theme-light) .date-separator,
+body:not(.theme-light) .dm-date-separator,
+body:not(.theme-light) .tag{
+  background:#292A2D!important;
+  border-color:var(--border)!important;
+  color:#C4BDBD!important;
+}
+body:not(.theme-light) .note-body,
+body:not(.theme-light) .dm-message-body,
+body:not(.theme-light) .followup-info,
+body:not(.theme-light) .dashboard-summary,
+body:not(.theme-light) .agent-card{color:var(--text)}
+body:not(.theme-light) .auth-foot,
+body:not(.theme-light) .muted,
+body:not(.theme-light) .note-meta,
+body:not(.theme-light) .dm-message time,
+body:not(.theme-light) .dm-convo-copy>span{color:var(--muted)!important}
+body:not(.theme-light) .composer,
+body:not(.theme-light) .dm-composer,
+body:not(.theme-light) .followup-controls,
+body:not(.theme-light) .followup-form{
+  background:#191A1C!important;
+  border-color:var(--border)!important;
+}
+body:not(.theme-light) .progress{background:#343538!important}
+body:not(.theme-light) .progress i{background:var(--accent)!important}
+body:not(.theme-light) ::selection{background:rgba(240,138,138,.3);color:#fff}
