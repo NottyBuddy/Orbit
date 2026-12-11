@@ -4672,3 +4672,91 @@ button{transition:color .18s ease,background .18s ease,transform .18s ease}
  .agent-dashboard{grid-template-columns:1fr!important}
  .admin-security-grid{grid-template-columns:1fr!important}
 }
+
+
+/* ORBIT LOGIN — spacious split-screen entry */
+.orbit-login{
+ min-height:100svh!important;width:100%;display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);
+ align-items:stretch;gap:0!important;padding:0!important;margin:0!important;background:#0D0E0F!important;overflow:hidden;
+}
+.orbit-login .login-showcase{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh;padding:clamp(30px,5vw,76px) clamp(30px,6vw,92px);background:radial-gradient(ellipse at 16% 78%,rgba(240,138,138,.13),transparent 43%),linear-gradient(145deg,#151617 0%,#101112 72%);overflow:hidden}
+.orbit-login .login-showcase:after{content:"";position:absolute;width:min(38vw,540px);aspect-ratio:1;border:1px solid rgba(240,138,138,.09);border-radius:50%;right:-16%;top:25%;box-shadow:0 0 0 48px rgba(240,138,138,.018),0 0 0 96px rgba(240,138,138,.012);pointer-events:none}
+.orbit-login .login-brand{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+.orbit-login .login-brand .brand-mark{width:46px;height:46px;display:grid;place-items:center;background:transparent;border:0}
+.orbit-login .login-brand .ctr-emblem{width:44px;height:44px;object-fit:contain}
+.orbit-login .login-brand .brand-name{font:800 17px/1.05 Manrope,sans-serif;letter-spacing:.08em;color:#F6EEEE}
+.orbit-login .login-brand .brand-name span{color:#F08A8A}
+.orbit-login .login-brand .brand-sub{margin-top:5px;font-size:9px;letter-spacing:.24em;color:#9F9292}
+.orbit-login .login-story{position:relative;z-index:1;max-width:650px;margin:auto 0;padding:70px 0}
+.orbit-login .login-kicker{display:flex;align-items:center;gap:10px;color:#F3A0A0;font-size:10px;font-weight:800;letter-spacing:.2em}
+.orbit-login .login-kicker-dot{width:7px;height:7px;border-radius:50%;background:#F08A8A;box-shadow:0 0 16px rgba(240,138,138,.6)}
+.orbit-login .login-story h1{margin:28px 0 20px;font:800 clamp(48px,6.3vw,86px)/.99 Manrope,sans-serif;letter-spacing:-.075em;color:#F8F1F1}
+.orbit-login .login-story h1 em{font-style:normal;color:#F08A8A}
+.orbit-login .login-story>p{max-width:420px;margin:0;color:#A99D9D;font-size:14px;line-height:1.85}
+.orbit-login .login-feature-list{display:grid;gap:22px;margin-top:46px}
+.orbit-login .login-feature-list>div{display:flex;align-items:center;gap:15px}
+.orbit-login .login-feature-icon{width:40px;height:40px;display:grid;place-items:center;color:#F08A8A;background:rgba(240,138,138,.09);border-radius:12px}
+.orbit-login .login-feature-icon svg,.orbit-login .login-secure svg,.orbit-login .login-input-wrap>svg,.orbit-login .login-submit svg,.orbit-login .login-lock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.orbit-login .login-feature-list b{display:block;color:#EDE4E4;font-size:12px;font-weight:700}
+.orbit-login .login-feature-list small{display:block;margin-top:3px;color:#8F8585;font-size:11px}
+.orbit-login .login-showcase-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:15px;color:#716868;font-size:9px;letter-spacing:.17em}
+.orbit-login .login-form-side{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100svh;padding:clamp(30px,5vw,78px);background:#0D0E0F}
+.orbit-login .login-form-wrap{width:min(100%,410px);margin:auto 0}
+.orbit-login .login-form-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#F08A8A;font-size:10px;font-weight:800;letter-spacing:.18em}
+.orbit-login .login-secure{display:flex;align-items:center;gap:7px;color:#8E8383;font-size:9px;letter-spacing:.12em}
+.orbit-login .login-secure svg{width:14px;height:14px}
+.orbit-login .login-heading{margin:40px 0 34px}
+.orbit-login .login-heading h2{margin:0;color:#F7EEEE;font:800 clamp(29px,3vw,37px)/1.15 Manrope,sans-serif;letter-spacing:-.055em}
+.orbit-login .login-heading p{margin:11px 0 0;color:#988D8D;font-size:13px}
+.orbit-login #authForm{display:grid;gap:11px}
+.orbit-login #authForm>label,.orbit-login .login-password-label>label{margin:0;color:#C7BBBB;font-size:11px;font-weight:700;letter-spacing:.02em}
+.orbit-login .login-password-label{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.orbit-login .login-input-wrap{height:54px;display:flex;align-items:center;gap:12px;padding:0 15px;background:#171819;border:1px solid transparent;border-radius:11px;transition:border-color .2s,background .2s}
+.orbit-login .login-input-wrap:focus-within{background:#1B1A1B;border-color:rgba(240,138,138,.55)}
+.orbit-login .login-input-wrap>svg{flex:0 0 auto;color:#8E8181}
+.orbit-login .login-input-wrap input{width:100%;height:100%;min-width:0;padding:0!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;color:#F5EEEE!important;font-size:13px}
+.orbit-login .login-input-wrap input::placeholder{color:#706868}
+.orbit-login .login-password-label .text-btn{padding:0;background:transparent!important;color:#F08A8A!important;font-size:11px}
+.orbit-login .login-submit{width:100%;height:54px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;border-radius:11px!important;background:#F08A8A!important;color:#241819!important;font-size:13px;font-weight:800;box-shadow:0 10px 28px rgba(240,138,138,.12)!important}
+.orbit-login .login-submit:hover{background:#FFAAAA!important;transform:translateY(-1px)}
+.orbit-login .login-submit svg{width:17px;height:17px}
+.orbit-login .status-line{min-height:22px;margin-top:10px}
+.orbit-login .login-form-bottom{display:flex;align-items:center;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid #252324;color:#817676;font-size:10px}
+.orbit-login .login-lock{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#191A1C;color:#F08A8A}
+.orbit-login .login-lock svg{width:14px;height:14px}
+.orbit-login .login-copyright{width:min(100%,410px);display:flex;justify-content:space-between;gap:12px;margin-top:38px;color:#6F6666;font-size:9px;letter-spacing:.13em}
+.orbit-login .login-copyright span{color:#8B7F7F}
+@media(max-width:900px){
+ .orbit-login{grid-template-columns:minmax(0,1fr) minmax(360px,.95fr)}
+ .orbit-login .login-showcase{padding:34px}
+ .orbit-login .login-form-side{padding:34px}
+ .orbit-login .login-story h1{font-size:clamp(46px,6vw,66px)}
+}
+@media(max-width:680px){
+ .orbit-login{display:flex!important;flex-direction:column;overflow:visible;min-height:100svh!important}
+ .orbit-login .login-showcase{min-height:auto;padding:22px 22px 30px}
+ .orbit-login .login-showcase:after{width:240px;right:-100px;top:0}
+ .orbit-login .login-brand .brand-mark{width:36px;height:36px}
+ .orbit-login .login-brand .ctr-emblem{width:35px;height:35px}
+ .orbit-login .login-brand .brand-name{font-size:14px}
+ .orbit-login .login-story{padding:40px 0 12px}
+ .orbit-login .login-kicker{font-size:9px}
+ .orbit-login .login-story h1{margin:18px 0 12px;font-size:clamp(42px,12vw,58px)}
+ .orbit-login .login-story>p{font-size:12px;line-height:1.65;max-width:360px}
+ .orbit-login .login-feature-list{grid-template-columns:1fr;gap:12px;margin-top:24px}
+ .orbit-login .login-feature-icon{width:34px;height:34px;border-radius:10px}
+ .orbit-login .login-feature-list b{font-size:11px}
+ .orbit-login .login-feature-list small{font-size:10px}
+ .orbit-login .login-showcase-foot{display:none}
+ .orbit-login .login-form-side{min-height:auto;flex:1;padding:35px 22px 24px}
+ .orbit-login .login-form-wrap{margin:0}
+ .orbit-login .login-heading{margin:24px 0}
+ .orbit-login .login-heading h2{font-size:29px}
+ .orbit-login .login-copyright{margin-top:30px}
+}
+@media(max-width:380px){
+ .orbit-login .login-form-top{font-size:9px}
+ .orbit-login .login-secure{font-size:8px}
+ .orbit-login .login-showcase{padding-inline:17px}
+ .orbit-login .login-form-side{padding-inline:17px}
+}
