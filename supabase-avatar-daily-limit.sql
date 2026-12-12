@@ -1,5 +1,7 @@
--- Orbit avatar policy: one avatar change per India calendar day.
--- Run this script in Supabase SQL Editor to enforce the rule server-side.
+-- Orbit avatar policy: globally unique avatars with unlimited changes.
+-- A member may switch avatars at any time. The unique avatar constraint prevents
+-- two team members from holding the same avatar; the previous avatar is released
+-- automatically when a member selects another one.
 
 alter table public.ctr_user_avatars
   add column if not exists last_changed_on date;
@@ -14,7 +16,6 @@ declare
   uid uuid := auth.uid();
   old_avatar text;
   used smallint;
-  changed_on date;
   today_ist date := (now() at time zone 'Asia/Kolkata')::date;
 begin
   if uid is null or not public.ctr_session_is_active() then
@@ -27,8 +28,8 @@ begin
     raise exception 'Invalid avatar choice';
   end if;
 
-  select avatar, selection_count, last_changed_on
-    into old_avatar, used, changed_on
+  select avatar, selection_count
+    into old_avatar, used
     from public.ctr_user_avatars
     where user_id=uid
     for update;
@@ -36,10 +37,6 @@ begin
   if old_avatar=p_avatar then
     return query select old_avatar, used;
     return;
-  end if;
-
-  if old_avatar is not null and changed_on=today_ist then
-    raise exception 'Avatar already changed today. You can change it again tomorrow (IST).';
   end if;
 
   if old_avatar is null then
