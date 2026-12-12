@@ -28,6 +28,11 @@ begin
     raise exception 'Invalid avatar choice';
   end if;
 
+  perform pg_advisory_xact_lock(hashtext('ctr_user_avatars_avatar_reservation'));
+  if exists(select 1 from public.ctr_user_avatars where avatar=p_avatar and user_id<>uid) then
+    raise exception 'This avatar is already selected by another team member. Choose a different one.';
+  end if;
+
   select avatar, selection_count
     into old_avatar, used
     from public.ctr_user_avatars
