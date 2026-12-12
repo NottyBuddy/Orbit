@@ -35,7 +35,7 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   await expect(page.locator("#toggleNotificationPanel")).toBeAttached();
   await expect(page.locator("#themePull")).toBeAttached();
   await expect(page.locator("#exportCrmData")).toBeAttached();
-  const assets = await Promise.all(["./styles.css?v=direct-inbox-polish-20261203", "./app.js?v=direct-inbox-polish-20261203", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
+  const assets = await Promise.all(["./styles.css?v=direct-inbox-polish-20261203", "./app.js?v=avatar-refresh-diagnostics-20261212", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
   expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200]);
   const cssSource=await (await request.get(new URL("./styles.css?v=direct-inbox-polish-20261203","https://nottybuddy.github.io/Orbit/").toString())).text();
@@ -46,9 +46,9 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   expect(appSource).toContain("data-dm-edit");
   expect(appSource).not.toContain("data-clear-dm");
   expect(appSource).toContain("ctr_choose_avatar");
-  expect(appSource).toContain("last_changed_on");
-  expect(appSource).toContain("avatarChangedToday");
-  expect(appSource).toContain("once per day (IST)");
+  expect(appSource).toContain("You can change your avatar anytime, with no change limit.");
+  expect(appSource).toContain("avatarLoadError");
+  expect(appSource).not.toContain("avatarChangedToday");
   expect(appSource).toContain("ctr_session_is_active");
   expect(appSource).toContain("setupPresence");
   expect(appSource).toContain("data-reply-note");
