@@ -6,6 +6,35 @@
 alter table public.ctr_user_avatars
   add column if not exists last_changed_on date;
 
+-- Allow active workspace members to read avatar reservations.
+-- This is required by the avatar picker to disable avatars already held by teammates.
+create or replace function public.ctr_avatar_member_can_read()
+returns boolean
+language sql
+stable
+security definer
+set search_path=public
+as $
+  select auth.uid() is not null
+     and exists (
+       select 1
+       from public.ctr_team_directory
+       where user_id=auth.uid()
+     );
+$;
+
+revoke all on function public.ctr_avatar_member_can_read() from public, anon;
+grant execute on function public.ctr_avatar_member_can_read() to authenticated;
+grant select on public.ctr_user_avatars to authenticated;
+
+alter table public.ctr_user_avatars enable row level security;
+drop policy if exists "Workspace members read avatar reservations" on public.ctr_user_avatars;
+create policy "Workspace members read avatar reservations"
+  on public.ctr_user_avatars
+  for select
+  to authenticated
+  using (public.ctr_avatar_member_can_read());
+
 create or replace function public.ctr_choose_avatar(p_avatar text)
 returns table(chosen_avatar text, selections_used smallint)
 language plpgsql
