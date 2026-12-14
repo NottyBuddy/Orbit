@@ -35,10 +35,10 @@ test("CTR public page, assets and sign-in form load without JavaScript errors", 
   await expect(page.locator("#toggleNotificationPanel")).toBeAttached();
   await expect(page.locator("#themePull")).toBeAttached();
   await expect(page.locator("#exportCrmData")).toBeAttached();
-  const assets = await Promise.all(["./styles.css?v=theme-background-images-20261214", "./app.js?v=avatar-refresh-diagnostics-20261212", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
+  const assets = await Promise.all(["./styles.css?v=theme-background-cleanup-20261214", "./app.js?v=avatar-refresh-diagnostics-20261212", "./crm-local-ai.js", "./01_crossed_swords.png", "./09_tiger.png", "./16_yin_yang.png", "./Dark.png", "./Light.png", "./orbit-logo-transparent.png"].map(url => request.get(new URL(url, "https://nottybuddy.github.io/Orbit/").toString())));
   console.log("ORBIT_ASSET_STATUS", JSON.stringify(assets.map(x => x.status())));
   expect(assets.map(x => x.status())).toEqual([200, 200, 200, 200, 200, 200, 200, 200, 200]);
-  const cssSource=await (await request.get(new URL("./styles.css?v=theme-background-images-20261214","https://nottybuddy.github.io/Orbit/").toString())).text();
+  const cssSource=await (await request.get(new URL("./styles.css?v=theme-background-cleanup-20261214","https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(cssSource).toContain('background-image:url("./Dark.png")');
   expect(cssSource).toContain('background-image:url("./Light.png")');
   expect(pageErrors, "Uncaught JavaScript errors").toEqual([]);
@@ -154,7 +154,7 @@ test("Workspace navigation exposes Direct Msgs and Follow-ups only; Team Lead Co
   await expect(page.locator('.top-nav [data-view="dashboard"]')).toHaveClass(/hidden/);
   await expect(page.locator('.top-nav [data-view="group"]')).toHaveCount(0);
   await expect(page.locator("#groupView")).toBeHidden();
-  const css = await (await page.request.get(new URL("./styles.css?v=theme-background-images-20261214", "https://nottybuddy.github.io/Orbit/").toString())).text();
+  const css = await (await page.request.get(new URL("./styles.css?v=theme-background-cleanup-20261214", "https://nottybuddy.github.io/Orbit/").toString())).text();
   expect(css).toContain(".composer{margin-top:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}");
   expect(css).toContain("Direct inbox polish — balanced WhatsApp-like two-pane experience");
   expect(css).toContain(".global-search-wrap{display:none!important}");
@@ -273,6 +273,25 @@ test("Only Dark and Light themes remain and lamp character is removed", async ({
   expect(result?.button).toBe(true);
   expect(result?.light).toEqual({ stage: "light", enabled: true });
   expect(result?.dark).toEqual({ stage: "dark", enabled: true });
-  expect(result?.wallpaper).not.toContain("Orbit_Blue_Theme_Wallpaper.png");
-  expect(result?.wallpaper).not.toContain("Orbit_Yellow_Theme_Wallpaper.png");
+});
+
+
+test("Dark and Light wallpapers render from their matching theme assets", async ({ page }) => {
+  await page.goto("./");
+  const result = await page.evaluate(() => {
+    if (typeof setTheme !== "function") return null;
+    setTheme("dark");
+    const dark = getComputedStyle(document.body, "::before");
+    const darkState = { image: dark.backgroundImage, display: dark.display, size: dark.backgroundSize };
+    setTheme("light");
+    const light = getComputedStyle(document.body, "::before");
+    const lightState = { image: light.backgroundImage, display: light.display, size: light.backgroundSize };
+    return { dark: darkState, light: lightState };
+  });
+  expect(result?.dark.image).toContain("Dark.png");
+  expect(result?.light.image).toContain("Light.png");
+  expect(result?.dark.display).not.toBe("none");
+  expect(result?.light.display).not.toBe("none");
+  expect(result?.dark.size).toContain("cover");
+  expect(result?.light.size).toContain("cover");
 });
