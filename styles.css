@@ -4904,3 +4904,27 @@ body .hidden{display:none!important}
 #dashboardView.admin-agent-page #agentChatAudit .agent-followup-record>p{margin:9px 0!important;color:var(--text)!important;font-size:12px!important;line-height:1.6!important}
 #dashboardView.admin-agent-page #agentChatAudit .agent-followup-meta{display:grid!important;gap:4px!important;margin:9px 0!important;color:var(--muted)!important;font-size:10px!important;line-height:1.5!important}
 #dashboardView.admin-agent-page #agentChatAudit .agent-followup-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:10px!important}
+
+/* LIGHT THEME REPAIR — override the later dark-only visual layer. */
+html:has(body.theme-light),html:has(body.theme-light) body,body.theme-light{color-scheme:light!important;background:#F7F7F5!important;color:#242424!important}
+body.theme-light{--bg:#F7F7F5!important;--text:#242424!important;--muted:#737373!important;--surface:#FFFFFF!important;--surface-2:#FBFBFA!important;--surface-3:#F1F1EE!important;--border:#E5E5E0!important;--accent:#B85D62!important;--accent-2:#D47A7F!important;--accent-soft:rgba(184,93,98,.10)!important;--shadow:0 10px 30px rgba(25,25,25,.06)!important;color:#242424!important}
+body.theme-light .shell,body.theme-light .topbar,body.theme-light .auth-wrap,body.theme-light .orbit-login,body.theme-light .orbit-login .login-form-side{background:#F7F7F5!important;color:#242424!important}
+body.theme-light .topbar{border-bottom:1px solid #E7E7E2!important}
+body.theme-light .brand-name,body.theme-light .chat-head h2,body.theme-light .inbox-heading h2,body.theme-light .dashboard-console-heading h2,body.theme-light .auth-card h1,body.theme-light .orbit-login .login-brand .brand-name,body.theme-light .orbit-login .login-story h1{color:#242424!important}
+body.theme-light .brand-sub,body.theme-light .chat-head p,body.theme-light .inbox-heading p,body.theme-light .dashboard-console-heading p,body.theme-light .top-meta #userEmail,body.theme-light .top-nav-btn,body.theme-light .auth-card .muted,body.theme-light .orbit-login .login-story>p,body.theme-light .orbit-login .login-feature-list small{color:#737373!important}
+body.theme-light .top-nav-btn.active,body.theme-light .top-nav-btn:hover{color:#A94E55!important}
+body.theme-light .top-nav-btn.active:after{background:#B85D62!important}
+body.theme-light .header-icon-btn,body.theme-light .theme-pull,body.theme-light .message-action,body.theme-light .refresh-btn,body.theme-light .dm-icon-btn{color:#555!important}
+body.theme-light .header-icon-btn:hover,body.theme-light .theme-pull:hover,body.theme-light .message-action:hover,body.theme-light .refresh-btn:hover,body.theme-light .dm-icon-btn:hover{color:#A94E55!important;background:rgba(184,93,98,.08)!important}
+body.theme-light input,body.theme-light textarea,body.theme-light select,body.theme-light .dashboard-filters input,body.theme-light .followup-controls input,body.theme-light .followup-controls select,body.theme-light .search-toolbar input,body.theme-light .search-toolbar select,body.theme-light .dm-list-tools input,body.theme-light .dm-list-tools select,body.theme-light .auth-card input{background:#FFFFFF!important;color:#242424!important;border-color:#DCDCD6!important}
+body.theme-light input::placeholder,body.theme-light textarea::placeholder{color:#92928C!important}
+body.theme-light .notification-panel,body.theme-light .unread-focus-card,body.theme-light .modal,body.theme-light .modal-card,body.theme-light .account-settings-modal,body.theme-light .account-settings-card{background:#FFFFFF!important;color:#242424!important;border:1px solid #E6E6E0!important;box-shadow:0 18px 48px rgba(25,25,25,.10)!important}
+body.theme-light .dashboard-console-eyebrow,body.theme-light .eyebrow,body.theme-light .auth-card h1 span,body.theme-light .orbit-login .login-kicker,body.theme-light .orbit-login .login-story h1 em{color:#B85D62!important}
+body.theme-light .orbit-login .login-showcase{background:linear-gradient(145deg,#FFFFFF 0%,#F1F0EC 100%)!important}
+body.theme-light .orbit-login .login-brand .brand-name span{color:#B85D62!important}
+body.theme-light .orbit-login .login-brand .brand-sub,body.theme-light .orbit-login .login-showcase-foot,body.theme-light .orbit-login .login-feature-list small{color:#737373!important}
+body.theme-light .orbit-login .login-feature-list b{color:#242424!important}
+body.theme-light .orbit-login .login-form-side{border-left:1px solid #E7E7E2!important}
+body.theme-light .divider{background:#E2E2DC!important}
+body.theme-light .app-footer{color:#777!important}
+body.theme-light ::selection{background:rgba(184,93,98,.18);color:#242424}
