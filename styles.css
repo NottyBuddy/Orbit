@@ -4908,3 +4908,18 @@ body:not(.theme-light) .orbit-login .login-showcase{background:linear-gradient(1
 body:not(.theme-light) .orbit-login .login-form-side{background:rgba(13,14,15,.82)!important}
 body.theme-light .orbit-login .login-showcase{background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(245,245,242,.72))!important}
 body.theme-light .orbit-login .login-form-side{background:rgba(250,250,248,.84)!important}
+
+
+/* FINAL THEME LAYER — override legacy dark-only pseudo-background reset. */
+body:not(.theme-light):before{
+  content:""!important;display:block!important;position:fixed!important;inset:0!important;
+  z-index:0!important;pointer-events:none!important;
+  background-image:url("./Dark.png")!important;background-position:center center!important;
+  background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;
+}
+body.theme-light:before{
+  content:""!important;display:block!important;position:fixed!important;inset:0!important;
+  z-index:0!important;pointer-events:none!important;
+  background-image:url("./Light.png")!important;background-position:center center!important;
+  background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;
+}
