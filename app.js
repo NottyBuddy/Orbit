@@ -9,7 +9,7 @@ function downloadCsv(name,rows){if(!rows.length){status("No records available to
 function setTheme(theme){
  const light=theme==="light";
  document.body.classList.toggle("theme-light",light);
- document.body.classList.remove("theme-dark-mid","theme-light-mid");
+ 
  document.body.dataset.themeStage=light?"light":"dark";
  document.documentElement.style.colorScheme=light?"light":"dark";
  document.body.style.removeProperty("background-image");
