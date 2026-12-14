@@ -4928,3 +4928,19 @@ body.theme-light .orbit-login .login-form-side{border-left:1px solid #E7E7E2!imp
 body.theme-light .divider{background:#E2E2DC!important}
 body.theme-light .app-footer{color:#777!important}
 body.theme-light ::selection{background:rgba(184,93,98,.18);color:#242424}
+
+
+/* THEME BACKGROUNDS — restore the existing Dark.png and Light.png artwork. */
+html,body{background:transparent!important}
+body:before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background-image:url("./Dark.png")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body:after{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(7,8,14,.38),rgba(7,8,14,.58))!important}
+body.theme-light:before{background-image:url("./Light.png")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;opacity:1!important}
+body.theme-light:after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.58))!important}
+body:not(.theme-light) .shell,body:not(.theme-light) .app-view,body:not(.theme-light) .main-area,body.theme-light .shell,body.theme-light .app-view,body.theme-light .main-area{background:transparent!important}
+body:not(.theme-light) .topbar,body:not(.theme-light) .chat,body:not(.theme-light) .right-panel,body:not(.theme-light) .notification-panel,body:not(.theme-light) .modal,body:not(.theme-light) .modal-card,body:not(.theme-light) .account-settings-modal,body:not(.theme-light) .account-settings-card{background:rgba(16,17,20,.72)!important;backdrop-filter:blur(14px) saturate(120%)!important;-webkit-backdrop-filter:blur(14px) saturate(120%)!important}
+body.theme-light .topbar,body.theme-light .chat,body.theme-light .right-panel,body.theme-light .notification-panel,body.theme-light .modal,body.theme-light .modal-card,body.theme-light .account-settings-modal,body.theme-light .account-settings-card{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(14px) saturate(115%)!important;-webkit-backdrop-filter:blur(14px) saturate(115%)!important}
+body:not(.theme-light) .orbit-login,body.theme-light .orbit-login{background:transparent!important}
+body:not(.theme-light) .orbit-login .login-showcase{background:linear-gradient(145deg,rgba(15,16,20,.56),rgba(15,16,20,.72))!important}
+body:not(.theme-light) .orbit-login .login-form-side{background:rgba(13,14,15,.82)!important}
+body.theme-light .orbit-login .login-showcase{background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(245,245,242,.72))!important}
+body.theme-light .orbit-login .login-form-side{background:rgba(250,250,248,.84)!important}
